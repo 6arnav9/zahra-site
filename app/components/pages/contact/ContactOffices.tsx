@@ -72,25 +72,41 @@ const OFFICES: OfficeLocation[] = [
 
 export default function ContactOffices() {
   const [activeOfficeId, setActiveOfficeId] = useState<string>("dubai");
-  const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
   const activeOffice =
     OFFICES.find((o) => o.id === activeOfficeId) || OFFICES[0];
 
-  const handleCopyAddress = (id: string, text: string) => {
+  const handleCopy = (key: string, text: string) => {
     if (typeof navigator !== "undefined" && navigator.clipboard) {
       navigator.clipboard.writeText(text);
-      setCopiedId(id);
-      setTimeout(() => setCopiedId(null), 2000);
+      setCopiedKey(key);
+      setTimeout(() => setCopiedKey(null), 2000);
     }
   };
 
   return (
     <section
       id="contact-offices-map"
-      className="relative w-full bg-[#050505] text-white py-10 sm:py-14 lg:py-20 border-t border-white/10"
+      className="relative w-full bg-[#050505] text-white py-10 sm:py-14 lg:py-20 border-t border-white/10 overflow-hidden"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Subtle Architectural Dot Grid Background */}
+      <div
+        className="absolute inset-0 opacity-[0.03] pointer-events-none z-0"
+        style={{
+          backgroundImage: "radial-gradient(#006837 1px, transparent 1px)",
+          backgroundSize: "60px 60px",
+        }}
+        aria-hidden="true"
+      />
+
+      {/* Ambient Editorial Emerald Glow */}
+      <div
+        className="absolute bottom-0 right-1/4 w-[500px] h-[320px] bg-[#006837]/10 rounded-full blur-[140px] pointer-events-none z-0"
+        aria-hidden="true"
+      />
+
+      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Simple & Clean Header */}
         <div className="text-center max-w-xl mx-auto mb-6 sm:mb-8">
           <h2 className="font-headline italic text-2xl sm:text-3xl md:text-4xl lg:text-[2.75rem] font-medium tracking-tight text-white leading-[1.15] mb-2 sm:mb-3 [text-wrap:balance]">
@@ -113,11 +129,13 @@ export default function ContactOffices() {
               return (
                 <button
                   key={office.id}
+                  id={`office-tab-${office.id}`}
                   type="button"
                   role="tab"
                   aria-selected={isSelected}
+                  aria-controls={`office-panel-${office.id}`}
                   onClick={() => setActiveOfficeId(office.id)}
-                  className={`py-2.5 px-2 rounded-md font-label text-xs sm:text-sm font-semibold tracking-[0.03em] transition-all duration-200 min-h-[44px] flex items-center justify-center gap-1.5 ${
+                  className={`py-2.5 px-2 rounded-md font-label text-xs sm:text-sm font-semibold tracking-[0.03em] transition-all duration-200 min-h-[44px] flex items-center justify-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006837] ${
                     isSelected
                       ? "bg-[#006837] text-white shadow-md shadow-[#006837]/30"
                       : "text-white/70 hover:text-white hover:bg-white/5"
@@ -136,7 +154,13 @@ export default function ContactOffices() {
         </div>
 
         {/* ─── MAP & INFORMATION CONTAINER ─── */}
-        <div className="bg-[#0a0a0a] border border-white/10 rounded-xl overflow-hidden shadow-2xl">
+        <div className="bg-[#0a0a0a] border border-white/10 rounded-xl overflow-hidden shadow-2xl relative">
+          {/* Subtle Gold Architectural Hairline */}
+          <div
+            className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#d4af37]/40 to-transparent pointer-events-none z-10"
+            aria-hidden="true"
+          />
+
           {/* ─── EMBEDDED MAP VIEW (Dark Mode) ─── */}
           <div className="relative w-full h-[280px] xs:h-[320px] sm:h-[400px] lg:h-[460px] bg-[#050505] overflow-hidden">
             <iframe
@@ -160,7 +184,7 @@ export default function ContactOffices() {
                 href={activeOffice.directionsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md bg-[#006837] hover:bg-[#004d29] text-white font-label font-bold text-xs uppercase tracking-[0.08em] transition-colors shadow-lg shadow-black/50 border border-white/10 active:scale-95"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md bg-[#006837] hover:bg-[#004d29] text-white font-label font-bold text-xs uppercase tracking-[0.08em] transition-colors shadow-lg shadow-black/50 border border-white/10 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#39B54A]"
               >
                 <Compass className="w-3.5 h-3.5" />
                 <span>Directions</span>
@@ -170,7 +194,12 @@ export default function ContactOffices() {
           </div>
 
           {/* ─── DETAILS PANEL ─── */}
-          <div className="p-4 sm:p-6 lg:p-8 bg-[#0c0c0c] border-t border-white/10">
+          <div
+            id={`office-panel-${activeOffice.id}`}
+            role="tabpanel"
+            aria-labelledby={`office-tab-${activeOffice.id}`}
+            className="p-4 sm:p-6 lg:p-8 bg-[#0c0c0c] border-t border-white/10"
+          >
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
               {/* Column 1: Address */}
               <div className="space-y-2">
@@ -185,11 +214,11 @@ export default function ContactOffices() {
                   <button
                     type="button"
                     onClick={() =>
-                      handleCopyAddress(activeOffice.id, activeOffice.address)
+                      handleCopy(`${activeOffice.id}-address`, activeOffice.address)
                     }
-                    className="inline-flex items-center gap-1 font-body text-[11px] sm:text-xs text-white/60 hover:text-white transition-colors tracking-[0.01em]"
+                    className="inline-flex items-center gap-1 font-body text-[11px] sm:text-xs text-white/60 hover:text-white transition-colors tracking-[0.01em] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#006837] rounded"
                   >
-                    {copiedId === activeOffice.id ? (
+                    {copiedKey === `${activeOffice.id}-address` ? (
                       <>
                         <Check className="w-3 h-3 text-[#39B54A]" />
                         <span className="text-[#39B54A]">Copied!</span>
@@ -212,25 +241,69 @@ export default function ContactOffices() {
                 </div>
 
                 {activeOffice.phone && activeOffice.phoneLink && (
-                  <div className="flex items-center gap-2 text-xs sm:text-sm">
-                    <Phone className="w-3.5 h-3.5 text-[#39B54A] flex-shrink-0" />
-                    <a
-                      href={activeOffice.phoneLink}
-                      className="font-body text-xs sm:text-sm text-white hover:text-[#39B54A] font-semibold tabular-nums tracking-wide transition-colors flex items-center gap-1"
+                  <div className="flex items-center justify-between gap-2 text-xs sm:text-sm">
+                    <div className="flex items-center gap-2">
+                      <Phone className="w-3.5 h-3.5 text-[#39B54A] flex-shrink-0" />
+                      <a
+                        href={activeOffice.phoneLink}
+                        className="font-body text-xs sm:text-sm text-white hover:text-[#39B54A] font-semibold tabular-nums tracking-wide transition-colors flex items-center gap-1 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#006837] rounded"
+                      >
+                        <span>{activeOffice.phone}</span>
+                      </a>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        handleCopy(`${activeOffice.id}-phone`, activeOffice.phone || "")
+                      }
+                      className="inline-flex items-center gap-1 text-[11px] text-white/50 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#006837] rounded"
+                      title="Copy phone number"
                     >
-                      <span>{activeOffice.phone}</span>
-                    </a>
+                      {copiedKey === `${activeOffice.id}-phone` ? (
+                        <>
+                          <Check className="w-3 h-3 text-[#39B54A]" />
+                          <span className="text-[#39B54A]">Copied</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-3 h-3" />
+                          <span className="hidden xs:inline">Copy</span>
+                        </>
+                      )}
+                    </button>
                   </div>
                 )}
 
-                <div className="flex items-center gap-2 text-xs sm:text-sm">
-                  <Mail className="w-3.5 h-3.5 text-white/50 flex-shrink-0" />
-                  <a
-                    href={`mailto:${activeOffice.email}`}
-                    className="font-body text-xs sm:text-sm text-white hover:text-[#39B54A] transition-colors truncate tracking-[0.01em]"
+                <div className="flex items-center justify-between gap-2 text-xs sm:text-sm">
+                  <div className="flex items-center gap-2 truncate">
+                    <Mail className="w-3.5 h-3.5 text-white/50 flex-shrink-0" />
+                    <a
+                      href={`mailto:${activeOffice.email}`}
+                      className="font-body text-xs sm:text-sm text-white hover:text-[#39B54A] transition-colors truncate tracking-[0.01em] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#006837] rounded"
+                    >
+                      {activeOffice.email}
+                    </a>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      handleCopy(`${activeOffice.id}-email`, activeOffice.email)
+                    }
+                    className="inline-flex items-center gap-1 text-[11px] text-white/50 hover:text-white transition-colors flex-shrink-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#006837] rounded"
+                    title="Copy email address"
                   >
-                    {activeOffice.email}
-                  </a>
+                    {copiedKey === `${activeOffice.id}-email` ? (
+                      <>
+                        <Check className="w-3 h-3 text-[#39B54A]" />
+                        <span className="text-[#39B54A]">Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-3 h-3" />
+                        <span className="hidden xs:inline">Copy</span>
+                      </>
+                    )}
+                  </button>
                 </div>
               </div>
 
@@ -248,7 +321,7 @@ export default function ContactOffices() {
                     href={activeOffice.directionsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-md bg-white/5 hover:bg-white/10 text-white font-label font-bold text-xs uppercase tracking-[0.08em] border border-white/10 transition-colors"
+                    className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-md bg-white/5 hover:bg-white/10 text-white font-label font-bold text-xs uppercase tracking-[0.08em] border border-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006837]"
                   >
                     <MapPin className="w-3.5 h-3.5 text-[#006837]" />
                     <span>Open in Google Maps</span>

@@ -9,6 +9,10 @@ import {
   ArrowRight,
   AlertCircle,
   Loader2,
+  ShieldCheck,
+  Copy,
+  Check,
+  Phone,
 } from "lucide-react";
 
 type FormAudience = "client" | "agency" | "general";
@@ -100,6 +104,15 @@ export default function ContactFormSection({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [referenceId, setReferenceId] = useState("");
+  const [copiedRefId, setCopiedRefId] = useState(false);
+
+  const handleCopyRefId = (text: string) => {
+    if (typeof navigator !== "undefined" && navigator.clipboard) {
+      navigator.clipboard.writeText(text);
+      setCopiedRefId(true);
+      setTimeout(() => setCopiedRefId(false), 2000);
+    }
+  };
 
   // Sync initial tab with URL parameters if present
   React.useEffect(() => {
@@ -232,9 +245,25 @@ export default function ContactFormSection({
   return (
     <section
       id="contact-form-section"
-      className="relative w-full bg-[#050505] text-white py-6 sm:py-10 lg:py-14"
+      className="relative w-full bg-[#050505] text-white py-6 sm:py-10 lg:py-14 overflow-hidden"
     >
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Subtle Architectural Dot Grid Background */}
+      <div
+        className="absolute inset-0 opacity-[0.03] pointer-events-none z-0"
+        style={{
+          backgroundImage: "radial-gradient(#006837 1px, transparent 1px)",
+          backgroundSize: "60px 60px",
+        }}
+        aria-hidden="true"
+      />
+
+      {/* Ambient Editorial Emerald Glow */}
+      <div
+        className="absolute -top-24 left-1/2 -translate-x-1/2 w-full max-w-4xl h-[360px] bg-[#006837]/10 rounded-full blur-[140px] pointer-events-none z-0"
+        aria-hidden="true"
+      />
+
+      <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Main Display Heading & Narrative */}
         <div className="text-center mb-6 sm:mb-8">
           <h1 className="font-headline italic text-3xl sm:text-4xl md:text-5xl lg:text-[3.5rem] font-medium tracking-tight text-white leading-[1.12] mb-3 sm:mb-4 max-w-3xl mx-auto [text-wrap:balance]">
@@ -257,7 +286,7 @@ export default function ContactFormSection({
               role="tab"
               aria-selected={activeAudience === "client"}
               onClick={() => handleAudienceChange("client")}
-              className={`flex items-center justify-center gap-2 py-3 px-3 rounded-md font-label text-xs sm:text-[13px] font-semibold tracking-[0.03em] transition-all duration-200 min-h-[44px] ${
+              className={`flex items-center justify-center gap-2 py-3 px-3 rounded-md font-label text-xs sm:text-[13px] font-semibold tracking-[0.03em] transition-all duration-200 min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006837] ${
                 activeAudience === "client"
                   ? "bg-[#006837] text-white shadow-md shadow-[#006837]/30"
                   : "text-white/70 hover:text-white hover:bg-white/5"
@@ -272,7 +301,7 @@ export default function ContactFormSection({
               role="tab"
               aria-selected={activeAudience === "agency"}
               onClick={() => handleAudienceChange("agency")}
-              className={`flex items-center justify-center gap-2 py-3 px-3 rounded-md font-label text-xs sm:text-[13px] font-semibold tracking-[0.03em] transition-all duration-200 min-h-[44px] ${
+              className={`flex items-center justify-center gap-2 py-3 px-3 rounded-md font-label text-xs sm:text-[13px] font-semibold tracking-[0.03em] transition-all duration-200 min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006837] ${
                 activeAudience === "agency"
                   ? "bg-[#006837] text-white shadow-md shadow-[#006837]/30"
                   : "text-white/70 hover:text-white hover:bg-white/5"
@@ -287,7 +316,7 @@ export default function ContactFormSection({
               role="tab"
               aria-selected={activeAudience === "general"}
               onClick={() => handleAudienceChange("general")}
-              className={`flex items-center justify-center gap-2 py-3 px-3 rounded-md font-label text-xs sm:text-[13px] font-semibold tracking-[0.03em] transition-all duration-200 min-h-[44px] ${
+              className={`flex items-center justify-center gap-2 py-3 px-3 rounded-md font-label text-xs sm:text-[13px] font-semibold tracking-[0.03em] transition-all duration-200 min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006837] ${
                 activeAudience === "general"
                   ? "bg-[#006837] text-white shadow-md shadow-[#006837]/30"
                   : "text-white/70 hover:text-white hover:bg-white/5"
@@ -301,6 +330,12 @@ export default function ContactFormSection({
 
         {/* ─── FORM CONTAINER ─── */}
         <div className="bg-[#0a0a0a] border border-white/10 rounded-xl p-4 sm:p-8 md:p-10 shadow-2xl relative overflow-hidden">
+          {/* Subtle Gold Architectural Hairline */}
+          <div
+            className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#d4af37]/40 to-transparent pointer-events-none"
+            aria-hidden="true"
+          />
+
           {isSubmitted ? (
             /* ─── SUBMISSION CONFIRMATION STATE ─── */
             <div className="text-center py-6 sm:py-10 animate-in fade-in duration-500">
@@ -308,8 +343,26 @@ export default function ContactFormSection({
                 <CheckCircle2 className="w-7 h-7" />
               </div>
 
-              <div className="inline-block px-3 py-1 rounded bg-white/5 border border-white/10 font-mono text-xs tabular-nums tracking-wider text-white/80 mb-3">
-                Reference ID: <span className="text-[#39B54A] font-bold">{referenceId}</span>
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-white/5 border border-white/10 font-mono text-xs tabular-nums tracking-wider text-white/80 mb-3">
+                <span>Reference ID: <strong className="text-[#39B54A] font-bold">{referenceId}</strong></span>
+                <button
+                  type="button"
+                  onClick={() => handleCopyRefId(referenceId)}
+                  className="inline-flex items-center gap-1 text-[11px] text-white/60 hover:text-white transition-colors ml-1 pl-2 border-l border-white/10 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#006837] rounded"
+                  title="Copy Reference ID"
+                >
+                  {copiedRefId ? (
+                    <>
+                      <Check className="w-3 h-3 text-[#39B54A]" />
+                      <span className="text-[#39B54A]">Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3 h-3" />
+                      <span>Copy</span>
+                    </>
+                  )}
+                </button>
               </div>
 
               <h3 className="font-headline italic text-2xl sm:text-3xl lg:text-4xl text-white font-medium mb-2.5 [text-wrap:balance]">
@@ -347,6 +400,16 @@ export default function ContactFormSection({
                 </div>
               </div>
 
+              <p className="text-xs text-white/50 mb-6 flex items-center justify-center gap-1.5 flex-wrap">
+                <span>Need urgent workforce deployment?</span>
+                <a
+                  href="tel:+971559996543"
+                  className="text-[#d4af37] font-semibold hover:underline tabular-nums"
+                >
+                  Call Dubai HQ directly (+971 55 999 6543)
+                </a>
+              </p>
+
               <button
                 type="button"
                 onClick={resetForm}
@@ -370,6 +433,7 @@ export default function ContactFormSection({
                         id="companyName"
                         name="companyName"
                         type="text"
+                        autoComplete="organization"
                         value={formData.companyName}
                         onChange={handleChange}
                         placeholder="e.g. Al Naboodah Construction"
@@ -392,6 +456,7 @@ export default function ContactFormSection({
                         id="jobTitle"
                         name="jobTitle"
                         type="text"
+                        autoComplete="organization-title"
                         value={formData.jobTitle}
                         onChange={handleChange}
                         placeholder="e.g. Operations Manager"
@@ -451,10 +516,11 @@ export default function ContactFormSection({
                         <button
                           key={vol}
                           type="button"
+                          aria-pressed={formData.workforceVolume === vol}
                           onClick={() =>
                             setFormData((prev) => ({ ...prev, workforceVolume: vol }))
                           }
-                          className={`py-2.5 px-3 rounded-md font-body text-xs sm:text-[13px] tabular-nums tracking-[0.02em] border text-center transition-all min-h-[44px] flex items-center justify-center ${
+                          className={`py-2.5 px-3 rounded-md font-body text-xs sm:text-[13px] tabular-nums tracking-[0.02em] border text-center transition-all min-h-[44px] flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006837] ${
                             formData.workforceVolume === vol
                               ? "bg-[#006837]/30 border-[#006837] text-white font-semibold shadow-sm"
                               : "bg-white/[0.03] border-white/10 text-white/70 hover:border-white/25 hover:text-white font-medium"
@@ -480,6 +546,7 @@ export default function ContactFormSection({
                         id="agencyName"
                         name="agencyName"
                         type="text"
+                        autoComplete="organization"
                         value={formData.agencyName}
                         onChange={handleChange}
                         placeholder="e.g. Apex Overseas Ltd."
@@ -502,6 +569,7 @@ export default function ContactFormSection({
                         id="agencyCountry"
                         name="agencyCountry"
                         type="text"
+                        autoComplete="country-name"
                         value={formData.agencyCountry}
                         onChange={handleChange}
                         placeholder="e.g. India (Mumbai) / Nepal (Kathmandu)"
@@ -525,6 +593,7 @@ export default function ContactFormSection({
                       id="licenseNumber"
                       name="licenseNumber"
                       type="text"
+                      autoComplete="off"
                       value={formData.licenseNumber}
                       onChange={handleChange}
                       placeholder="e.g. License or Registration ID"
@@ -551,8 +620,9 @@ export default function ContactFormSection({
                           <button
                             key={spec}
                             type="button"
+                            aria-pressed={isSelected}
                             onClick={() => toggleSpecialty(spec)}
-                            className={`py-2 px-2.5 rounded-md font-body text-xs sm:text-[13px] border text-left transition-all min-h-[40px] flex items-center justify-between ${
+                            className={`py-2 px-2.5 rounded-md font-body text-xs sm:text-[13px] border text-left transition-all min-h-[40px] flex items-center justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006837] ${
                               isSelected
                                 ? "bg-[#006837]/30 border-[#006837] text-white font-semibold"
                                 : "bg-white/[0.03] border-white/10 text-white/70 hover:border-white/20 hover:text-white font-normal"
@@ -603,6 +673,7 @@ export default function ContactFormSection({
                       id="fullName"
                       name="fullName"
                       type="text"
+                      autoComplete="name"
                       value={formData.fullName}
                       onChange={handleChange}
                       placeholder="e.g. Tariq Mansoor"
@@ -625,6 +696,8 @@ export default function ContactFormSection({
                       id="email"
                       name="email"
                       type="email"
+                      autoComplete="email"
+                      inputMode="email"
                       value={formData.email}
                       onChange={handleChange}
                       placeholder="e.g. name@company.com"
@@ -648,6 +721,8 @@ export default function ContactFormSection({
                     id="phone"
                     name="phone"
                     type="tel"
+                    autoComplete="tel"
+                    inputMode="tel"
                     value={formData.phone}
                     onChange={handleChange}
                     placeholder="e.g. +971 50 123 4567"
@@ -696,12 +771,12 @@ export default function ContactFormSection({
                 </div>
               </div>
 
-              {/* ─── SUBMIT ACTION ─── */}
+              {/* ─── SUBMIT ACTION & REASSURANCE ─── */}
               <div className="pt-2">
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full min-h-[48px] sm:min-h-[52px] px-6 py-3.5 rounded-md bg-[#006837] hover:bg-[#004d29] disabled:opacity-50 text-white font-label text-xs sm:text-sm font-bold uppercase tracking-[0.14em] transition-all duration-200 flex items-center justify-center gap-2 active:scale-98 shadow-lg shadow-[#006837]/20"
+                  className="w-full min-h-[48px] sm:min-h-[52px] px-6 py-3.5 rounded-md bg-[#006837] hover:bg-[#004d29] disabled:opacity-50 text-white font-label text-xs sm:text-sm font-bold uppercase tracking-[0.14em] transition-all duration-200 flex items-center justify-center gap-2 active:scale-98 shadow-lg shadow-[#006837]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#39B54A]"
                 >
                   {isSubmitting ? (
                     <>
@@ -721,6 +796,25 @@ export default function ContactFormSection({
                     </>
                   )}
                 </button>
+
+                {/* Enterprise Trust & SLA Reassurance Strip */}
+                <div className="mt-4 pt-3.5 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-xs text-white/65">
+                  <div className="flex items-center gap-1.5 text-center sm:text-left">
+                    <ShieldCheck className="w-3.5 h-3.5 text-[#39B54A] flex-shrink-0" />
+                    <span>Direct review by Dubai HQ. Inquiries answered within 24 hours.</span>
+                  </div>
+                  <div className="flex items-center gap-1.5 font-medium text-white/80">
+                    <span className="text-white/40 hidden sm:inline">•</span>
+                    <Phone className="w-3 h-3 text-[#d4af37] flex-shrink-0" />
+                    <span>Urgent mobilization:</span>
+                    <a
+                      href="tel:+971559996543"
+                      className="text-[#d4af37] hover:text-[#e5c158] font-semibold tabular-nums underline decoration-white/20 hover:decoration-[#d4af37] transition-colors"
+                    >
+                      +971 55 999 6543
+                    </a>
+                  </div>
+                </div>
               </div>
             </form>
           )}
