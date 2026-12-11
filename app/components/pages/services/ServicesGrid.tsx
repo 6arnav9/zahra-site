@@ -33,8 +33,8 @@ const SERVICES_LIST: ServiceCard[] = [
     title: "Construction Recruitment...",
     description: "Construction Recruitment Services for Global Projects | Al Zahra HR",
     icon: HardHat,
-    iconColor: "#d4af37",
-    iconBg: "rgba(212, 175, 55, 0.15)",
+    iconColor: "#185D33",
+    iconBg: "rgba(24, 93, 51, 0.15)",
   },
   {
     id: "europe-staffing",
@@ -50,8 +50,8 @@ const SERVICES_LIST: ServiceCard[] = [
     description:
       "As one of the best helping hands in the recruitment process, Al Zahra HR is one of the best recruitment process and talent acquisition partners.",
     icon: Users2,
-    iconColor: "#d4af37",
-    iconBg: "rgba(212, 175, 55, 0.15)",
+    iconColor: "#185D33",
+    iconBg: "rgba(24, 93, 51, 0.15)",
   },
   {
     id: "bpo-services",
@@ -68,8 +68,8 @@ const SERVICES_LIST: ServiceCard[] = [
     description:
       "Al Zahra HR is a no. 1 payroll staffing agency and gives specialized payroll outsourcing solutions.",
     icon: Handshake,
-    iconColor: "#d4af37",
-    iconBg: "rgba(212, 175, 55, 0.15)",
+    iconColor: "#185D33",
+    iconBg: "rgba(24, 93, 51, 0.15)",
   },
   {
     id: "shutdown-turnaround",
@@ -86,8 +86,8 @@ const SERVICES_LIST: ServiceCard[] = [
     description:
       "Al Zahra HR has the best executive recruiters who deploy the best manpower globally and choose the best job roles for top leadership.",
     icon: UserCheck,
-    iconColor: "#d4af37",
-    iconBg: "rgba(212, 175, 55, 0.15)",
+    iconColor: "#185D33",
+    iconBg: "rgba(24, 93, 51, 0.15)",
   },
   {
     id: "permanent-migration",
@@ -104,8 +104,8 @@ const SERVICES_LIST: ServiceCard[] = [
     description:
       "Al Zahra HR provides the best manpower recruitment services across the globe for skilled and unskilled candidates.",
     icon: Building,
-    iconColor: "#d4af37",
-    iconBg: "rgba(212, 175, 55, 0.15)",
+    iconColor: "#185D33",
+    iconBg: "rgba(24, 93, 51, 0.15)",
   },
   {
     id: "turnkey-solutions",
@@ -122,8 +122,8 @@ const SERVICES_LIST: ServiceCard[] = [
     description:
       "Al Zahra HR provides the best-skilled manpower for different industries and provides the best manpower outsourcing solutions.",
     icon: Users,
-    iconColor: "#d4af37",
-    iconBg: "rgba(212, 175, 55, 0.15)",
+    iconColor: "#185D33",
+    iconBg: "rgba(24, 93, 51, 0.15)",
   },
   {
     id: "international-recruitment",

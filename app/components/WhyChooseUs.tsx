@@ -12,14 +12,14 @@ const FEATURES = [
     id: "01",
     title: "Global Reach, Local Expertise",
     description:
-      "We bridge continents to bring you the best. With strategic hubs in Dubai, India, and Nepal, Al Zahra commands a vast, elite network of professionals ready to deploy across the Middle East and Europe at a moment's notice.",
+      "With offices in Dubai, India, and Nepal and partner agencies across confirmed source countries, Al Zahra HR serves employers across the Gulf and Europe.",
     image:
       "https://images.pexels.com/photos/325185/pexels-photo-325185.jpeg?auto=compress&cs=tinysrgb&w=1920",
     isStats: false,
   },
   {
     id: "02",
-    title: "100% Ethical Sourcing",
+    title: "Structured Screening",
     description:
       "Integrity is our foundation. Our uncompromising screening process ensures that every candidate is treated with dignity and every partner receives vetted, highly compliant talent that reflects your company's values.",
     image:
@@ -30,7 +30,7 @@ const FEATURES = [
     id: "03",
     title: "Rapid & Compliant Deployment",
     description:
-      "In global infrastructure, timing is everything. Our specialized mobilization teams navigate complex logistics and immigration with surgical precision, ensuring your workforce is on-site and operational exactly when you need them.",
+      "Our teams coordinate trade checks, documentation, and travel arrangements so selected candidates depart on schedule.",
     image:
       "https://images.pexels.com/photos/6169052/pexels-photo-6169052.jpeg?auto=compress&cs=tinysrgb&w=1920",
     isStats: false,
@@ -368,10 +368,10 @@ const WhyChooseUs = () => {
                         }}
                       >
                         {[
-                          { target: 20,   suffix: "+", duration: 2000, label: "Years of Human Resources" },
-                          { target: 5000, suffix: "+", duration: 2500, label: "Strategic Deployments" },
-                          { target: 40,   suffix: "+", duration: 1500, label: "Specialized Sectors" },
-                          { target: 100,  suffix: "%", duration: 1000, label: "Compliant Ethics" },
+                          { target: 2001, suffix: "",  duration: 1500, label: "Operating Since" },
+                          { target: 500000, suffix: "+", duration: 2200, label: "Workers Deployed" },
+                          { target: 13,   suffix: "+", duration: 1500, label: "Countries Served" },
+                          { target: 6,    suffix: "",  duration: 1000, label: "Process Steps" },
                         ].map((stat) => (
                           <div key={stat.label} className="flex flex-col" style={{ gap: isWatch ? 1 : 6 }}>
                             <AnimatedCounter

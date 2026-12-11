@@ -37,12 +37,12 @@ export const Button: React.FC<ButtonProps> = ({
   // Variant configurations
   const variantClasses = {
     primary:
-      "bg-brand-green text-white hover:scale-[1.02] hover:shadow-[0_0_35px_rgba(0,104,55,0.35)] hover:bg-brand-green-deep",
+      "bg-brand-green text-white hover:bg-brand-green-deep",
     secondary:
-      "bg-brand-gold text-brand-ink hover:scale-[1.02] hover:shadow-[0_0_35px_rgba(212,175,55,0.25)]",
+      "bg-brand-green-deep text-white hover:bg-brand-green",
     outline:
-      "border border-white/25 text-white hover:text-white hover:border-brand-gold/60 hover:bg-brand-gold/10 backdrop-blur-sm",
-    text: "text-brand-green hover:text-brand-green-light tracking-widest px-0 py-0",
+      "border border-white/25 text-white hover:text-white hover:border-brand-green hover:bg-brand-green/10",
+    text: "text-brand-green hover:text-brand-green-deep tracking-widest px-0 py-0",
   };
 
   const mobileWidthClass = fullWidthOnMobile ? "w-full max-w-[280px] sm:w-auto sm:max-w-none" : "w-fit";

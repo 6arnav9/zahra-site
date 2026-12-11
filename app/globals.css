@@ -5,12 +5,11 @@
   --foreground: #ffffff;
   
   /* Al Zahra Brand Colors */
-  --color-brand-green: #006837;
-  --color-brand-green-deep: #004d29;
-  --color-brand-green-light: #39B54A;
+  --color-brand-green: #185D33;
+  --color-brand-green-deep: #114425;
+  --color-brand-green-light: #185D33;
   --color-brand-ink: #050505;
   --color-brand-pearl: #fdfdfd;
-  --color-brand-gold: #d4af37;
 }
 
 @theme inline {
@@ -28,7 +27,6 @@
   --color-brand-green-light: var(--color-brand-green-light);
   --color-brand-ink: var(--color-brand-ink);
   --color-brand-pearl: var(--color-brand-pearl);
-  --color-brand-gold: var(--color-brand-gold);
   
   /* Fonts */
   --font-cinzel: var(--font-cinzel), Cinzel, serif;

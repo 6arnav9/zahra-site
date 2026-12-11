@@ -155,9 +155,8 @@ export default function ContactOffices() {
 
         {/* ─── MAP & INFORMATION CONTAINER ─── */}
         <div className="bg-[#0a0a0a] border border-white/10 rounded-xl overflow-hidden shadow-2xl relative">
-          {/* Subtle Gold Architectural Hairline */}
           <div
-            className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#d4af37]/40 to-transparent pointer-events-none z-10"
+            className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#185D33]/40 to-transparent pointer-events-none z-10"
             aria-hidden="true"
           />
 
@@ -203,7 +202,7 @@ export default function ContactOffices() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
               {/* Column 1: Address */}
               <div className="space-y-2">
-                <div className="font-label text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-[#d4af37] flex items-center gap-1.5">
+                <div className="font-label text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-[#185D33] flex items-center gap-1.5">
                   <Building2 className="w-3.5 h-3.5" />
                   <span>Address</span>
                 </div>
@@ -235,7 +234,7 @@ export default function ContactOffices() {
 
               {/* Column 2: Contact Details */}
               <div className="space-y-2.5">
-                <div className="font-label text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-[#d4af37] flex items-center gap-1.5">
+                <div className="font-label text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-[#185D33] flex items-center gap-1.5">
                   <Phone className="w-3.5 h-3.5" />
                   <span>Contact Details</span>
                 </div>
@@ -309,7 +308,7 @@ export default function ContactOffices() {
 
               {/* Column 3: Office Hours */}
               <div className="space-y-2">
-                <div className="font-label text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-[#d4af37] flex items-center gap-1.5">
+                <div className="font-label text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-[#185D33] flex items-center gap-1.5">
                   <Clock className="w-3.5 h-3.5" />
                   <span>Office Hours</span>
                 </div>

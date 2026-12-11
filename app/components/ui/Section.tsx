@@ -9,7 +9,7 @@ interface SectionProps extends React.HTMLAttributes<HTMLElement> {
   gridSize?: "sm" | "md" | "lg";
   showGlow?: boolean;
   glowPosition?: "center" | "right" | "bottom" | "top-right";
-  glowColor?: "green" | "gold";
+  glowColor?: "green";
   paddingSize?: "none" | "sm" | "md" | "lg" | "xl";
   className?: string;
   children: React.ReactNode;
@@ -63,7 +63,6 @@ export const Section = React.forwardRef<HTMLElement, SectionProps>(
 
     const glowColors = {
       green: "bg-brand-green/10 blur-[140px]",
-      gold: "bg-brand-gold/5 blur-[120px]",
     };
 
     return (

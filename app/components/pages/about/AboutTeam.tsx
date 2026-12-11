@@ -25,14 +25,14 @@ const TEAM_MEMBERS: TeamMember[] = [
     name: "Ashish Kumar Singh",
     role: "CEO & FOUNDER",
     badge: "CEO & FOUNDER",
-    accentColor: "#D4AF37", // Metallic Gold
-    glowColor: "rgba(212, 175, 55, 0.25)",
+    accentColor: "#185D33",
+    glowColor: "rgba(24, 93, 51, 0.2)",
     image: "/ceo-headshot2.png",
-    fullBio: "Ashish Kumar Singh is the Chief Executive Officer and Founder of Al Zahra HR. He directs global corporate vision, strategic workforce mobilization, and Tier-1 infrastructure deployment across the Middle East, Asia, and Europe.",
+    fullBio: "Ashish Kumar Singh is the Founder and CEO of Al Zahra Human Resource Consultancy.",
     milestones: [
-      "Founder & Strategic Visionary",
-      "200,000+ Specialists Mobilized",
-      "Tier-1 GCC Infrastructure Advisory",
+      "Founded Al Zahra in 2001",
+      "Dubai, India & Nepal Offices",
+      "Gulf & Europe Client Partnerships",
     ],
     linkedin: "https://linkedin.com",
     email: "ashish.singh@alzahrahr.com",
@@ -42,14 +42,14 @@ const TEAM_MEMBERS: TeamMember[] = [
     name: "Lata Singh",
     role: "COO — INDIA OPERATIONS",
     badge: "COO — INDIA OPERATIONS",
-    accentColor: "#006837", // Deep Emerald
-    glowColor: "rgba(0, 104, 55, 0.3)",
+    accentColor: "#185D33",
+    glowColor: "rgba(24, 93, 51, 0.2)",
     image: "/coo-india.png",
-    fullBio: "Lata Singh serves as the Chief Operations Officer of Al Zahra HR, directing all recruitment operations, compliance frameworks, and ethical sourcing networks across the Indian regional office.",
+    fullBio: "Lata Singh serves as the Chief Operations Officer of Al Zahra HR, directing recruitment operations across the Indian regional office.",
     milestones: [
       "India Regional Operations Lead",
-      "Zero-Fee Ethical Mobility Standard",
-      "100,000+ Deployed Talent Network",
+      "Structured Screening Workflows",
+      "Regional Sourcing Coordination",
     ],
     linkedin: "https://linkedin.com",
     email: "lata.singh@alzahrahr.com",
@@ -59,8 +59,8 @@ const TEAM_MEMBERS: TeamMember[] = [
     name: "Kshitij Dhungana",
     role: "CHAIRMAN — NEPAL OPERATIONS",
     badge: "CHAIRMAN — NEPAL OPERATIONS",
-    accentColor: "#E6A100", // Imperial Amber
-    glowColor: "rgba(230, 161, 0, 0.25)",
+    accentColor: "#185D33",
+    glowColor: "rgba(24, 93, 51, 0.2)",
     image: "/chairman-nepal.png",
     fullBio: "Kshitij Dhungana serves as Chairman of Al Zahra HR, overseeing executive operations, strategic management, and institutional recruitment partnerships across the Nepal regional office.",
     milestones: [
@@ -153,7 +153,7 @@ export default function AboutTeam() {
           <div
             className="absolute inset-0 opacity-[0.05] transition-transform duration-300 ease-out"
             style={{
-              backgroundImage: `radial-gradient(${activeMember?.accentColor || "#D4AF37"} 1.2px, transparent 1.2px)`,
+              backgroundImage: `radial-gradient(${activeMember?.accentColor || "#185D33"} 1.2px, transparent 1.2px)`,
               backgroundSize: "48px 48px",
               transform: `translateX(${-scrollProgress * 120}px)`,
             }}
@@ -163,7 +163,7 @@ export default function AboutTeam() {
           <div
             className="absolute top-1/2 left-1/3 -translate-y-1/2 w-[300px] xs:w-[650px] h-[300px] xs:h-[650px] rounded-full blur-[240px] transition-all duration-700 ease-out"
             style={{
-              backgroundColor: activeMember?.accentColor || "#D4AF37",
+              backgroundColor: activeMember?.accentColor || "#185D33",
               opacity: 0.16,
               transform: `translate(${-translateVW * 3}px, -50%)`,
             }}
@@ -180,7 +180,7 @@ export default function AboutTeam() {
           }`}
         >
           <span
-            className={`font-label font-bold uppercase tracking-[0.2em] text-brand-gold drop-shadow-[0_0_12px_rgba(212,175,55,0.3)] mb-0.5 ${
+            className={`font-label font-bold uppercase tracking-[0.2em] text-brand-green mb-0.5 ${
               isWatch ? "text-[5.5px]" : "text-[9px] xs:text-[11px] sm:text-xs"
             }`}
           >
@@ -195,7 +195,7 @@ export default function AboutTeam() {
                 : "text-sm xs:text-xl sm:text-2xl md:text-3xl lg:text-5xl"
             }`}
           >
-            Meet our <span className="text-brand-gold font-normal">Leadership.</span>
+            Meet our <span className="text-brand-green font-normal">Leadership.</span>
           </h2>
         </div>
 
@@ -254,10 +254,10 @@ export default function AboutTeam() {
           <div className="relative z-20 max-w-7xl mx-auto w-full px-6 sm:px-12 lg:px-16 flex items-center justify-center shrink-0 pt-0.5">
             <div className="w-36 sm:w-48 h-1 bg-white/10 rounded-full overflow-hidden">
               <div
-                className="h-full transition-all duration-300 shadow-[0_0_12px_rgba(212,175,55,0.6)]"
+                className="h-full transition-all duration-300"
                 style={{
                   width: `${((activeIndex + 1) / TEAM_MEMBERS.length) * 100}%`,
-                  backgroundColor: activeMember?.accentColor || "#D4AF37",
+                  backgroundColor: activeMember?.accentColor || "#185D33",
                 }}
               />
             </div>
@@ -318,7 +318,7 @@ function OverdriveExecutiveCard({
     return (
       <div className="relative w-full max-w-[120px] overflow-hidden rounded-brand-md bg-black/90 backdrop-blur-2xl border border-white/15 p-1 shadow-xl flex flex-col text-center items-center mx-auto shrink-0">
         {/* Headshot */}
-        <div className="relative w-[36px] aspect-[4/5] mx-auto rounded-brand-sm overflow-hidden border border-brand-gold/40 shadow-md bg-black/80 mb-0.5 shrink-0">
+        <div className="relative w-[36px] aspect-[4/5] mx-auto rounded-brand-sm overflow-hidden border border-brand-green/40 shadow-md bg-black/80 mb-0.5 shrink-0">
           <Image
             src={member.image}
             alt={member.name}
@@ -353,7 +353,7 @@ function OverdriveExecutiveCard({
         <div className="grid grid-cols-12 gap-2.5 xs:gap-3.5 items-center text-left">
           {/* Left Column: Compact Executive Portrait */}
           <div className="col-span-4 flex flex-col items-center justify-center">
-            <div className="relative w-full aspect-[4/5] max-w-[110px] xs:max-w-[130px] rounded-brand-md overflow-hidden border border-brand-gold/40 shadow-xl bg-black/80">
+            <div className="relative w-full aspect-[4/5] max-w-[110px] xs:max-w-[130px] rounded-brand-md overflow-hidden border border-brand-green/40 shadow-xl bg-black/80">
               <Image
                 src={member.image}
                 alt={member.name}
@@ -393,7 +393,7 @@ function OverdriveExecutiveCard({
               <div className="grid grid-cols-1 gap-0.5">
                 {member.milestones.map((item, idx) => (
                   <div key={idx} className="flex items-center text-[8px] xs:text-[9px] text-white/90">
-                    <span className="font-bold mr-1 text-brand-gold">
+                    <span className="font-bold mr-1 text-brand-green">
                       &#10003;
                     </span>
                     <span>{item}</span>
@@ -416,7 +416,7 @@ function OverdriveExecutiveCard({
                 href={`mailto:${member.email}`}
                 variant="outline"
                 size="sm"
-                className="flex-1 px-1 py-1 text-[7.5px] xs:text-[8.5px] font-bold tracking-wider text-center border-white/20 hover:border-brand-gold/60"
+                className="flex-1 px-1 py-1 text-[7.5px] xs:text-[8.5px] font-bold tracking-wider text-center border-white/20 hover:border-brand-green/60"
               >
                 DIRECT INQUIRY
               </Button>
@@ -434,7 +434,7 @@ function OverdriveExecutiveCard({
         className="relative w-full max-w-[290px] xs:max-w-[340px] sm:max-w-[360px] overflow-hidden rounded-brand-lg bg-black/80 backdrop-blur-2xl border border-white/15 p-2.5 xs:p-4 sm:p-5 shadow-[0_20px_50px_rgba(0,0,0,0.85)] flex flex-col text-left mx-auto shrink-0"
       >
         {/* Centered High-Res Executive Headshot */}
-        <div className="relative w-[115px] xs:w-[165px] sm:w-[185px] aspect-[4/5] mx-auto rounded-brand-md overflow-hidden border border-brand-gold/40 shadow-2xl bg-black/80 mb-1.5 xs:mb-3 shrink-0">
+        <div className="relative w-[115px] xs:w-[165px] sm:w-[185px] aspect-[4/5] mx-auto rounded-brand-md overflow-hidden border border-brand-green/40 shadow-2xl bg-black/80 mb-1.5 xs:mb-3 shrink-0">
           <Image
             src={member.image}
             alt={member.name}
@@ -473,7 +473,7 @@ function OverdriveExecutiveCard({
             <div className="flex flex-col gap-0.5 xs:gap-1">
               {member.milestones.map((item, idx) => (
                 <div key={idx} className="flex items-center text-[8.5px] xs:text-[10.5px] text-white/90">
-                  <span className="font-bold mr-1 text-brand-gold">
+                  <span className="font-bold mr-1 text-brand-green">
                     &#10003;
                   </span>
                   <span>{item}</span>
@@ -496,7 +496,7 @@ function OverdriveExecutiveCard({
               href={`mailto:${member.email}`}
               variant="outline"
               size="sm"
-              className="flex-1 px-1 py-1 xs:py-2 text-[8px] xs:text-[10px] font-bold tracking-wider text-center border-white/20 hover:border-brand-gold/60"
+              className="flex-1 px-1 py-1 xs:py-2 text-[8px] xs:text-[10px] font-bold tracking-wider text-center border-white/20 hover:border-brand-green/60"
             >
               DIRECT INQUIRY
             </Button>
@@ -513,7 +513,7 @@ function OverdriveExecutiveCard({
       onMouseMove={handleMouseMove}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      className={`relative overflow-hidden rounded-brand-lg bg-black/80 backdrop-blur-2xl border border-white/15 hover:border-brand-gold/60 shadow-[0_24px_60px_rgba(0,0,0,0.85)] group transition-all duration-300 ease-out cursor-pointer ${
+      className={`relative overflow-hidden rounded-brand-lg bg-black/80 backdrop-blur-2xl border border-white/15 hover:border-brand-green/60 shadow-[0_24px_60px_rgba(0,0,0,0.85)] group transition-all duration-300 ease-out cursor-pointer ${
         isShortViewport ? "p-4 sm:p-5 md:p-5 lg:p-6" : "p-4 xs:p-5 sm:p-6 md:p-7 lg:p-8 xl:p-10"
       }`}
       style={{
@@ -545,7 +545,7 @@ function OverdriveExecutiveCard({
                 : "max-w-[200px] xs:max-w-[220px] sm:max-w-[210px] md:max-w-[240px] lg:max-w-[280px] xl:max-w-none"
             }`}
             style={{
-              borderColor: isHovered ? member.accentColor : "rgba(212, 175, 55, 0.4)",
+              borderColor: isHovered ? member.accentColor : "rgba(24, 93, 51, 0.4)",
             }}
           >
             <Image
@@ -635,7 +635,7 @@ function OverdriveExecutiveCard({
               href={`mailto:${member.email}`}
               variant="outline"
               size="sm"
-              className={`font-bold tracking-wider border-white/20 hover:border-brand-gold/60 ${
+              className={`font-bold tracking-wider border-white/20 hover:border-brand-green/60 ${
                 isShortViewport
                   ? "px-3.5 sm:px-4 py-1.5 text-[10.5px] sm:text-xs"
                   : "px-4 sm:px-5 py-2 text-[11px] sm:text-xs"

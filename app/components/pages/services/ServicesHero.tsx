@@ -13,7 +13,7 @@ export default function ServicesHero() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 -right-40 w-[350px] h-[350px] rounded-full bg-[#d4af37]/8 blur-[100px]"
+        className="pointer-events-none absolute top-1/2 -right-40 w-[350px] h-[350px] rounded-full bg-[#185D33]/8 blur-[100px]"
       />
 
       {/* Subtle Dot Grid */}
@@ -41,8 +41,8 @@ export default function ServicesHero() {
           {/* Right Column: Clean Editorial Visual Illustration */}
           <div className="lg:col-span-5 flex justify-center">
             <div className="relative w-full max-w-md p-6 sm:p-8 rounded-xl bg-[#0a0a0a] border border-white/10 shadow-2xl overflow-hidden group">
-              {/* Subtle gold accent corner hairline */}
-              <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-[#d4af37]/15 via-transparent to-transparent pointer-events-none" />
+              {/* Subtle green accent corner hairline */}
+              <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-[#185D33]/15 via-transparent to-transparent pointer-events-none" />
 
               {/* Graphic Motif representing Global Talent Network */}
               <div className="flex flex-col items-center justify-center py-6 text-center">
@@ -50,7 +50,7 @@ export default function ServicesHero() {
                   <div className="w-20 h-20 rounded-full bg-[#006837]/20 border border-[#006837]/40 flex items-center justify-center text-[#39B54A] shadow-[0_0_30px_rgba(0,104,55,0.3)]">
                     <Globe2 className="w-10 h-10" />
                   </div>
-                  <div className="absolute -top-2 -right-2 w-9 h-9 rounded-full bg-[#0a0a0a] border border-[#d4af37]/40 flex items-center justify-center text-[#d4af37]">
+                  <div className="absolute -top-2 -right-2 w-9 h-9 rounded-full bg-[#0a0a0a] border border-[#185D33]/40 flex items-center justify-center text-[#185D33]">
                     <Award className="w-4 h-4" />
                   </div>
                   <div className="absolute -bottom-2 -left-2 w-9 h-9 rounded-full bg-[#0a0a0a] border border-white/20 flex items-center justify-center text-white/80">
@@ -78,7 +78,7 @@ export default function ServicesHero() {
                     </div>
                   </div>
                   <div className="flex items-center gap-2 text-left">
-                    <Briefcase className="w-4 h-4 text-[#d4af37] shrink-0" />
+                    <Briefcase className="w-4 h-4 text-[#185D33] shrink-0" />
                     <div>
                       <span className="font-label text-[10px] text-white/50 uppercase tracking-wider block">
                         Workforce

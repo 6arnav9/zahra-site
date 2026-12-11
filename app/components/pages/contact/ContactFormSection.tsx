@@ -69,8 +69,8 @@ const INDUSTRY_OPTIONS = [
 const VOLUME_OPTIONS = [
   "Under 50",
   "50 - 200",
-  "200 - 500",
-  "500+",
+  "200 - 499",
+  "500 or more",
 ];
 
 const DEPLOYMENT_COUNTRIES = [
@@ -330,9 +330,8 @@ export default function ContactFormSection({
 
         {/* ─── FORM CONTAINER ─── */}
         <div className="bg-[#0a0a0a] border border-white/10 rounded-xl p-4 sm:p-8 md:p-10 shadow-2xl relative overflow-hidden">
-          {/* Subtle Gold Architectural Hairline */}
           <div
-            className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#d4af37]/40 to-transparent pointer-events-none"
+            className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#185D33]/40 to-transparent pointer-events-none"
             aria-hidden="true"
           />
 
@@ -370,7 +369,7 @@ export default function ContactFormSection({
               </h3>
 
               <p className="font-body text-sm sm:text-base text-white/75 max-w-[48ch] mx-auto leading-[1.65] [text-wrap:pretty] mb-6">
-                Thank you, <span className="text-white font-semibold">{formData.fullName}</span>. We have received your request. Our team will review your details and get back to you within 24 hours.
+                Thank you, <span className="text-white font-semibold">{formData.fullName}</span>. We have received your request and our team will review your details.
               </p>
 
               <div className="p-4 rounded-lg bg-white/[0.03] border border-white/10 max-w-md mx-auto mb-6 text-left font-body text-xs sm:text-[13px] text-white/80 space-y-2">
@@ -396,7 +395,7 @@ export default function ContactFormSection({
                 )}
                 <div className="flex justify-between py-1">
                   <span className="text-white/50">Office:</span>
-                  <span className="font-medium text-[#d4af37]">Dubai Headquarters</span>
+                  <span className="font-medium text-[#185D33]">Dubai Headquarters</span>
                 </div>
               </div>
 
@@ -404,7 +403,7 @@ export default function ContactFormSection({
                 <span>Need urgent workforce deployment?</span>
                 <a
                   href="tel:+971559996543"
-                  className="text-[#d4af37] font-semibold hover:underline tabular-nums"
+                  className="text-[#185D33] font-semibold hover:underline tabular-nums"
                 >
                   Call Dubai HQ directly (+971 55 999 6543)
                 </a>
@@ -801,15 +800,15 @@ export default function ContactFormSection({
                 <div className="mt-4 pt-3.5 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-xs text-white/65">
                   <div className="flex items-center gap-1.5 text-center sm:text-left">
                     <ShieldCheck className="w-3.5 h-3.5 text-[#39B54A] flex-shrink-0" />
-                    <span>Direct review by Dubai HQ. Inquiries answered within 24 hours.</span>
+                    <span>Direct review by Dubai HQ.</span>
                   </div>
                   <div className="flex items-center gap-1.5 font-medium text-white/80">
                     <span className="text-white/40 hidden sm:inline">•</span>
-                    <Phone className="w-3 h-3 text-[#d4af37] flex-shrink-0" />
+                    <Phone className="w-3 h-3 text-[#185D33] flex-shrink-0" />
                     <span>Urgent mobilization:</span>
                     <a
                       href="tel:+971559996543"
-                      className="text-[#d4af37] hover:text-[#e5c158] font-semibold tabular-nums underline decoration-white/20 hover:decoration-[#d4af37] transition-colors"
+                      className="text-[#185D33] hover:text-[#114425] font-semibold tabular-nums underline decoration-white/20 hover:decoration-[#185D33] transition-colors"
                     >
                       +971 55 999 6543
                     </a>

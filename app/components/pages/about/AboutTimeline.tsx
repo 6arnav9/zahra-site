@@ -24,10 +24,10 @@ const MILESTONES: Milestone[] = [
     description: "Founded in New Delhi with a singular vision: establishing an ethical, institutional bridge between skilled workforce hubs in Asia and key infrastructure sectors across the GCC.",
     metric: "2001",
     metricLabel: "FOUNDING YEAR",
-    accentColor: "#D4AF37", // Gold
+    accentColor: "#185D33", // Al Zahra Green
     highlights: [
       "Incorporated in New Delhi Regional Hub",
-      "Pioneered Structured Skilled Trade Vetting",
+      "Structured Skilled Trade Screening",
       "First Strategic Enterprise Partnership",
     ],
   },
@@ -37,13 +37,13 @@ const MILESTONES: Milestone[] = [
     tagline: "ETHICAL EXPANSION",
     headline: "Regional Sourcing Hub Network",
     description: "Expanded operational presence across India, Nepal, and South Asia by opening fully owned, compliant recruitment and trade testing centers.",
-    metric: "3+",
-    metricLabel: "REGIONAL OFFICES",
-    accentColor: "#E6A100", // Amber Gold
+    metric: "Dubai HQ",
+    metricLabel: "HEADQUARTERS",
+    accentColor: "#185D33", // Al Zahra Green
     highlights: [
-      "Owned Technical Trade Assessment Hubs",
-      "Direct Recruitment License Accreditation",
-      "15,000+ Skilled Workers Mobilized",
+      "Own Offices in India and Nepal",
+      "Partner Agencies in Source Countries",
+      "Structured Trade Assessment",
     ],
   },
   {
@@ -52,28 +52,28 @@ const MILESTONES: Milestone[] = [
     tagline: "GCC INFRASTRUCTURE",
     headline: "Tier-1 GCC Manpower Deployment",
     description: "Mobilized large-scale specialized workforce cohorts for landmark infrastructure, energy, and civil development projects across the UAE, Qatar, and Saudi Arabia.",
-    metric: "50,000+",
-    metricLabel: "SPECIALISTS DEPLOYED",
-    accentColor: "#006837", // Emerald
+    metric: "Gulf & EU",
+    metricLabel: "MARKETS SERVED",
+    accentColor: "#185D33", // Emerald
     highlights: [
-      "Turnkey Manpower Advisory for GCC Mega-Projects",
-      "99.4% Contract Completion Rate",
-      "Institutional Government Compliance Standard",
+      "Turnkey Workforce Deployment",
+      "Construction & Infrastructure Teams",
+      "Regional Client Partnerships",
     ],
   },
   {
     id: "2019",
     year: "2019",
-    tagline: "COMPLIANCE PIONEER",
-    headline: "Zero-Fee Ethical Mobility Framework",
-    description: "Formalized zero-cost worker recruitment protocols, setting the gold standard for fair labor standards and human rights compliance in regional mobility.",
-    metric: "100%",
-    metricLabel: "ETHICAL RECRUITMENT",
-    accentColor: "#D4AF37", // Gold
+    tagline: "CLIENT STANDARDS",
+    headline: "Structured Recruitment Process",
+    description: "Six-step recruitment process covering client requirement, pre-screening, client interview, selection, visa processing, and departure.",
+    metric: "6 Steps",
+    metricLabel: "RECRUITMENT PROCESS",
+    accentColor: "#185D33", // Al Zahra Green
     highlights: [
-      "Employer-Pays Ethical Model Enforced",
-      "International Human Rights Compliance Audit",
-      "Zero-Fee Worker Protection Guarantee",
+      "Client Interview & Final Selection",
+      "Trade Checks & Reference Verification",
+      "Visa & Departure Coordination",
     ],
   },
   {
@@ -84,7 +84,7 @@ const MILESTONES: Milestone[] = [
     description: "Launched proprietary digital biometric vetting, background verification, and skill tracking systems to accelerate enterprise recruitment pipelines.",
     metric: "48 HRS",
     metricLabel: "VERIFICATION SPEED",
-    accentColor: "#E6A100", // Amber
+    accentColor: "#185D33", // Al Zahra Green
     highlights: [
       "Biometric Trade Vetting Pipeline",
       "Real-Time Employer Dashboard Tracking",
@@ -97,9 +97,9 @@ const MILESTONES: Milestone[] = [
     tagline: "GLOBAL FOOTPRINT",
     headline: "European & Asian Operations Expansion",
     description: "Expanded recruitment networks into Eastern Europe and South-East Asia, servicing institutional logistics, healthcare, and engineering sectors globally.",
-    metric: "12+",
-    metricLabel: "SOCIETY CORRIDORS",
-    accentColor: "#006837", // Emerald
+    metric: "13+",
+    metricLabel: "COUNTRIES SERVED",
+    accentColor: "#185D33", // Emerald
     highlights: [
       "Eastern European Mobility Corridors",
       "Cross-Border Healthcare & Tech Trade Hubs",
@@ -110,15 +110,15 @@ const MILESTONES: Milestone[] = [
     id: "2026",
     year: "2026",
     tagline: "SOVEREIGN LEADERSHIP",
-    headline: "200,000+ Deployed Milestone",
-    description: "Surpassed 200,000 total trade specialists and engineers deployed globally, cementing Al Zahra HR as a premier sovereign human capital advisory.",
-    metric: "200,000+",
-    metricLabel: "TOTAL MOBILIZED TALENT",
-    accentColor: "#D4AF37", // Gold
+    headline: "500,000+ Deployed Milestone",
+    description: "Surpassed 500,000+ workers deployed across the Gulf and Europe, and counting, serving clients from our Dubai headquarters.",
+    metric: "500,000+",
+    metricLabel: "WORKERS DEPLOYED",
+    accentColor: "#185D33", // Al Zahra Green
     highlights: [
-      "200,000+ Cumulative Global Deployments",
-      "Tier-1 GCC Sovereign Infrastructure Advisory",
-      "25-Year Operational Excellence Legacy",
+      "500,000+ Workers Deployed, and Counting",
+      "13+ Countries Served Across Gulf & Europe",
+      "Operating Since 2001",
     ],
   },
 ];
@@ -178,7 +178,7 @@ export default function AboutTimeline() {
         <div
           className="absolute inset-0 opacity-[0.04] transition-transform duration-500 ease-out"
           style={{
-            backgroundImage: `radial-gradient(${activeMilestone?.accentColor || "#D4AF37"} 1.2px, transparent 1.2px)`,
+            backgroundImage: `radial-gradient(${activeMilestone?.accentColor || "#185D33"} 1.2px, transparent 1.2px)`,
             backgroundSize: "44px 44px",
             transform: `translateY(${-scrollProgress * 120}px)`,
           }}
@@ -188,7 +188,7 @@ export default function AboutTimeline() {
         <div
           className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] xs:w-[750px] h-[320px] xs:h-[750px] rounded-full blur-[280px] transition-all duration-700 ease-out"
           style={{
-            backgroundColor: activeMilestone?.accentColor || "#D4AF37",
+            backgroundColor: activeMilestone?.accentColor || "#185D33",
             opacity: 0.14,
           }}
         />
@@ -196,7 +196,7 @@ export default function AboutTimeline() {
         {/* Central Vertical Timeline Axis Line (Visible on ALL devices: mobile portrait, landscape, desktop, Apple Watch) */}
         <div className="absolute left-1/2 top-0 bottom-0 w-[2px] bg-white/10 -translate-x-1/2 z-10 pointer-events-none">
           <div
-            className="w-full bg-brand-gold transition-all duration-300 shadow-[0_0_16px_rgba(212,175,55,0.95)]"
+            className="w-full bg-brand-green transition-all duration-300"
             style={{
               height: `${scrollProgress * 100}%`,
             }}
@@ -206,12 +206,12 @@ export default function AboutTimeline() {
 
       {/* ── SECTION HEADER ──────────────────────────────────────────────── */}
       <div className="relative z-20 max-w-7xl mx-auto w-full px-3 xs:px-6 sm:px-8 lg:px-12 flex flex-col items-center text-center mb-8 xs:mb-14 sm:mb-20">
-        <span className="font-label font-bold uppercase tracking-[0.2em] text-brand-gold drop-shadow-[0_0_12px_rgba(212,175,55,0.3)] text-[8.5px] xs:text-[11px] sm:text-xs mb-1 xs:mb-2">
-          Institutional Journey (2001 — 2026)
+        <span className="font-label font-bold uppercase tracking-[0.2em] text-brand-green text-[8.5px] xs:text-[11px] sm:text-xs mb-1 xs:mb-2">
+          Our Journey (Since 2001)
         </span>
 
         <h2 className="font-headline italic text-white font-bold tracking-[-0.02em] leading-tight text-lg xs:text-2xl sm:text-3xl md:text-4xl lg:text-5xl">
-          25 Years of <span className="text-brand-gold font-normal">Excellence.</span>
+          Operating Since <span className="text-brand-green font-normal">2001.</span>
         </h2>
       </div>
 
@@ -320,8 +320,8 @@ function OverdriveParallaxMilestoneRow({
         <h3 className="font-headline text-[8.5px] font-bold text-white mb-1 leading-none">
           {milestone.headline}
         </h3>
-        <div className="px-1 py-0.5 rounded bg-black/60 border border-brand-gold/30">
-          <span className="font-mono text-[7.5px] font-bold text-brand-gold block">
+        <div className="px-1 py-0.5 rounded bg-black/60 border border-brand-green/30">
+          <span className="font-mono text-[7.5px] font-bold text-brand-green block">
             {milestone.metric}
           </span>
         </div>
@@ -342,7 +342,7 @@ function OverdriveParallaxMilestoneRow({
             >
               {milestone.year}
             </span>
-            <span className="font-mono text-[8px] xs:text-[9px] font-bold uppercase tracking-wider text-brand-gold">
+            <span className="font-mono text-[8px] xs:text-[9px] font-bold uppercase tracking-wider text-brand-green">
               {milestone.tagline}
             </span>
             <div className="mt-2 pt-1 border-t border-white/10 w-full">
@@ -368,7 +368,7 @@ function OverdriveParallaxMilestoneRow({
               <div className="grid grid-cols-1 gap-0.5">
                 {milestone.highlights.map((item, idx) => (
                   <div key={idx} className="flex items-center text-[8px] xs:text-[9px] text-white/90">
-                    <span className="font-bold mr-1 text-brand-gold">&#10003;</span>
+                    <span className="font-bold mr-1 text-brand-green">&#10003;</span>
                     <span>{item}</span>
                   </div>
                 ))}
@@ -392,7 +392,7 @@ function OverdriveParallaxMilestoneRow({
         onMouseMove={handleMouseMove}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
-        className={`relative overflow-hidden rounded-brand-lg bg-black/80 backdrop-blur-2xl border border-white/15 hover:border-brand-gold/60 shadow-[0_24px_60px_rgba(0,0,0,0.85)] group transition-all duration-300 ease-out ${
+        className={`relative overflow-hidden rounded-brand-lg bg-black/80 backdrop-blur-2xl border border-white/15 hover:border-brand-green/60 shadow-[0_24px_60px_rgba(0,0,0,0.85)] group transition-all duration-300 ease-out ${
           isMobileLayout ? "p-3 xs:p-4" : "sm:col-span-12 p-6 lg:p-8 xl:p-10"
         }`}
         style={{
@@ -409,7 +409,7 @@ function OverdriveParallaxMilestoneRow({
           className="absolute inset-0 pointer-events-none transition-opacity duration-500 z-10"
           style={{
             opacity: isHovered ? 1 : 0,
-            background: `radial-gradient(circle 450px at ${lightSpot.x}% ${lightSpot.y}%, rgba(212, 175, 55, 0.25), transparent 70%)`,
+            background: `radial-gradient(circle 450px at ${lightSpot.x}% ${lightSpot.y}%, rgba(24, 93, 51, 0.25), transparent 70%)`,
           }}
         />
 
@@ -430,7 +430,7 @@ function OverdriveParallaxMilestoneRow({
             >
               {milestone.year}
             </span>
-            <span className="font-mono text-[9px] xs:text-xs font-bold uppercase tracking-widest text-brand-gold mb-1.5 xs:mb-3">
+            <span className="font-mono text-[9px] xs:text-xs font-bold uppercase tracking-widest text-brand-green mb-1.5 xs:mb-3">
               {milestone.tagline}
             </span>
             <div className="w-full pt-1.5 xs:pt-3 border-t border-white/10">
@@ -482,7 +482,7 @@ function OverdriveParallaxMilestoneRow({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-1 xs:gap-2">
                 {milestone.highlights.map((item, idx) => (
                   <div key={idx} className="flex items-center text-[10.5px] xs:text-xs text-white/80">
-                    <span className="font-bold mr-1.5 xs:mr-2 text-brand-gold">&#10003;</span>
+                    <span className="font-bold mr-1.5 xs:mr-2 text-brand-green">&#10003;</span>
                     <span>{item}</span>
                   </div>
                 ))}

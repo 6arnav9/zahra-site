@@ -124,9 +124,9 @@ export default function AboutCTA() {
                   : "opacity-0 translate-y-8"
               }`}
             >
-              Ready to scale your next landmark project with{" "}
-              <span className="text-brand-gold">
-                vetted global talent?
+              Ready to mobilize your next project with{" "}
+              <span className="text-brand-green">
+                Al Zahra HR?
               </span>
             </h2>
 
@@ -138,7 +138,7 @@ export default function AboutCTA() {
                   : "opacity-0 translate-y-8"
               }`}
             >
-              From civil infrastructure to large-scale facility management, we source, vet, and mobilize thousands of skilled personnel across international borders with uncompromised operational integrity.
+              Since 2001, Al Zahra Human Resource Consultancy has connected employers across the Gulf and Europe with qualified candidates across our core and on-request sectors.
             </p>
 
             {/* Micro-metrics with Dynamic Animated Counter & Staggered Reveal */}
@@ -157,36 +157,36 @@ export default function AboutCTA() {
                 <div>
                   <div className="flex items-baseline">
                     <AnimatedCounter
-                      target={100}
-                      suffix="+"
+                      target={2001}
+                      suffix=""
                       isActive={isInView}
                       fontSize="1.4rem"
                       className="font-mono text-white font-bold leading-none tracking-tight max-[350px]:!text-[0.8rem] max-[260px]:!text-[0.65rem] max-h-[600px]:!text-[0.8rem] [@media(orientation:landscape)_and_(max-height:500px)]:!text-[0.8rem]"
                     />
                   </div>
                   <span className="font-label text-[0.7rem] max-[350px]:text-[0.52rem] max-[260px]:text-[0.42rem] max-h-[600px]:text-[0.52rem] [@media(orientation:landscape)_and_(max-height:500px)]:text-[0.52rem] tracking-[0.18em] max-[350px]:tracking-[0.06em] max-[260px]:tracking-tight max-h-[600px]:tracking-[0.06em] [@media(orientation:landscape)_and_(max-height:500px)]:tracking-[0.06em] text-white/70 uppercase font-semibold block mt-1.5 max-[350px]:mt-0.5 max-[260px]:mt-[1px] max-h-[600px]:mt-0.5 [@media(orientation:landscape)_and_(max-height:500px)]:mt-0.5">
-                    Enterprise Clients
+                    Operating Since
                   </span>
                 </div>
               </div>
 
               {/* Metric 2 */}
               <div className="flex items-start gap-3.5 max-[350px]:gap-1 max-[260px]:gap-0.5 max-h-[600px]:gap-1 [@media(orientation:landscape)_and_(max-height:500px)]:gap-1 group/metric">
-                <div className="p-1.5 max-[350px]:p-0.5 max-[260px]:p-[1px] max-h-[600px]:p-0.5 [@media(orientation:landscape)_and_(max-height:500px)]:p-0.5 rounded-full bg-brand-gold/15 text-brand-gold shrink-0 mt-0.5 group-hover/metric:scale-110 transition-transform duration-300">
+                <div className="p-1.5 max-[350px]:p-0.5 max-[260px]:p-[1px] max-h-[600px]:p-0.5 [@media(orientation:landscape)_and_(max-height:500px)]:p-0.5 rounded-full bg-brand-green/15 text-brand-green shrink-0 mt-0.5 group-hover/metric:scale-110 transition-transform duration-300">
                   <CheckCircle2 className="w-4 h-4 max-[350px]:w-2.5 max-[350px]:h-2.5 max-[260px]:w-2 max-[260px]:h-2 max-h-[600px]:w-2.5 max-h-[600px]:h-2.5 [@media(orientation:landscape)_and_(max-height:500px)]:w-2.5 [@media(orientation:landscape)_and_(max-height:500px)]:h-2.5" />
                 </div>
                 <div>
                   <div className="flex items-baseline">
                     <AnimatedCounter
-                      target={14}
-                      suffix="-Day"
+                      target={500000}
+                      suffix="+"
                       isActive={isInView}
                       fontSize="1.4rem"
-                      className="font-mono text-brand-gold font-bold leading-none tracking-tight max-[350px]:!text-[0.8rem] max-[260px]:!text-[0.65rem] max-h-[600px]:!text-[0.8rem] [@media(orientation:landscape)_and_(max-height:500px)]:!text-[0.8rem]"
+                      className="font-mono text-brand-green font-bold leading-none tracking-tight max-[350px]:!text-[0.8rem] max-[260px]:!text-[0.65rem] max-h-[600px]:!text-[0.8rem] [@media(orientation:landscape)_and_(max-height:500px)]:!text-[0.8rem]"
                     />
                   </div>
                   <span className="font-label text-[0.7rem] max-[350px]:text-[0.52rem] max-[260px]:text-[0.42rem] max-h-[600px]:text-[0.52rem] [@media(orientation:landscape)_and_(max-height:500px)]:text-[0.52rem] tracking-[0.18em] max-[350px]:tracking-[0.06em] max-[260px]:tracking-tight max-h-[600px]:tracking-[0.06em] [@media(orientation:landscape)_and_(max-height:500px)]:tracking-[0.06em] text-white/70 uppercase font-semibold block mt-1.5 max-[350px]:mt-0.5 max-[260px]:mt-[1px] max-h-[600px]:mt-0.5 [@media(orientation:landscape)_and_(max-height:500px)]:mt-0.5">
-                    Mobilization
+                    Workers Deployed
                   </span>
                 </div>
               </div>
@@ -198,10 +198,10 @@ export default function AboutCTA() {
                 </div>
                 <div>
                   <span className="font-mono text-[1.4rem] max-[350px]:text-[0.8rem] max-[260px]:text-[0.65rem] max-h-[600px]:text-[0.8rem] [@media(orientation:landscape)_and_(max-height:500px)]:text-[0.8rem] text-white font-bold leading-none tracking-tight block">
-                    Zero
+                    13+
                   </span>
                   <span className="font-label text-[0.7rem] max-[350px]:text-[0.52rem] max-[260px]:text-[0.42rem] max-h-[600px]:text-[0.52rem] [@media(orientation:landscape)_and_(max-height:500px)]:text-[0.52rem] tracking-[0.18em] max-[350px]:tracking-[0.06em] max-[260px]:tracking-tight max-h-[600px]:tracking-[0.06em] [@media(orientation:landscape)_and_(max-height:500px)]:tracking-[0.06em] text-white/70 uppercase font-semibold block mt-1.5 max-[350px]:mt-0.5 max-[260px]:mt-[1px] max-h-[600px]:mt-0.5 [@media(orientation:landscape)_and_(max-height:500px)]:mt-0.5">
-                    Breaches
+                    Countries Served
                   </span>
                 </div>
               </div>
@@ -220,11 +220,11 @@ export default function AboutCTA() {
               
               {/* Ambient Background Glow inside Card */}
               <div className="absolute -top-24 -right-24 w-56 h-56 bg-brand-green/20 rounded-full blur-3xl pointer-events-none group-hover:bg-brand-green/35 transition-all duration-700" />
-              <div className="absolute -bottom-24 -left-24 w-56 h-56 bg-brand-gold/10 rounded-full blur-3xl pointer-events-none" />
+              <div className="absolute -bottom-24 -left-24 w-56 h-56 bg-brand-green/10 rounded-full blur-3xl pointer-events-none" />
 
               <div className="relative z-10">
-                <span className="font-label text-[0.7rem] max-[350px]:text-[0.52rem] max-[260px]:text-[0.45rem] max-h-[600px]:text-[0.52rem] [@media(orientation:landscape)_and_(max-height:500px)]:text-[0.52rem] tracking-[0.25em] max-[350px]:tracking-[0.1em] max-[260px]:tracking-tight max-h-[600px]:tracking-[0.1em] [@media(orientation:landscape)_and_(max-height:500px)]:tracking-[0.1em] text-brand-gold uppercase font-bold block mb-1.5 max-[350px]:mb-0.5 max-[260px]:mb-[2px] max-h-[600px]:mb-0.5 [@media(orientation:landscape)_and_(max-height:500px)]:mb-0.5">
-                  Bespoke Consultation
+                <span className="font-label text-[0.7rem] max-[350px]:text-[0.52rem] max-[260px]:text-[0.45rem] max-h-[600px]:text-[0.52rem] [@media(orientation:landscape)_and_(max-height:500px)]:text-[0.52rem] tracking-[0.25em] max-[350px]:tracking-[0.1em] max-[260px]:tracking-tight max-h-[600px]:tracking-[0.1em] [@media(orientation:landscape)_and_(max-height:500px)]:tracking-[0.1em] text-brand-green uppercase font-bold block mb-1.5 max-[350px]:mb-0.5 max-[260px]:mb-[2px] max-h-[600px]:mb-0.5 [@media(orientation:landscape)_and_(max-height:500px)]:mb-0.5">
+                  Employer Inquiries
                 </span>
                 <h3 className="font-display text-xl sm:text-2xl max-[350px]:text-xs max-[260px]:text-[0.7rem] max-h-[600px]:text-xs [@media(orientation:landscape)_and_(max-height:500px)]:text-xs text-white font-bold mb-7 max-[350px]:mb-2 max-[260px]:mb-1 max-h-[600px]:mb-2 [@media(orientation:landscape)_and_(max-height:500px)]:mb-1.5 [text-wrap:balance]">
                   Mobilize Your Workforce
@@ -279,21 +279,21 @@ export default function AboutCTA() {
                   </div>
 
                   {/* Pillar 2 */}
-                  <div className="group/pillar flex items-center justify-between p-3.5 rounded-xl max-[350px]:p-1 max-[260px]:p-0.5 max-h-[600px]:p-1 [@media(orientation:landscape)_and_(max-height:500px)]:p-1 bg-white/[0.02] border border-white/5 hover:bg-brand-gold/10 hover:border-brand-gold/30 active:scale-[0.98] transition-all duration-300 cursor-pointer min-h-[44px] max-[350px]:min-h-[32px] max-[260px]:min-h-[24px] max-h-[600px]:min-h-[32px] [@media(orientation:landscape)_and_(max-height:500px)]:min-h-[30px]">
+                  <div className="group/pillar flex items-center justify-between p-3.5 rounded-xl max-[350px]:p-1 max-[260px]:p-0.5 max-h-[600px]:p-1 [@media(orientation:landscape)_and_(max-height:500px)]:p-1 bg-white/[0.02] border border-white/5 hover:bg-brand-green/10 hover:border-brand-green/30 active:scale-[0.98] transition-all duration-300 cursor-pointer min-h-[44px] max-[350px]:min-h-[32px] max-[260px]:min-h-[24px] max-h-[600px]:min-h-[32px] [@media(orientation:landscape)_and_(max-height:500px)]:min-h-[30px]">
                     <div className="flex items-start max-[350px]:items-center max-h-[600px]:items-center [@media(orientation:landscape)_and_(max-height:500px)]:items-center gap-3.5 max-[350px]:gap-1.5 max-[260px]:gap-1 max-h-[600px]:gap-1.5 [@media(orientation:landscape)_and_(max-height:500px)]:gap-1.5">
-                      <div className="p-2 max-[350px]:p-0.5 max-[260px]:p-[1px] max-h-[600px]:p-0.5 [@media(orientation:landscape)_and_(max-height:500px)]:p-0.5 rounded-lg bg-brand-gold/15 border border-brand-gold/30 text-brand-gold shrink-0 mt-0.5 max-[350px]:mt-0 max-h-[600px]:mt-0 [@media(orientation:landscape)_and_(max-height:500px)]:mt-0 group-hover/pillar:bg-brand-gold group-hover/pillar:text-brand-ink transition-colors duration-300">
+                      <div className="p-2 max-[350px]:p-0.5 max-[260px]:p-[1px] max-h-[600px]:p-0.5 [@media(orientation:landscape)_and_(max-height:500px)]:p-0.5 rounded-lg bg-brand-green/15 border border-brand-green/30 text-brand-green shrink-0 mt-0.5 max-[350px]:mt-0 max-h-[600px]:mt-0 [@media(orientation:landscape)_and_(max-height:500px)]:mt-0 group-hover/pillar:bg-brand-green group-hover/pillar:text-white transition-colors duration-300">
                         <ShieldCheck className="w-4 h-4 max-[350px]:w-2.5 max-[350px]:h-2.5 max-[260px]:w-2 max-[260px]:h-2 max-h-[600px]:w-2.5 max-h-[600px]:h-2.5 [@media(orientation:landscape)_and_(max-height:500px)]:w-2.5 [@media(orientation:landscape)_and_(max-height:500px)]:h-2.5" />
                       </div>
                       <div>
-                        <h4 className="font-label text-xs max-[350px]:text-[0.55rem] max-[260px]:text-[0.48rem] max-h-[600px]:text-[0.55rem] [@media(orientation:landscape)_and_(max-height:500px)]:text-[0.55rem] tracking-wider max-[260px]:tracking-tight uppercase text-white font-bold group-hover/pillar:text-brand-gold transition-colors">
-                          100% Bilateral Compliance
+                        <h4 className="font-label text-xs max-[350px]:text-[0.55rem] max-[260px]:text-[0.48rem] max-h-[600px]:text-[0.55rem] [@media(orientation:landscape)_and_(max-height:500px)]:text-[0.55rem] tracking-wider max-[260px]:tracking-tight uppercase text-white font-bold group-hover/pillar:text-brand-green transition-colors">
+                          Branch Recruitment Offices
                         </h4>
                         <p className="text-xs text-white/75 leading-relaxed mt-0.5 max-[350px]:hidden max-h-[600px]:hidden [@media(orientation:landscape)_and_(max-height:500px)]:hidden">
-                          Certified ethical recruitment & labor standard alignment
+                          Licensed recruitment agencies in our branch offices.
                         </p>
                       </div>
                     </div>
-                    <ChevronRight className="w-4 h-4 max-[350px]:w-2.5 max-[350px]:h-2.5 max-[260px]:w-2 max-[260px]:h-2 max-h-[600px]:w-2.5 max-h-[600px]:h-2.5 [@media(orientation:landscape)_and_(max-height:500px)]:w-2.5 [@media(orientation:landscape)_and_(max-height:500px)]:h-2.5 text-white/40 group-hover/pillar:text-brand-gold group-hover/pillar:translate-x-1 transition-all duration-300 shrink-0" />
+                    <ChevronRight className="w-4 h-4 max-[350px]:w-2.5 max-[350px]:h-2.5 max-[260px]:w-2 max-[260px]:h-2 max-h-[600px]:w-2.5 max-h-[600px]:h-2.5 [@media(orientation:landscape)_and_(max-height:500px)]:w-2.5 [@media(orientation:landscape)_and_(max-height:500px)]:h-2.5 text-white/40 group-hover/pillar:text-brand-green group-hover/pillar:translate-x-1 transition-all duration-300 shrink-0" />
                   </div>
 
                   {/* Pillar 3 */}

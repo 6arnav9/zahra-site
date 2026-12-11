@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Montserrat, Open_Sans, Cinzel } from "next/font/google";
-import Script from "next/script";
 import "./globals.css";
 // IMPORT COMPONENTS
 import Navbar from "./components/Navbar"; 
@@ -32,8 +31,8 @@ const openSans = Open_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Al Zahra HR | Global Recruitment Authority",
-  description: "Bespoke overseas recruitment solutions for world-class enterprises across the Middle East and Europe.",
+  title: "Al Zahra HR | Overseas Recruitment Agency for the Gulf and Europe",
+  description: "Headquartered in Dubai since 2001. Worldwide overseas recruitment serving client companies across the Gulf and Europe.",
 };
 
 export default function RootLayout({
@@ -50,10 +49,7 @@ export default function RootLayout({
             {children}
         </main>
         <Footer />
-      {/* impeccable-live-start */}
-<Script src="http://localhost:8400/live.js" strategy="afterInteractive" />
-{/* impeccable-live-end */}
-</body>
+      </body>
     </html>
   );
 }
