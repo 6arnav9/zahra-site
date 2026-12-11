@@ -1,0 +1,40 @@
+import React from "react";
+import Image from "next/image";
+
+export interface ClientLogoItem {
+  name: string;
+  src: string;
+}
+
+interface ClientLogoGridProps {
+  items: ClientLogoItem[];
+  showNames?: boolean;
+}
+
+export function ClientLogoGrid({ items, showNames = true }: ClientLogoGridProps) {
+  return (
+    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
+      {items.map((item) => (
+        <div
+          key={item.name}
+          className="bg-white border border-[#E2DDD3] rounded-[8px] p-4 flex flex-col items-center justify-center text-center gap-2 min-h-[112px]"
+        >
+          <div className="relative w-full h-12 flex items-center justify-center">
+            <Image
+              src={item.src}
+              alt={`${item.name} logo`}
+              width={160}
+              height={48}
+              className="h-10 w-auto max-w-[140px] object-contain"
+            />
+          </div>
+          {showNames && (
+            <span className="text-xs font-medium text-[#4E544F] leading-snug">
+              {item.name}
+            </span>
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}
