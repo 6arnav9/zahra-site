@@ -47,15 +47,15 @@ export default function Footer() {
           <div className="space-y-4">
             <Link
               href="/"
-              className="inline-block bg-white rounded-[4px] px-3 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="inline-block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-[4px]"
               aria-label="Al Zahra Human Resource Consultancy — Home"
             >
               <Image
-                src="/logo.png"
+                src="/logo-footer.png"
                 alt="Al Zahra Human Resource Consultancy logo"
-                width={1058}
-                height={244}
-                className="h-9 w-auto object-contain"
+                width={1724}
+                height={467}
+                className="h-10 w-auto object-contain"
               />
             </Link>
 

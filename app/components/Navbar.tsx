@@ -84,17 +84,20 @@ export default function Navbar() {
           aria-label="Al Zahra Human Resource Consultancy — Home"
         >
           <Image
-            src="/logo.png"
+            src="/logo-header.png"
             alt="Al Zahra Human Resource Consultancy logo"
-            width={1058}
-            height={244}
+            width={1621}
+            height={400}
             priority
             className="h-9 sm:h-11 w-auto object-contain"
           />
         </Link>
 
         {/* Desktop navigation */}
-        <nav aria-label="Primary" className="hidden lg:flex items-center gap-5 text-sm font-semibold">
+        <nav aria-label="Primary" className="hidden lg:flex items-center gap-4 xl:gap-5 text-sm font-semibold">
+          <Link href="/" className="py-2 text-[#1A1D1A] hover:text-[#185D33] transition-colors">
+            Home
+          </Link>
           <Link href="/about" className="py-2 text-[#1A1D1A] hover:text-[#185D33] transition-colors">
             About
           </Link>
