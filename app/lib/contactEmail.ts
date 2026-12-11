@@ -1,0 +1,406 @@
+export type ContactFormType = "employer-quick" | "employer-full" | "partner";
+
+export interface EmployerQuickPayload {
+  formType: "employer-quick";
+  tradesNeeded: string;
+  workerCount: string;
+  contactDetails: string;
+  website?: string;
+}
+
+export interface EmployerFullPayload {
+  formType: "employer-full";
+  companyName: string;
+  tradesNeeded: string;
+  workerCount: string;
+  country: string;
+  startDate: string;
+  contactName: string;
+  email: string;
+  phone: string;
+  notes?: string;
+  website?: string;
+}
+
+export interface PartnerPayload {
+  formType: "partner";
+  agencyName: string;
+  country: string;
+  city: string;
+  licenceNumber: string;
+  tradesSupplied: string;
+  yearsOperation: string;
+  contactName: string;
+  phone: string;
+  email: string;
+  website?: string;
+}
+
+export type ValidatedSubmission =
+  | EmployerQuickPayload
+  | EmployerFullPayload
+  | PartnerPayload;
+
+export interface EmailMessage {
+  to: string;
+  from: string;
+  replyTo?: string;
+  subject: string;
+  text: string;
+}
+
+export interface TransportResult {
+  ok: boolean;
+  id?: string;
+  error?: string;
+}
+
+const TARGET_EMAIL = "info@alzahrahr.com";
+const DEFAULT_FROM = "Al Zahra HR Website <website@alzahrahr.com>";
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function sanitizeSingleLine(value: unknown, maxLen = 200): string {
+  if (typeof value !== "string") return "";
+  return value.replace(/[\r\n]+/g, " ").trim().slice(0, maxLen);
+}
+
+function sanitizeMultiline(value: unknown, maxLen = 2000): string {
+  if (typeof value !== "string") return "";
+  return value.trim().slice(0, maxLen);
+}
+
+export function isValidEmail(value: string): boolean {
+  return value.length <= 254 && EMAIL_REGEX.test(value);
+}
+
+export function validateSubmission(
+  raw: unknown
+): { ok: true; data: ValidatedSubmission } | { ok: false; error: string } {
+  if (!raw || typeof raw !== "object") {
+    return { ok: false, error: "Invalid request payload." };
+  }
+
+  const body = raw as Record<string, unknown>;
+  const formType = body.formType;
+  const website = sanitizeSingleLine(body.website, 200);
+
+  if (formType === "employer-quick") {
+    const tradesNeeded = sanitizeSingleLine(body.tradesNeeded, 200);
+    const workerCount = sanitizeSingleLine(body.workerCount, 60);
+    const contactDetails = sanitizeSingleLine(body.contactDetails, 200);
+
+    if (!tradesNeeded || !workerCount || !contactDetails) {
+      return {
+        ok: false,
+        error: "Please fill in trades needed, number of workers, and contact details.",
+      };
+    }
+
+    return {
+      ok: true,
+      data: { formType, tradesNeeded, workerCount, contactDetails, website },
+    };
+  }
+
+  if (formType === "employer-full") {
+    const companyName = sanitizeSingleLine(body.companyName, 160);
+    const tradesNeeded = sanitizeSingleLine(body.tradesNeeded, 250);
+    const workerCount = sanitizeSingleLine(body.workerCount, 60);
+    const country = sanitizeSingleLine(body.country, 100);
+    const startDate = sanitizeSingleLine(body.startDate, 80);
+    const contactName = sanitizeSingleLine(body.contactName, 120);
+    const email = sanitizeSingleLine(body.email, 254);
+    const phone = sanitizeSingleLine(body.phone, 60);
+    const notes = sanitizeMultiline(body.notes, 2000);
+
+    if (
+      !companyName ||
+      !tradesNeeded ||
+      !workerCount ||
+      !country ||
+      !startDate ||
+      !contactName ||
+      !email ||
+      !phone
+    ) {
+      return { ok: false, error: "Please complete all required fields." };
+    }
+
+    if (!isValidEmail(email)) {
+      return { ok: false, error: "Please enter a valid email address." };
+    }
+
+    return {
+      ok: true,
+      data: {
+        formType,
+        companyName,
+        tradesNeeded,
+        workerCount,
+        country,
+        startDate,
+        contactName,
+        email,
+        phone,
+        notes,
+        website,
+      },
+    };
+  }
+
+  if (formType === "partner") {
+    const agencyName = sanitizeSingleLine(body.agencyName, 160);
+    const country = sanitizeSingleLine(body.country, 100);
+    const city = sanitizeSingleLine(body.city, 100);
+    const licenceNumber = sanitizeSingleLine(body.licenceNumber, 120);
+    const tradesSupplied = sanitizeSingleLine(body.tradesSupplied, 300);
+    const yearsOperation = sanitizeSingleLine(body.yearsOperation, 40);
+    const contactName = sanitizeSingleLine(body.contactName, 120);
+    const phone = sanitizeSingleLine(body.phone, 60);
+    const email = sanitizeSingleLine(body.email, 254);
+
+    if (
+      !agencyName ||
+      !country ||
+      !city ||
+      !licenceNumber ||
+      !tradesSupplied ||
+      !yearsOperation ||
+      !contactName ||
+      !phone ||
+      !email
+    ) {
+      return { ok: false, error: "Please complete all required partner fields." };
+    }
+
+    if (!isValidEmail(email)) {
+      return { ok: false, error: "Please enter a valid email address." };
+    }
+
+    return {
+      ok: true,
+      data: {
+        formType,
+        agencyName,
+        country,
+        city,
+        licenceNumber,
+        tradesSupplied,
+        yearsOperation,
+        contactName,
+        phone,
+        email,
+        website,
+      },
+    };
+  }
+
+  return { ok: false, error: "Unsupported form type." };
+}
+
+export function buildEmailPayload(
+  data: ValidatedSubmission,
+  fromAddress = process.env.EMAIL_FROM || DEFAULT_FROM
+): EmailMessage {
+  if (data.formType === "employer-quick") {
+    const replyTo = isValidEmail(data.contactDetails) ? data.contactDetails : undefined;
+    return {
+      to: TARGET_EMAIL,
+      from: fromAddress,
+      replyTo,
+      subject: `[Employer Request] Quick Request - ${data.tradesNeeded}`,
+      text: [
+        "New Quick Manpower Request (Homepage)",
+        "--------------------------------------",
+        `Trades Needed: ${data.tradesNeeded}`,
+        `Number of Workers: ${data.workerCount}`,
+        `Contact Details: ${data.contactDetails}`,
+      ].join("\n"),
+    };
+  }
+
+  if (data.formType === "employer-full") {
+    return {
+      to: TARGET_EMAIL,
+      from: fromAddress,
+      replyTo: data.email,
+      subject: `[Employer Request] ${data.companyName} - ${data.tradesNeeded}`,
+      text: [
+        "New Employer Manpower Request (/contact)",
+        "----------------------------------------",
+        `Company Name: ${data.companyName}`,
+        `Contact Person: ${data.contactName}`,
+        `Email: ${data.email}`,
+        `Phone / WhatsApp: ${data.phone}`,
+        `Destination Country: ${data.country}`,
+        `Trades Needed: ${data.tradesNeeded}`,
+        `Number of Workers: ${data.workerCount}`,
+        `Target Start Date: ${data.startDate}`,
+        data.notes ? `Additional Notes:\n${data.notes}` : "",
+      ]
+        .filter(Boolean)
+        .join("\n"),
+    };
+  }
+
+  return {
+    to: TARGET_EMAIL,
+    from: fromAddress,
+    replyTo: data.email,
+    subject: `[Partner Enquiry] ${data.agencyName} - ${data.country}`,
+    text: [
+      "New Partner Agency / Trade Center Enquiry (/partner)",
+      "--------------------------------------------------",
+      `Agency / Trade Center Name: ${data.agencyName}`,
+      `Country: ${data.country}`,
+      `City: ${data.city}`,
+      `Local Licence / Registration No.: ${data.licenceNumber}`,
+      `Trades / Candidate Pools: ${data.tradesSupplied}`,
+      `Years of Operation: ${data.yearsOperation}`,
+      `Contact Person: ${data.contactName}`,
+      `Phone / WhatsApp: ${data.phone}`,
+      `Email: ${data.email}`,
+    ].join("\n"),
+  };
+}
+
+export async function sendViaResend(
+  message: EmailMessage,
+  apiKey: string
+): Promise<TransportResult> {
+  try {
+    const response = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from: message.from,
+        to: [message.to],
+        reply_to: message.replyTo,
+        subject: message.subject,
+        text: message.text,
+      }),
+    });
+
+    const data = (await response.json().catch(() => ({}))) as {
+      id?: string;
+      message?: string;
+    };
+
+    if (!response.ok || !data.id) {
+      return {
+        ok: false,
+        error: data.message || `Email provider error (${response.status}).`,
+      };
+    }
+
+    return { ok: true, id: data.id };
+  } catch (err) {
+    return {
+      ok: false,
+      error: err instanceof Error ? err.message : "Network error sending email.",
+    };
+  }
+}
+
+export async function processContactSubmission(
+  raw: unknown,
+  options?: {
+    mode?: "test" | "live";
+    apiKey?: string;
+    fromAddress?: string;
+    sendFn?: (message: EmailMessage) => Promise<TransportResult>;
+  }
+): Promise<{
+  status: number;
+  body: {
+    ok: boolean;
+    mode?: "test" | "live" | "filtered";
+    referenceId?: string;
+    preview?: {
+      to: string;
+      from: string;
+      replyTo?: string;
+      subject: string;
+    };
+    error?: string;
+  };
+}> {
+  if (
+    raw &&
+    typeof raw === "object" &&
+    typeof (raw as Record<string, unknown>).website === "string" &&
+    ((raw as Record<string, unknown>).website as string).trim().length > 0
+  ) {
+    return { status: 200, body: { ok: true, mode: "filtered" } };
+  }
+
+  const validation = validateSubmission(raw);
+  if (!validation.ok) {
+    return { status: 400, body: { ok: false, error: validation.error } };
+  }
+
+  const email = buildEmailPayload(validation.data, options?.fromAddress);
+  const referenceId = `AZ-${Date.now().toString(36).toUpperCase()}`;
+
+  const apiKey = options?.apiKey ?? process.env.RESEND_API_KEY;
+  const resolvedMode =
+    options?.mode ??
+    (process.env.EMAIL_MODE === "test" || !apiKey ? "test" : "live");
+
+  if (resolvedMode === "test") {
+    console.info("[Al Zahra Test Mode Email]", {
+      referenceId,
+      to: email.to,
+      from: email.from,
+      replyTo: email.replyTo,
+      subject: email.subject,
+    });
+    return {
+      status: 200,
+      body: {
+        ok: true,
+        mode: "test",
+        referenceId,
+        preview: {
+          to: email.to,
+          from: email.from,
+          replyTo: email.replyTo,
+          subject: email.subject,
+        },
+      },
+    };
+  }
+
+  const sender =
+    options?.sendFn ??
+    ((msg: EmailMessage) => {
+      if (!apiKey) {
+        return Promise.resolve({ ok: false, error: "RESEND_API_KEY is missing." });
+      }
+      return sendViaResend(msg, apiKey);
+    });
+
+  const sent = await sender(email);
+  if (!sent.ok) {
+    return {
+      status: 502,
+      body: {
+        ok: false,
+        error:
+          "We could not send your request right now. Please message us directly on WhatsApp (+971 55 999 6543).",
+      },
+    };
+  }
+
+  return {
+    status: 200,
+    body: {
+      ok: true,
+      mode: "live",
+      referenceId,
+    },
+  };
+}
