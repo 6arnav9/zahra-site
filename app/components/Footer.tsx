@@ -53,8 +53,8 @@ export default function Footer() {
               <Image
                 src="/logo-footer.png"
                 alt="Al Zahra Human Resource Consultancy logo"
-                width={1724}
-                height={467}
+                width={1676}
+                height={454}
                 className="h-10 w-auto object-contain"
               />
             </Link>
