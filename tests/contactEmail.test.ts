@@ -6,6 +6,7 @@ import {
   validateSubmission,
 } from "../app/lib/contactEmail.ts";
 import { createRateLimiter } from "../app/lib/rateLimit.ts";
+import { POST } from "../app/api/contact/route.ts";
 
 test("rejects missing required fields for employer-quick", () => {
   const res = validateSubmission({
@@ -131,4 +132,59 @@ test("rate limiter blocks requests after threshold", () => {
   assert.equal(limiter.check("1.2.3.4", 2000).allowed, true);
   assert.equal(limiter.check("1.2.3.4", 3000).allowed, false);
   assert.equal(limiter.check("1.2.3.4", 65_000).allowed, true);
+});
+
+test("POST /api/contact runs in test mode for employer and partner forms", async () => {
+  const prevMode = process.env.EMAIL_MODE;
+  process.env.EMAIL_MODE = "test";
+  try {
+    const req1 = new Request("http://localhost:3000/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-forwarded-for": "10.0.0.1" },
+      body: JSON.stringify({
+        formType: "employer-full",
+        companyName: "Test Construction LLC",
+        tradesNeeded: "Welders",
+        workerCount: "30",
+        country: "UAE",
+        startDate: "2026-06-01",
+        contactName: "Test User",
+        email: "employer@example.com",
+        phone: "+971 50 111 2222",
+      }),
+    });
+    const res1 = await POST(req1);
+    const json1 = (await res1.json()) as { ok: boolean; mode: string; preview: { subject: string; replyTo: string; to: string } };
+    assert.equal(res1.status, 200);
+    assert.equal(json1.ok, true);
+    assert.equal(json1.mode, "test");
+    assert.equal(json1.preview.to, "info@alzahrahr.com");
+    assert.equal(json1.preview.replyTo, "employer@example.com");
+    assert.equal(json1.preview.subject, "[Employer Request] Test Construction LLC - Welders");
+
+    const req2 = new Request("http://localhost:3000/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-forwarded-for": "10.0.0.2" },
+      body: JSON.stringify({
+        formType: "partner",
+        agencyName: "Mumbai Trade Hub",
+        country: "India",
+        city: "Navi Mumbai",
+        licenceNumber: "IN-1234",
+        tradesSupplied: "Electricians",
+        yearsOperation: "10",
+        contactName: "Partner Contact",
+        phone: "+91 9800000000",
+        email: "partner@example.in",
+      }),
+    });
+    const res2 = await POST(req2);
+    const json2 = (await res2.json()) as { ok: boolean; mode: string; preview: { subject: string; replyTo: string } };
+    assert.equal(res2.status, 200);
+    assert.equal(json2.ok, true);
+    assert.equal(json2.preview.replyTo, "partner@example.in");
+    assert.equal(json2.preview.subject, "[Partner Enquiry] Mumbai Trade Hub - India");
+  } finally {
+    process.env.EMAIL_MODE = prevMode;
+  }
 });

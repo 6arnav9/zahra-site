@@ -1,5 +1,5 @@
-import { processContactSubmission } from "../../lib/contactEmail";
-import { defaultContactRateLimiter } from "../../lib/rateLimit";
+import { processContactSubmission } from "../../lib/contactEmail.ts";
+import { defaultContactRateLimiter } from "../../lib/rateLimit.ts";
 
 function getClientIp(request: Request): string {
   const forwarded = request.headers.get("x-forwarded-for");
