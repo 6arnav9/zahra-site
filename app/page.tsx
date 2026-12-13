@@ -1,18 +1,24 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import {
-  Card,
+  ArrowRight,
+  Building2,
+  Compass,
+  HardHat,
+  ShieldCheck,
+} from "lucide-react";
+import {
   ClientLogoGrid,
   ClosingCtaBand,
-  PageContainer,
-  RECRUITMENT_STEPS,
+  CountUpStat,
+  ProcessSteps,
+  Reveal,
   Section,
   SectionHeader,
-  WhatsAppButton,
+  StructuredData,
 } from "./components/ui";
-import { ManpowerQuickForm } from "./components/forms";
+import { ManpowerQuickForm } from "./components/forms/ManpowerQuickForm";
 import {
   APPROVED_SERVICES,
   CORE_SECTORS,
@@ -24,295 +30,369 @@ import {
 } from "./lib/siteData";
 
 export const metadata: Metadata = {
-  title: "Overseas Recruitment Agency for the Gulf and Europe | Al Zahra HR",
+  title: "Al Zahra HR | Overseas Recruitment Agency for the Gulf and Europe",
   description:
-    "Overseas recruitment agency for the Gulf and Europe, headquartered in Dubai since 2001. Supplying Construction, FM, Engineering, and Security.",
+    "Headquartered in Dubai since 2001. Overseas recruitment agency for the Gulf and Europe supplying Construction, Facilities Management, Engineering, and Security.",
+};
+
+const SECTOR_ICONS = {
+  construction: HardHat,
+  "facilities-management": Building2,
+  engineering: Compass,
+  security: ShieldCheck,
+} as const;
+
+const ORGANIZATION_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "EmploymentAgency",
+  name: SITE_BRAND.legalName,
+  alternateName: SITE_BRAND.shortName,
+  url: "https://alzahrahr.com",
+  foundingDate: "2001",
+  email: SITE_BRAND.email,
+  telephone: "+97145808141",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "401, NGI Building, Port Saeed, Deira",
+    addressLocality: "Dubai",
+    addressCountry: "AE",
+  },
+  sameAs: [
+    "https://www.linkedin.com/company/al-zahra-human-resource-consultancy/home/",
+    "https://www.instagram.com/alzahrahrc/",
+    "https://www.facebook.com/profile.php?id=61588720289171",
+  ],
 };
 
 export default function HomePage() {
   return (
     <>
-      {/* 1. Hero + Quick Manpower Request */}
-      <Section bg="parchment" paddingSize="md">
-        <PageContainer>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            <div className="lg:col-span-7 space-y-5 pt-2">
-              <h1 className="font-serif text-[clamp(2.25rem,4vw,3.5rem)] font-bold leading-[1.12] tracking-[-0.02em] text-[#1A1D1A]">
-                Overseas Recruitment Agency for the Gulf and Europe
-              </h1>
-              <p className="text-lg sm:text-xl font-semibold text-[#185D33]">
-                Headquartered in Dubai since 2001
-              </p>
-              <p className="text-base text-[#4E544F] leading-relaxed max-w-[60ch]">
-                {SITE_BRAND.legalName} is a worldwide overseas recruitment operation serving client companies across the Gulf and Europe in Construction, Facilities Management, Engineering, and Security.
-              </p>
-              <div className="pt-1">
-                <WhatsAppButton
-                  label={`WhatsApp (${SITE_BRAND.whatsappDisplay})`}
-                  variant="outline"
-                />
-              </div>
-            </div>
+      <StructuredData data={ORGANIZATION_SCHEMA} />
 
-            <div className="lg:col-span-5">
-              <ManpowerQuickForm />
-            </div>
-          </div>
-        </PageContainer>
-      </Section>
+      {/* 1. HERO WITH FULL-BLEED PHOTO ON DESKTOP, PHOTO-TOP + OVERLAPPING FORM CARD ON MOBILE */}
+      <section id="home-hero" className="relative bg-[#F7F5F0]">
+        <div className="relative lg:overflow-hidden">
+          <div className="lg:max-w-[1200px] lg:mx-auto lg:px-8 lg:pt-14 lg:pb-24">
+            <div className="grid grid-cols-1 lg:grid-cols-12 lg:gap-10 items-start">
+              {/* Left column: on <lg, `relative` scopes the image behind headline + intro only; on `lg:`, `lg:static` expands the image across the full hero */}
+              <div className="relative lg:static lg:col-span-7 px-4 sm:px-6 lg:px-0 pt-10 pb-16 lg:py-4 text-white">
+                <div className="absolute inset-0 overflow-hidden pointer-events-none">
+                  <Image
+                    src="/images/home-banner.jpg"
+                    alt="Skilled construction and site workers in safety gear on a commercial project"
+                    fill
+                    priority
+                    sizes="100vw"
+                    className="object-cover object-center"
+                  />
+                  {/* Desktop directional gradient overlay */}
+                  <div
+                    className="hidden lg:block absolute inset-0"
+                    style={{
+                      background:
+                        "linear-gradient(90deg, rgba(26, 29, 26, 0.90) 0%, rgba(26, 29, 26, 0.78) 52%, rgba(24, 93, 51, 0.72) 100%)",
+                    }}
+                  />
+                  {/* Mobile vertical gradient overlay */}
+                  <div
+                    className="lg:hidden absolute inset-0"
+                    style={{
+                      background:
+                        "linear-gradient(180deg, rgba(26, 29, 26, 0.90) 0%, rgba(26, 29, 26, 0.78) 65%, rgba(24, 93, 51, 0.78) 100%)",
+                    }}
+                  />
+                </div>
 
-      {/* 2. Single Editorial Photo Band (tracked in content/photo-todo.md) */}
-      <Section bg="parchment" paddingSize="none" className="pb-12 sm:pb-16">
-        <PageContainer>
-          <div className="overflow-hidden rounded-[8px] border border-[#E2DDD3] bg-white">
-            <Image
-              src="/images/home-banner.jpg"
-              alt="Urban skyline and construction cranes at dusk"
-              width={1376}
-              height={768}
-              priority
-              className="w-full h-[220px] sm:h-[320px] lg:h-[380px] object-cover"
-            />
-          </div>
-        </PageContainer>
-      </Section>
-
-      {/* 3. Proof Strip & 10-Logo Client Strip */}
-      <Section bg="white" paddingSize="md">
-        <PageContainer>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pb-10 mb-10 border-b border-[#E2DDD3]">
-            <div>
-              <p className="font-serif text-3xl sm:text-4xl font-bold text-[#185D33]">
-                Since 2001
-              </p>
-              <p className="mt-1 text-sm text-[#4E544F]">
-                Operating from our Dubai headquarters
-              </p>
-            </div>
-            <div>
-              <p className="font-serif text-3xl sm:text-4xl font-bold text-[#185D33] tabular-nums">
-                500,000+
-              </p>
-              <p className="mt-1 text-sm text-[#4E544F]">
-                Workers deployed, and counting
-              </p>
-            </div>
-            <div>
-              <p className="font-serif text-3xl sm:text-4xl font-bold text-[#185D33] tabular-nums">
-                13+
-              </p>
-              <p className="mt-1 text-sm text-[#4E544F]">
-                Countries served across the Gulf and Europe
-              </p>
-            </div>
-          </div>
-
-          <SectionHeader
-            title="Our Clients & Partners"
-            description="Selected client companies and partner agencies. Names and logos are shown with permission."
-            layout="split"
-            actions={
-              <Link
-                href="/our-clients"
-                className="inline-flex items-center gap-1.5 font-semibold text-[#185D33] hover:text-[#114425] transition-colors"
-              >
-                <span>View all 34 Clients &amp; Partners</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </Link>
-            }
-          />
-
-          <ClientLogoGrid items={HOMEPAGE_CLIENTS} showNames />
-
-          <p className="mt-6 text-sm text-[#4E544F]">
-            {SITE_BRAND.branchLicenceNote}
-          </p>
-        </PageContainer>
-      </Section>
-
-      {/* 4. Sectors We Supply (Two Tiers) */}
-      <Section bg="parchment" paddingSize="md">
-        <PageContainer>
-          <SectionHeader
-            title="Core Sectors We Supply"
-            description="Primary workforce sectors across the Gulf and Europe, available for individual trades or full project crews."
-            layout="split"
-            actions={
-              <Link
-                href="/industries"
-                className="inline-flex items-center gap-1.5 font-semibold text-[#185D33] hover:text-[#114425] transition-colors"
-              >
-                <span>Explore all sectors</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </Link>
-            }
-          />
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {CORE_SECTORS.map((sector) => (
-              <Card key={sector.slug} className="flex flex-col justify-between">
-                <div>
-                  <h3 className="font-serif text-2xl font-bold text-[#1A1D1A] mb-2">
-                    {sector.title}
-                  </h3>
-                  <p className="text-base text-[#4E544F] leading-relaxed">
-                    {sector.summary}
+                <div className="relative z-10 hero-settle">
+                  <p className="text-base font-semibold tracking-[0.02em] text-[#E3EFE6] mb-3">
+                    Headquartered in Dubai since 2001
+                  </p>
+                  <h1 className="font-serif text-[clamp(2rem,4vw,3.125rem)] font-bold leading-[1.12] tracking-[-0.02em] text-white mb-5">
+                    Overseas Recruitment Agency for the Gulf and Europe
+                  </h1>
+                  <p className="text-base sm:text-[17px] leading-[1.65] text-[#F7F5F0] max-w-[56ch]">
+                    An established overseas recruitment agency in the Gulf and Europe connecting
+                    employers in Construction, Facilities Management, Engineering, and Security
+                    with screened workers through our offices in India and Nepal and partner
+                    agencies across 13+ countries.
                   </p>
                 </div>
-                <div className="mt-5 pt-4 border-t border-[#E2DDD3]">
-                  <Link
-                    href={sector.href}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#185D33] hover:text-[#114425] transition-colors"
-                  >
-                    <span>View {sector.title} roles</span>
-                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                  </Link>
-                </div>
-              </Card>
-            ))}
-          </div>
+              </div>
 
-          <div className="mt-8 bg-white border border-[#E2DDD3] rounded-[8px] px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <p className="text-sm text-[#4E544F]">
-              <strong className="text-[#1A1D1A]">Also supplied on request:</strong>{" "}
-              {ON_REQUEST_SECTORS.join(", ")}.
+              {/* Right column: white quick-request card */}
+              <div className="relative z-10 lg:col-span-5 px-4 sm:px-6 lg:px-0 -mt-8 lg:mt-0">
+                <div className="bg-white rounded-[8px] border border-[#E2DDD3] shadow-[0_12px_32px_rgba(26,29,26,0.14)] p-6 sm:p-7 text-[#1A1D1A]">
+                  <ManpowerQuickForm />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* 2. PROMINENT PROOF STRIP OVERLAPPING BOTTOM EDGE OF DESKTOP HERO */}
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 mt-6 lg:-mt-12 relative z-20 pb-8 lg:pb-10">
+          <div className="bg-white rounded-[8px] border border-[#E2DDD3] shadow-[0_8px_24px_rgba(26,29,26,0.08)] p-6 sm:p-8">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 divide-y md:divide-y-0 md:divide-x divide-[#E2DDD3]">
+              <div className="pt-0 md:pr-6">
+                <p className="font-serif text-3xl sm:text-[34px] font-bold text-[#185D33] leading-tight tabular-nums">
+                  Since 2001
+                </p>
+                <p className="text-base text-[#4E544F] mt-2 leading-relaxed">
+                  Headquartered in Dubai with dedicated recruitment offices in India and Nepal.
+                </p>
+              </div>
+              <div className="pt-5 md:pt-0 md:px-6">
+                <p className="font-serif text-3xl sm:text-[34px] font-bold text-[#185D33] leading-tight">
+                  <CountUpStat target={500000} suffix="+" />
+                </p>
+                <p className="text-base text-[#4E544F] mt-2 leading-relaxed">
+                  Workers deployed across projects, facilities, and client operations.
+                </p>
+              </div>
+              <div className="pt-5 md:pt-0 md:pl-6">
+                <p className="font-serif text-3xl sm:text-[34px] font-bold text-[#185D33] leading-tight">
+                  <CountUpStat target={13} suffix="+" />
+                </p>
+                <p className="text-base text-[#4E544F] mt-2 leading-relaxed">
+                  Sourcing countries supported through our offices and partner agency network.
+                </p>
+              </div>
+            </div>
+            <p className="mt-6 pt-5 border-t border-[#E2DDD3] text-base text-[#4E544F]">
+              {SITE_BRAND.branchLicenceNote}
             </p>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. CLIENT LOGOS */}
+      <Section id="clients-strip" bg="parchment" paddingSize="md">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-[0.08em] text-[#185D33] mb-2">
+                Our Clients &amp; Partners
+              </p>
+              <h2 className="font-serif text-[clamp(1.6rem,2.6vw,2.15rem)] font-bold text-[#1A1D1A] leading-tight">
+                Employers Who Have Recruited With Us
+              </h2>
+            </div>
             <Link
-              href="/industries#on-request"
-              className="text-sm font-semibold text-[#185D33] hover:text-[#114425] shrink-0"
+              href="/clients"
+              className="text-base font-semibold text-[#185D33] hover:text-[#124726] underline underline-offset-4 shrink-0"
             >
-              See details →
+              View all 34 clients &rarr;
             </Link>
           </div>
-        </PageContainer>
+
+          <ClientLogoGrid items={HOMEPAGE_CLIENTS} />
+        </div>
       </Section>
 
-      {/* 5. Six Services & Six-Step Process */}
-      <Section bg="white" paddingSize="md">
-        <PageContainer>
+      {/* 4. CORE SECTORS (LIGHT GREEN TINT BACKGROUND) */}
+      <Section id="core-sectors" bg="tint" paddingSize="lg">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeader
-            title="Recruitment Services"
-            description="Six focused recruitment models tailored to project scope, location, and assignment duration."
+            eyebrow="Industries We Supply"
+            title="Four Core Sectors, Plus Specialist Trades on Request"
+            description="Employers can request individual trades or full project crews across the Gulf and Europe."
+          />
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+            {CORE_SECTORS.map((sector, idx) => {
+              const Icon = SECTOR_ICONS[sector.slug];
+              return (
+                <Reveal key={sector.slug} delayMs={idx * 60}>
+                  <Link
+                    href={sector.href}
+                    className="group arrow-nudge-group card-lift flex flex-col justify-between h-full bg-white rounded-[6px] border border-[#E2DDD3] hover:border-[#185D33] p-5 sm:p-6 transition-colors"
+                  >
+                    <div>
+                      <div className="flex sm:block items-center gap-3 mb-2 sm:mb-4">
+                        <div className="w-10 h-10 rounded-[6px] bg-[#EFF4F0] border border-[#DCEADF] text-[#185D33] flex items-center justify-center shrink-0">
+                          <Icon className="w-5 h-5" aria-hidden="true" />
+                        </div>
+                        <h3 className="font-serif text-lg sm:text-xl font-bold text-[#1A1D1A] sm:mt-4 group-hover:text-[#185D33] transition-colors">
+                          {sector.title}
+                        </h3>
+                      </div>
+                      <p className="text-base text-[#4E544F] leading-relaxed line-clamp-1 sm:line-clamp-none">
+                        {sector.summary}
+                      </p>
+                    </div>
+                    <span className="hidden sm:inline-flex items-center gap-1.5 mt-5 text-base font-semibold text-[#185D33]">
+                      View roles{" "}
+                      <ArrowRight className="w-4 h-4 arrow-nudge" aria-hidden="true" />
+                    </span>
+                  </Link>
+                </Reveal>
+              );
+            })}
+          </div>
+
+          <div className="mt-6 bg-white rounded-[6px] border border-[#E2DDD3] px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p className="text-base text-[#1A1D1A]">
+              <span className="font-semibold">Also supplied on request:</span>{" "}
+              <span className="text-[#4E544F]">{ON_REQUEST_SECTORS.join(" · ")}</span>
+            </p>
+            <Link
+              href="/industries"
+              className="text-base font-semibold text-[#185D33] hover:text-[#124726] underline underline-offset-4 shrink-0"
+            >
+              All industries &rarr;
+            </Link>
+          </div>
+        </div>
+      </Section>
+
+      {/* 5. SIX SERVICES (WHITE BACKGROUND) */}
+      <Section id="services-overview" bg="white" paddingSize="lg">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionHeader
             layout="split"
+            eyebrow="Our Services"
+            title="Six Recruitment & Workforce Models"
+            description="Choose international sourcing, turnkey project deployment, local hiring, or deputation assignments."
             actions={
               <Link
                 href="/services"
-                className="inline-flex items-center gap-1.5 font-semibold text-[#185D33] hover:text-[#114425] transition-colors"
+                className="text-base font-semibold text-[#185D33] hover:text-[#124726] underline underline-offset-4"
               >
-                <span>All services &amp; process</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                Explore all services &rarr;
               </Link>
             }
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {APPROVED_SERVICES.map((service) => (
-              <div
-                key={service.slug}
-                className="bg-[#F7F5F0] border border-[#E2DDD3] rounded-[8px] p-6 flex flex-col justify-between"
-              >
-                <div>
-                  <h3 className="font-serif text-xl font-bold text-[#1A1D1A] mb-2">
-                    {service.title}
-                  </h3>
-                  <p className="text-base text-[#4E544F] leading-relaxed">
-                    {service.description}
-                  </p>
-                </div>
-                <div className="mt-5">
-                  <Link
-                    href={service.href}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#185D33] hover:text-[#114425] transition-colors"
-                  >
-                    <span>Learn more</span>
-                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                  </Link>
-                </div>
-              </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+            {APPROVED_SERVICES.map((service, idx) => (
+              <Reveal key={service.slug} delayMs={idx * 60}>
+                <Link
+                  href={service.href}
+                  className="group arrow-nudge-group card-lift flex flex-col justify-between h-full bg-[#F7F5F0] rounded-[6px] border border-[#E2DDD3] hover:border-[#185D33] p-5 sm:p-6 transition-colors"
+                >
+                  <div>
+                    <h3 className="font-serif text-lg sm:text-xl font-bold text-[#1A1D1A] mb-2 group-hover:text-[#185D33] transition-colors">
+                      {service.title}
+                    </h3>
+                    <p className="text-base text-[#4E544F] leading-relaxed line-clamp-1 sm:line-clamp-none">
+                      {service.description}
+                    </p>
+                  </div>
+                  <span className="hidden sm:inline-flex items-center gap-1.5 mt-5 text-base font-semibold text-[#185D33]">
+                    Learn more{" "}
+                    <ArrowRight className="w-4 h-4 arrow-nudge" aria-hidden="true" />
+                  </span>
+                </Link>
+              </Reveal>
             ))}
           </div>
-
-          <div className="mt-10 pt-8 border-t border-[#E2DDD3]">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
-              <h3 className="font-serif text-2xl font-bold text-[#1A1D1A]">
-                Six-Step Recruitment Process
-              </h3>
-              <Link
-                href="/services#process"
-                className="text-sm font-semibold text-[#185D33] hover:text-[#114425]"
-              >
-                Read full process →
-              </Link>
-            </div>
-            <ol className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-              {RECRUITMENT_STEPS.map((step) => (
-                <li
-                  key={step.number}
-                  className="bg-[#F7F5F0] border border-[#E2DDD3] rounded-[8px] p-3.5"
-                >
-                  <span className="block text-xs font-semibold text-[#185D33] mb-1">
-                    {step.number}
-                  </span>
-                  <span className="text-sm font-semibold text-[#1A1D1A] leading-snug block">
-                    {step.title}
-                  </span>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </PageContainer>
+        </div>
       </Section>
 
-      {/* 6. Where We Source & Serve */}
-      <Section bg="parchment" paddingSize="md">
-        <PageContainer>
+      {/* 6. SIX-STEP RECRUITMENT PROCESS (LIGHT GREEN TINT BACKGROUND) */}
+      <Section id="recruitment-process" bg="tint" paddingSize="lg">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeader
-            title="Where We Source & Serve"
-            description="Our recruitment network in Asia and Africa is separate from the Gulf and European markets where our client companies operate."
             layout="split"
+            eyebrow="How We Work"
+            title="Our Six-Step Recruitment Process"
+            description="Every overseas requirement moves through one structured workflow from requirement brief to scheduled departure."
             actions={
               <Link
-                href="/where-we-source-serve"
-                className="inline-flex items-center gap-1.5 font-semibold text-[#185D33] hover:text-[#114425] transition-colors"
+                href="/services#process"
+                className="text-base font-semibold text-[#185D33] hover:text-[#124726] underline underline-offset-4"
               >
-                <span>View sourcing &amp; service regions</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                Full process details &rarr;
+              </Link>
+            }
+          />
+
+          <ProcessSteps withAnchor={false} />
+        </div>
+      </Section>
+
+      {/* 7. WHERE WE SOURCE & SERVE (PARCHMENT BACKGROUND) */}
+      <Section id="where-we-operate" bg="parchment" paddingSize="lg">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionHeader
+            layout="split"
+            eyebrow="Where We Source & Serve"
+            title="Sourcing Hubs in Asia & Africa. Employers Across the Gulf & Europe."
+            actions={
+              <Link
+                href="/where-we-source-and-serve"
+                className="text-base font-semibold text-[#185D33] hover:text-[#124726] underline underline-offset-4"
+              >
+                Full country coverage &rarr;
               </Link>
             }
           />
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <Card>
-              <h3 className="font-serif text-xl font-bold text-[#1A1D1A] mb-3">
-                Candidate Sourcing Network
+            <div className="bg-white rounded-[6px] border border-[#E2DDD3] p-6">
+              <h3 className="font-serif text-xl font-bold text-[#1A1D1A] mb-4">
+                Where We Recruit Candidates From
               </h3>
-              <div className="space-y-3 text-sm text-[#4E544F]">
-                {SOURCING_REGIONS.map((group) => (
-                  <p key={group.region}>
-                    <strong className="text-[#1A1D1A]">{group.region}:</strong>{" "}
-                    {group.countries.join(", ")}
-                  </p>
+              <dl className="space-y-4">
+                {SOURCING_REGIONS.map((item) => (
+                  <div
+                    key={item.region}
+                    className="border-b border-[#E2DDD3] last:border-b-0 pb-3 last:pb-0"
+                  >
+                    <dt className="text-base font-semibold text-[#185D33]">
+                      {item.region}
+                    </dt>
+                    <dd className="text-base text-[#4E544F] mt-1">
+                      {item.countries.join(", ")}
+                    </dd>
+                  </div>
                 ))}
-              </div>
-            </Card>
+              </dl>
+            </div>
 
-            <Card>
-              <h3 className="font-serif text-xl font-bold text-[#1A1D1A] mb-3">
-                Client Markets Served (13+ Countries)
-              </h3>
-              <p className="text-base text-[#4E544F] leading-relaxed mb-3">
-                Headquartered in Dubai, we serve client companies across the Gulf and Europe.
-              </p>
-              <p className="text-sm text-[#4E544F]">
-                <strong className="text-[#1A1D1A]">Europe Staffing Markets:</strong>{" "}
-                {EUROPE_STAFFING_COUNTRIES.join(", ")}.
-              </p>
-            </Card>
+            <div className="bg-white rounded-[6px] border border-[#E2DDD3] p-6 flex flex-col justify-between">
+              <div className="space-y-4">
+                <h3 className="font-serif text-xl font-bold text-[#1A1D1A]">
+                  Employers We Serve
+                </h3>
+                <div>
+                  <p className="text-base font-semibold text-[#185D33]">
+                    Gulf Region (Headquartered in Dubai)
+                  </p>
+                  <p className="text-base text-[#4E544F] mt-1 leading-relaxed">
+                    Supporting employers across the UAE, Saudi Arabia, Qatar, Oman, Kuwait,
+                    and Bahrain from our Dubai headquarters.
+                  </p>
+                </div>
+                <div className="pt-3 border-t border-[#E2DDD3]">
+                  <p className="text-base font-semibold text-[#185D33]">Europe Staffing</p>
+                  <p className="text-base text-[#4E544F] mt-1 leading-relaxed">
+                    Supplying screened workers for employers in{" "}
+                    {EUROPE_STAFFING_COUNTRIES.join(", ")}.
+                  </p>
+                </div>
+              </div>
+
+              <div className="pt-5 mt-5 border-t border-[#E2DDD3] flex flex-wrap gap-5">
+                <Link
+                  href="/services/europe-staffing"
+                  className="text-base font-semibold text-[#185D33] hover:text-[#124726] underline underline-offset-4"
+                >
+                  Europe Staffing service &rarr;
+                </Link>
+                <Link
+                  href="/partner"
+                  className="text-base font-semibold text-[#185D33] hover:text-[#124726] underline underline-offset-4"
+                >
+                  Agency partner enquiry &rarr;
+                </Link>
+              </div>
+            </div>
           </div>
-        </PageContainer>
+        </div>
       </Section>
 
-      {/* 7. Closing Request Manpower CTA Band */}
+      {/* 8. CLOSING CTA BAND */}
       <ClosingCtaBand />
     </>
   );

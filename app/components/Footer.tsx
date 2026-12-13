@@ -68,9 +68,9 @@ export default function Footer() {
   return (
     <footer id="site-footer" className="bg-[#1A1D1A] text-[#F7F5F0] font-sans border-t border-[#2E332E]">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-24 md:pb-10">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-[#2E332E]">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-8 pb-12 border-b border-[#2E332E]">
           {/* Column 1: Legal Name, Logo, Licence Line & Approved Socials */}
-          <div className="space-y-4">
+          <div className="space-y-4 lg:col-span-4">
             <Link
               href="/"
               className="inline-block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-[4px]"
@@ -113,7 +113,7 @@ export default function Footer() {
           </div>
 
           {/* Column 2: Quick Links */}
-          <div>
+          <div className="lg:col-span-2">
             <h3 className="font-sans text-sm font-semibold uppercase tracking-[0.06em] text-white mb-4">
               Company
             </h3>
@@ -132,7 +132,7 @@ export default function Footer() {
           </div>
 
           {/* Column 3: Services */}
-          <div>
+          <div className="lg:col-span-3">
             <h3 className="font-sans text-sm font-semibold uppercase tracking-[0.06em] text-white mb-4">
               Services
             </h3>
@@ -151,7 +151,7 @@ export default function Footer() {
           </div>
 
           {/* Column 4: Offices & Contact */}
-          <div className="space-y-4">
+          <div className="space-y-4 lg:col-span-3">
             <h3 className="font-sans text-sm font-semibold uppercase tracking-[0.06em] text-white">
               Offices &amp; Contact
             </h3>
