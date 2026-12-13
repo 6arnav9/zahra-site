@@ -13,7 +13,7 @@ export function ClosingCtaBand({
   description = "Send your required trades, worker count, and destination country, or reach our team directly on WhatsApp.",
 }: ClosingCtaBandProps) {
   return (
-    <section className="w-full bg-[#185D33] text-white py-14 sm:py-16">
+    <section id="closing-cta" className="w-full bg-[#185D33] text-white py-14 sm:py-16">
       <PageContainer>
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="max-w-[65ch]">
@@ -32,9 +32,9 @@ export function ClosingCtaBand({
               Request Manpower
             </Link>
             <WhatsAppButton
-              label="WhatsApp Us"
+              label="WhatsApp (+971 55 999 6543)"
               variant="outline"
-              className="!bg-transparent !text-white !border-white/70 hover:!bg-[#114425] hover:!border-white"
+              className="!bg-transparent !text-white !border-white/80 hover:!bg-[#114425] hover:!border-white"
             />
           </div>
         </div>

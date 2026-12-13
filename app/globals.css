@@ -3,6 +3,7 @@
 :root {
   --background: #F7F5F0;
   --surface: #FFFFFF;
+  --tint: #EFF4F0;
   --foreground: #1A1D1A;
   --muted: #4E544F;
   --border: #E2DDD3;
@@ -13,6 +14,7 @@
   --color-brand-green-deep: #114425;
   --color-brand-green-light: #185D33;
   --color-brand-parchment: #F7F5F0;
+  --color-brand-tint: #EFF4F0;
   --color-brand-charcoal: #1A1D1A;
   --color-brand-ink: #1A1D1A;
   --color-brand-pearl: #FFFFFF;
@@ -21,6 +23,7 @@
 @theme inline {
   --color-background: var(--background);
   --color-surface: var(--surface);
+  --color-tint: var(--tint);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-border: var(--border);
@@ -30,6 +33,7 @@
   --color-brand-green-deep: var(--color-brand-green-deep);
   --color-brand-green-light: var(--color-brand-green-light);
   --color-brand-parchment: var(--color-brand-parchment);
+  --color-brand-tint: var(--color-brand-tint);
   --color-brand-charcoal: var(--color-brand-charcoal);
   --color-brand-ink: var(--color-brand-ink);
   --color-brand-pearl: var(--color-brand-pearl);
@@ -38,24 +42,16 @@
   --font-serif: var(--font-serif), Georgia, serif;
   --font-sans: var(--font-sans), system-ui, -apple-system, sans-serif;
 
-  /* Backward-compatible semantic aliases mapped to the two approved fonts */
+  /* Backward-compatible semantic aliases */
   --font-display: var(--font-serif);
   --font-headline: var(--font-serif);
   --font-body: var(--font-sans);
   --font-label: var(--font-sans);
   --font-mono: var(--font-sans);
 
-  /* Radius */
   --radius-brand-sm: 4px;
   --radius-brand-md: 8px;
   --radius-brand-lg: 12px;
-
-  /* Spacing */
-  --spacing-brand-xs: 4px;
-  --spacing-brand-sm: 8px;
-  --spacing-brand-md: 16px;
-  --spacing-brand-lg: 24px;
-  --spacing-brand-xl: 32px;
 }
 
 body {
@@ -73,6 +69,41 @@ h1, h2, h3 {
 
 p {
   text-wrap: pretty;
+}
+
+/* Progressive-enhancement settle animation (always opacity: 1 in SSR HTML) */
+@keyframes heroSettle {
+  from {
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-settle {
+  animation: heroSettle 350ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.reveal-settle {
+  transition: transform 350ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Desktop-only hover lift & arrow nudge */
+@media (hover: hover) {
+  .card-lift {
+    transition: transform 150ms ease-out, border-color 150ms ease-out;
+  }
+  .card-lift:hover {
+    transform: translateY(-2px);
+    border-color: #185D33;
+  }
+  .arrow-nudge-group:hover .arrow-nudge {
+    transform: translateX(4px);
+  }
+  .arrow-nudge {
+    transition: transform 150ms ease-out;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -2,7 +2,7 @@ import React from "react";
 
 interface SectionProps extends React.HTMLAttributes<HTMLElement> {
   id?: string;
-  bg?: "parchment" | "white" | "green" | "charcoal" | "ink" | "black" | "transparent";
+  bg?: "parchment" | "white" | "tint" | "green" | "charcoal" | "ink" | "black" | "transparent";
   showGrid?: boolean;
   gridSize?: "sm" | "md" | "lg";
   showGlow?: boolean;
@@ -33,6 +33,7 @@ export const Section = React.forwardRef<HTMLElement, SectionProps>(
     const bgClasses = {
       parchment: "bg-[#F7F5F0] text-[#1A1D1A]",
       white: "bg-white text-[#1A1D1A] border-y border-[#E2DDD3]",
+      tint: "bg-[#EFF4F0] text-[#1A1D1A] border-y border-[#E2DDD3]",
       green: "bg-[#185D33] text-white",
       charcoal: "bg-[#1A1D1A] text-[#F7F5F0]",
       ink: "bg-[#1A1D1A] text-white",

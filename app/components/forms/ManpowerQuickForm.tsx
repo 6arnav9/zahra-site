@@ -82,7 +82,7 @@ export function ManpowerQuickForm() {
       <h2 className="font-serif text-xl font-bold text-[#1A1D1A] mb-1">
         Quick Manpower Request
       </h2>
-      <p className="text-sm text-[#4E544F] mb-4">
+      <p className="text-base text-[#4E544F] mb-4">
         Send your core details or message us directly on WhatsApp.
       </p>
 
@@ -166,7 +166,7 @@ export function ManpowerQuickForm() {
           <WhatsAppButton label="WhatsApp" className="sm:w-auto" />
         </div>
 
-        <p className="text-sm text-[#4E544F] pt-1">
+        <p className="text-base text-[#4E544F] pt-1">
           Need to include country and start date?{" "}
           <Link href="/contact" className="font-semibold text-[#185D33] underline underline-offset-4 hover:text-[#114425]">
             Use the full employer form

@@ -1,5 +1,7 @@
 export { Button } from "./Button";
 export { AnimatedCounter } from "./AnimatedCounter";
+export { CountUpStat } from "./CountUpStat";
+export { Reveal } from "./Reveal";
 export { Section } from "./Section";
 export { SectionHeader } from "./SectionHeader";
 export { PageContainer } from "./PageContainer";
@@ -10,5 +12,13 @@ export { ClosingCtaBand } from "./ClosingCtaBand";
 export { ProcessSteps, RECRUITMENT_STEPS } from "./ProcessSteps";
 export { ClientLogoGrid } from "./ClientLogoGrid";
 export { StructuredData } from "./StructuredData";
+export {
+  LinkedInIcon,
+  InstagramIcon,
+  FacebookIcon,
+  YouTubeIcon,
+  TikTokIcon,
+  WhatsAppIcon,
+} from "./SocialIcons";
 export type { FaqItem } from "./FaqAccordion";
 export type { ClientLogoItem } from "./ClientLogoGrid";

@@ -26,6 +26,14 @@ const INDUSTRY_LINKS = [
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileSection, setMobileSection] = useState<"services" | "industries" | null>(null);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
@@ -42,7 +50,9 @@ export default function Navbar() {
   return (
     <header
       id="site-navbar"
-      className="sticky top-0 z-40 w-full bg-white border-b border-[#E2DDD3] text-[#1A1D1A] font-sans"
+      className={`sticky top-0 z-40 w-full bg-white border-b border-[#E2DDD3] text-[#1A1D1A] font-sans transition-shadow duration-150 ${
+        scrolled ? "shadow-[0_2px_10px_rgba(26,29,26,0.06)]" : ""
+      }`}
     >
       {/* Top utility strip (desktop) */}
       <div className="hidden lg:block bg-[#F7F5F0] border-b border-[#E2DDD3] text-xs text-[#4E544F]">

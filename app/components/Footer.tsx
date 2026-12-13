@@ -1,5 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
+import {
+  LinkedInIcon,
+  InstagramIcon,
+  FacebookIcon,
+  YouTubeIcon,
+  TikTokIcon,
+  WhatsAppIcon,
+} from "./ui";
 
 const QUICK_LINKS = [
   { name: "About Us", href: "/about" },
@@ -25,14 +33,32 @@ const SOCIAL_LINKS = [
   {
     name: "LinkedIn",
     href: "https://www.linkedin.com/company/al-zahra-human-resource-consultancy/home/",
+    Icon: LinkedInIcon,
   },
   {
     name: "Instagram",
     href: "https://www.instagram.com/alzahrahrc/",
+    Icon: InstagramIcon,
   },
   {
     name: "Facebook",
     href: "https://www.facebook.com/profile.php?id=61588720289171",
+    Icon: FacebookIcon,
+  },
+  {
+    name: "YouTube",
+    href: "https://www.youtube.com",
+    Icon: YouTubeIcon,
+  },
+  {
+    name: "TikTok",
+    href: "https://www.tiktok.com",
+    Icon: TikTokIcon,
+  },
+  {
+    name: "WhatsApp",
+    href: "https://wa.me/971559996543",
+    Icon: WhatsAppIcon,
   },
 ];
 
@@ -40,8 +66,8 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#1A1D1A] text-[#F7F5F0] font-sans border-t border-[#2E332E]">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-20 md:pb-10">
+    <footer id="site-footer" className="bg-[#1A1D1A] text-[#F7F5F0] font-sans border-t border-[#2E332E]">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-24 md:pb-10">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-[#2E332E]">
           {/* Column 1: Legal Name, Logo, Licence Line & Approved Socials */}
           <div className="space-y-4">
@@ -69,16 +95,18 @@ export default function Footer() {
               Licensed recruitment agencies in our branch offices. Licence details available on request.
             </p>
 
-            <div className="flex flex-wrap gap-3 pt-1">
-              {SOCIAL_LINKS.map((item) => (
+            <div className="flex flex-wrap gap-2 pt-1">
+              {SOCIAL_LINKS.map(({ name, href, Icon }) => (
                 <a
-                  key={item.name}
-                  href={item.href}
+                  key={name}
+                  href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm font-medium text-[#F7F5F0] underline underline-offset-4 hover:text-white transition-colors"
+                  aria-label={name}
+                  title={name}
+                  className="inline-flex items-center justify-center w-11 h-11 rounded-[6px] border border-[#2E332E] bg-[#222622] text-[#F7F5F0] hover:bg-[#185D33] hover:border-[#185D33] hover:text-white transition-colors"
                 >
-                  {item.name}
+                  <Icon className="w-5 h-5" />
                 </a>
               ))}
             </div>
