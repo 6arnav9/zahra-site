@@ -84,7 +84,7 @@ export default function Navbar() {
           aria-label="Al Zahra Human Resource Consultancy — Home"
         >
           <Image
-            src="/logo-header.png"
+            src="/Zahra Logo Header.png"
             alt="Al Zahra Human Resource Consultancy logo"
             width={1621}
             height={400}

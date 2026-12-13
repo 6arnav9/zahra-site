@@ -51,7 +51,7 @@ export default function Footer() {
               aria-label="Al Zahra Human Resource Consultancy — Home"
             >
               <Image
-                src="/logo-footer.png"
+                src="/Zahra Logo Footer.png"
                 alt="Al Zahra Human Resource Consultancy logo"
                 width={1676}
                 height={454}
