@@ -250,9 +250,9 @@ const OVERLAY_STOPS: Record<
   OverlayStrength,
   { left: number; mid: number; right: number; mobileBottom: number }
 > = {
-  light: { left: 0.78, mid: 0.62, right: 0.16, mobileBottom: 0.42 },
-  medium: { left: 0.84, mid: 0.68, right: 0.22, mobileBottom: 0.48 },
-  strong: { left: 0.88, mid: 0.74, right: 0.3, mobileBottom: 0.54 },
+  light: { left: 0.78, mid: 0.62, right: 0.16, mobileBottom: 0.58 },
+  medium: { left: 0.84, mid: 0.68, right: 0.22, mobileBottom: 0.64 },
+  strong: { left: 0.88, mid: 0.74, right: 0.3, mobileBottom: 0.7 },
 };
 
 export function getBannerOverlayGradients(strength: OverlayStrength): {
