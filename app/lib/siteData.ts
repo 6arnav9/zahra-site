@@ -15,9 +15,9 @@ export const SITE_BRAND = {
 export const HOMEPAGE_CLIENTS: ClientLogoItem[] = [
   { name: "Cleanco", src: "/logos/cleanco.png" },
   { name: "Dussmann Facilities Management", src: "/logos/dussmann.png" },
-  { name: "Al Shafar General Contracting (ASGC)", src: "/logos/asgc.svg" },
-  { name: "Imtiaz Developments", src: "/logos/imtiaz.png" },
-  { name: "Trojan Group", src: "/logos/trojan.png" },
+  { name: "Al Shafar General Contracting (ASGC)", src: "/logos/asgc-logo.svg" },
+  { name: "Imtiaz Developments", src: "/logos/imtiazlogo2.svg" },
+  { name: "Trojan Group", src: "/logos/trojanlogo2.png" },
   { name: "Arabian Gulf Facility Management (AGFM)", src: "/logos/agfm.png" },
   { name: "SAMANA Developers", src: "/logos/samana.png" },
   { name: "Ginco Contracting Sharjah", src: "/logos/ginco.png" },
@@ -134,10 +134,10 @@ export const EUROPE_STAFFING_COUNTRIES = [
 ] as const;
 
 export const ALL_CLIENTS: ClientLogoItem[] = [
-  { name: "Al Shafar General Contracting (ASGC)", src: "/logos/asgc.svg" },
-  { name: "Imtiaz Developments", src: "/logos/imtiaz.png" },
+  { name: "Al Shafar General Contracting (ASGC)", src: "/logos/asgc-logo.svg" },
+  { name: "Imtiaz Developments", src: "/logos/imtiazlogo2.svg" },
   { name: "Ginco Contracting Sharjah (GCC)", src: "/logos/ginco.png" },
-  { name: "Trojan Group", src: "/logos/trojan.png" },
+  { name: "Trojan Group", src: "/logos/trojanlogo2.png" },
   { name: "SAMANA Developers", src: "/logos/samana.png" },
   { name: "Al Basti & Mukhta LLC", src: "/logos/al-basti-mukhta.png" },
   { name: "Arabian Gulf Facility Management (AGFM)", src: "/logos/agfm.png" },
@@ -160,14 +160,14 @@ export const ALL_CLIENTS: ClientLogoItem[] = [
   { name: "MIRA Developments", src: "/logos/mira-developments.png" },
   { name: "Integrade BKC Group of Companies", src: "/logos/integrade-bkc.png" },
   { name: "Qurum Business Group", src: "/logos/qurum-business-group.png" },
-  { name: "Power Recruitment", src: "/logos/power-recruitment.png" },
+  { name: "Power Recruitment", src: "/logos/powerlogo2.jpg" },
   { name: "Best Security Services", src: "/logos/best-security-services.png" },
   { name: "Electro-Mechanical Co. WLL (Qatar)", src: "/logos/electromechanical-qatar.png" },
-  { name: "Entire Electromechanical Contracting", src: "/logos/entire-electromechanical.png" },
+  { name: "Entire Electromechanical Contracting", src: "/logos/entirelogo2.jpeg" },
   { name: "Cleanco", src: "/logos/cleanco.png" },
   { name: "Al Thuriah", src: "/logos/al-thuriah.png" },
   { name: "Lamprell", src: "/logos/lamprell.png" },
-  { name: "ASAK", src: "/logos/asak.png" },
+  { name: "ASAK", src: "/logos/asaklogo2.png" },
 ];
 
 export const OFFICE_LOCATIONS = [
