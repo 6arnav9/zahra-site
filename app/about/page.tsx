@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Building2, MapPin, Phone, ShieldCheck } from "lucide-react";
 import {
@@ -46,9 +47,11 @@ const ABOUT_SCHEMA = {
 
 const LEADERSHIP_MESSAGES = [
   {
-    initials: "AS",
     name: "Mr Ashish Kumar Singh",
     role: "Founder and CEO",
+    photo: "/images/ashish-kumar-singh.jpg",
+    photoWidth: 291,
+    photoHeight: 364,
     paragraphs: [
       "At Al Zahra Human Resource Consultancy, we believe that the success of any business begins with the right people. Since our inception in 2001, we’ve dedicated ourselves to building lasting partnerships between employers and professionals across industries.",
       "Over the years, our mission has remained simple — to provide ethical, efficient, and reliable recruitment solutions that bring real value to both our clients and candidates. Through innovation, collaboration, and trust, we continue to grow as a bridge connecting skilled individuals from India and Nepal to opportunities across the Gulf and beyond.",
@@ -56,9 +59,11 @@ const LEADERSHIP_MESSAGES = [
     ],
   },
   {
-    initials: "KD",
     name: "Kshitij Dhungana",
     role: "Chairman",
+    photo: "/images/kshitij-dhungana.jpg",
+    photoWidth: 1000,
+    photoHeight: 1250,
     paragraphs: [
       "Al Zahra Human Resource Consultancy was founded with a vision to redefine recruitment standards through trust, professionalism, and dedication. What began as a modest agency has now evolved into a respected name in overseas recruitment, proudly serving a diverse clientele across multiple regions.",
       "We attribute our success to the confidence of our partners and the unwavering hard work of our teams in Dubai, India, and Nepal. Every achievement is a reflection of our shared values — integrity, respect, and a genuine desire to create positive outcomes for both employers and job seekers.",
@@ -177,11 +182,16 @@ export default function AboutPage() {
               >
                 <div>
                   <div className="flex items-center gap-4 pb-5 mb-5 border-b border-[#E2DDD3]">
-                    <div
-                      aria-hidden="true"
-                      className="w-14 h-14 rounded-[6px] bg-[#EFF4F0] border border-[#DCEADF] flex items-center justify-center font-serif text-lg font-bold text-[#185D33] shrink-0"
-                    >
-                      {leader.initials}
+                    <div className="relative w-24 aspect-[4/5] rounded-[6px] overflow-hidden border border-[#E2DDD3] bg-[#EFF4F0] shrink-0">
+                      <Image
+                        src={leader.photo}
+                        alt={`${leader.name}, ${leader.role}`}
+                        width={leader.photoWidth}
+                        height={leader.photoHeight}
+                        sizes="112px"
+                        quality={85}
+                        className="w-full h-full object-cover object-top"
+                      />
                     </div>
                     <div>
                       <h3 className="font-serif text-xl font-bold text-[#1A1D1A]">
