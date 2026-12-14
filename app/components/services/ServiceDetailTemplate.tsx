@@ -12,6 +12,16 @@ import {
 } from "../ui";
 import type { FaqItem, IconName } from "../ui";
 import { APPROVED_SERVICES, SITE_BRAND } from "../../lib/siteData";
+import type { SiteBannerKey } from "../../lib/siteImages";
+
+const SERVICE_BANNER_KEYS: Record<string, SiteBannerKey> = {
+  "international-recruitment": "service-international",
+  "turnkey-solutions": "service-turnkey",
+  "construction-recruitment": "service-construction",
+  "europe-staffing": "service-europe",
+  "deputation-manpower": "service-deputation",
+  "national-recruitment": "service-national",
+};
 
 interface ServiceSectionBlock {
   heading: string;
@@ -113,10 +123,12 @@ export function ServiceDetailTemplate({
     <>
       <StructuredData data={schemaData} />
 
-      {/* 1. TINTED BANNER HEADER WITH ICON */}
+      {/* 1. COMPACT SERVICE BANNER */}
       <PageBannerHeader
         id="service-hero"
-        variant="tinted"
+        variant="photo"
+        bannerSize="compact"
+        imageKey={SERVICE_BANNER_KEYS[slug] ?? "services"}
         icon={icon}
         breadcrumbs={[
           { label: "Home", href: "/" },

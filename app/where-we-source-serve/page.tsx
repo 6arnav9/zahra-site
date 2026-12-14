@@ -61,6 +61,9 @@ export default function WhereWeSourceServePage() {
       {/* 1. BANNER SLOT */}
       <PageBannerHeader
         id="network-hero"
+        variant="photo"
+        bannerSize="compact"
+        imageKey="where-we-source-serve"
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Where We Source & Serve" },

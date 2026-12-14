@@ -65,6 +65,9 @@ export default function ContactPage() {
       {/* 1. BANNER SLOT */}
       <PageBannerHeader
         id="contact-hero"
+        variant="photo"
+        bannerSize="compact"
+        imageKey="contact"
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Contact" },

@@ -41,8 +41,7 @@ export function ProofStatStrip({
             <CountUpStat target={13} suffix="+" />
           </p>
           <p className="text-base text-[#4E544F] mt-2 leading-relaxed">
-            Countries served across the Gulf and Europe through offices and
-            partner agencies.
+            Countries served
           </p>
         </div>
       </div>

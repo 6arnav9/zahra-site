@@ -48,6 +48,9 @@ export default function CareersPage() {
       {/* 1. BANNER SLOT */}
       <PageBannerHeader
         id="careers-hero"
+        variant="photo"
+        bannerSize="compact"
+        imageKey="careers"
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Careers" },

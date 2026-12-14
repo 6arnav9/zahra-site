@@ -113,8 +113,8 @@ export default function IndustriesHubPage() {
       <PageBannerHeader
         id="industries-hero"
         variant="photo"
-        bannerSrc="/images/industries-banner.jpg"
-        bannerAlt="Multi-story commercial construction site with tower cranes and structural scaffolding"
+        bannerSize="hub"
+        imageKey="industries"
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Industries" },

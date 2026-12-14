@@ -9,7 +9,7 @@ import { WhatsAppButton } from "../ui";
 const inputClass =
   "w-full min-h-[44px] px-3.5 py-2.5 rounded-[4px] bg-white border border-[#E2DDD3] text-base text-[#1A1D1A] placeholder:text-[#4E544F]/70 focus:outline-none focus:border-[#185D33] focus:ring-2 focus:ring-[#185D33]/25";
 
-export function ManpowerQuickForm() {
+export function ManpowerQuickForm({ className = "" }: { className?: string }) {
   const [tradesNeeded, setTradesNeeded] = useState("");
   const [workerCount, setWorkerCount] = useState("");
   const [contactDetails, setContactDetails] = useState("");
@@ -64,22 +64,24 @@ export function ManpowerQuickForm() {
 
   if (referenceId) {
     return (
-      <FormAlert
-        status="success"
-        message="Thank you. Your manpower request has been sent to info@alzahrahr.com."
-        referenceId={referenceId}
-        onReset={() => {
-          setTradesNeeded("");
-          setWorkerCount("");
-          setContactDetails("");
-          setReferenceId(null);
-        }}
-      />
+      <div className={`bg-white border border-[#E2DDD3] rounded-[8px] p-6 sm:p-7 text-[#1A1D1A] ${className}`}>
+        <FormAlert
+          status="success"
+          message="Thank you. Your manpower request has been sent to info@alzahrahr.com."
+          referenceId={referenceId}
+          onReset={() => {
+            setTradesNeeded("");
+            setWorkerCount("");
+            setContactDetails("");
+            setReferenceId(null);
+          }}
+        />
+      </div>
     );
   }
 
   return (
-    <div className="bg-white border border-[#E2DDD3] rounded-[8px] p-6">
+    <div className={`bg-white border border-[#E2DDD3] rounded-[8px] p-6 sm:p-7 text-[#1A1D1A] ${className}`}>
       <h2 className="font-serif text-xl font-bold text-[#1A1D1A] mb-1">
         Quick Manpower Request
       </h2>

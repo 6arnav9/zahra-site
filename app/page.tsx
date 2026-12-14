@@ -18,6 +18,10 @@ import {
   SectionHeader,
 } from "./components/ui";
 import { ManpowerQuickForm } from "./components/forms/ManpowerQuickForm";
+import {
+  getBannerConfig,
+  getBannerOverlayGradients,
+} from "./lib/siteImages";
 import { buildPageMetadata } from "./lib/seo";
 import {
   APPROVED_SERVICES,
@@ -44,6 +48,9 @@ const SECTOR_ICONS = {
 } as const;
 
 export default function HomePage() {
+  const heroBanner = getBannerConfig("home-hero");
+  const heroOverlays = getBannerOverlayGradients(heroBanner.overlayStrength);
+
   return (
     <>
       {/* 1. HERO WITH FULL-BLEED PHOTO ON DESKTOP, PHOTO-TOP + OVERLAPPING FORM CARD ON MOBILE */}
@@ -53,30 +60,25 @@ export default function HomePage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 lg:gap-10 items-start">
               {/* Left column: on <lg, `relative` scopes the image behind headline + intro only; on `lg:`, `lg:static` expands the image across the full hero */}
               <div className="relative lg:static lg:col-span-7 px-4 sm:px-6 lg:px-0 pt-10 pb-16 lg:py-4 text-white">
-                <div className="absolute inset-0 overflow-hidden pointer-events-none">
+                <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
                   <Image
-                    src="/images/home-hero-engineers.jpg"
-                    alt="Two engineers wearing safety helmets and high-visibility gear reviewing blueprints beneath a commercial steel roof"
+                    src={heroBanner.src}
+                    alt={heroBanner.alt}
                     fill
                     priority
                     sizes="100vw"
-                    className="object-cover object-center"
+                    className="object-cover"
+                    style={{ objectPosition: heroBanner.objectPosition }}
                   />
-                  {/* Desktop directional gradient overlay */}
+                  {/* Desktop left-weighted gradient overlay */}
                   <div
                     className="hidden lg:block absolute inset-0"
-                    style={{
-                      background:
-                        "linear-gradient(90deg, rgba(26, 29, 26, 0.90) 0%, rgba(26, 29, 26, 0.78) 52%, rgba(24, 93, 51, 0.72) 100%)",
-                    }}
+                    style={{ background: heroOverlays.desktop }}
                   />
                   {/* Mobile vertical gradient overlay */}
                   <div
                     className="lg:hidden absolute inset-0"
-                    style={{
-                      background:
-                        "linear-gradient(180deg, rgba(26, 29, 26, 0.90) 0%, rgba(26, 29, 26, 0.78) 65%, rgba(24, 93, 51, 0.78) 100%)",
-                    }}
+                    style={{ background: heroOverlays.mobile }}
                   />
                 </div>
 
@@ -96,11 +98,9 @@ export default function HomePage() {
                 </div>
               </div>
 
-              {/* Right column: white quick-request card */}
+              {/* Right column: single flat white quick-request card */}
               <div className="relative z-10 lg:col-span-5 px-4 sm:px-6 lg:px-0 -mt-8 lg:mt-0">
-                <div className="bg-white rounded-[8px] border border-[#E2DDD3] shadow-[0_12px_32px_rgba(26,29,26,0.14)] p-6 sm:p-7 text-[#1A1D1A]">
-                  <ManpowerQuickForm />
-                </div>
+                <ManpowerQuickForm className="shadow-[0_12px_32px_rgba(26,29,26,0.14)]" />
               </div>
             </div>
           </div>

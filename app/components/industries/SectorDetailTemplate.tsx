@@ -12,6 +12,14 @@ import {
 } from "../ui";
 import type { IconName } from "../ui";
 import { CORE_SECTORS, SITE_BRAND } from "../../lib/siteData";
+import type { SiteBannerKey } from "../../lib/siteImages";
+
+const SECTOR_BANNER_KEYS: Record<string, SiteBannerKey> = {
+  construction: "industry-construction",
+  "facilities-management": "industry-facilities-management",
+  engineering: "industry-engineering",
+  security: "industry-security",
+};
 
 export interface RoleGroup {
   heading: string;
@@ -83,10 +91,12 @@ export function SectorDetailTemplate({
     <>
       <StructuredData data={schemaData} />
 
-      {/* 1. TINTED BANNER SLOT WITH SECTOR ICON */}
+      {/* 1. COMPACT SECTOR BANNER */}
       <PageBannerHeader
         id="sector-hero"
-        variant="tinted"
+        variant="photo"
+        bannerSize="compact"
+        imageKey={SECTOR_BANNER_KEYS[slug] ?? "industries"}
         icon={icon}
         breadcrumbs={[
           { label: "Home", href: "/" },

@@ -14,6 +14,7 @@ import {
   StructuredData,
 } from "../components/ui";
 import { ABOUT_FAQS, OFFICE_LOCATIONS, SITE_BRAND } from "../lib/siteData";
+import { getPortraitConfig } from "../lib/siteImages";
 import { buildPageMetadata } from "../lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -57,13 +58,14 @@ const ABOUT_SCHEMA = {
   ],
 };
 
+const ASHISH_PORTRAIT = getPortraitConfig("leader-ashish");
+const KSHITIJ_PORTRAIT = getPortraitConfig("leader-kshitij");
+
 const LEADERSHIP_MESSAGES = [
   {
     name: "Mr Ashish Kumar Singh",
     role: "Founder and CEO",
-    photo: "/images/ashish-kumar-singh.jpg",
-    photoWidth: 830,
-    photoHeight: 1037,
+    photo: ASHISH_PORTRAIT,
     paragraphs: [
       "At Al Zahra Human Resource Consultancy, we believe that the success of any business begins with the right people. Since our inception in 2001, we’ve dedicated ourselves to building lasting partnerships between employers and professionals across industries.",
       "Over the years, our mission has remained simple — to provide ethical, efficient, and reliable recruitment solutions that bring real value to both our clients and candidates. Through innovation, collaboration, and trust, we continue to grow as a bridge connecting skilled individuals from India and Nepal to opportunities across the Gulf and beyond.",
@@ -73,9 +75,7 @@ const LEADERSHIP_MESSAGES = [
   {
     name: "Kshitij Dhungana",
     role: "Chairman",
-    photo: "/images/kshitij-dhungana.jpg",
-    photoWidth: 1000,
-    photoHeight: 1250,
+    photo: KSHITIJ_PORTRAIT,
     paragraphs: [
       "Al Zahra Human Resource Consultancy was founded with a vision to redefine recruitment standards through trust, professionalism, and dedication. What began as a modest agency has now evolved into a respected name in overseas recruitment, proudly serving a diverse clientele across multiple regions.",
       "We attribute our success to the confidence of our partners and the unwavering hard work of our teams in Dubai, India, and Nepal. Every achievement is a reflection of our shared values — integrity, respect, and a genuine desire to create positive outcomes for both employers and job seekers.",
@@ -93,8 +93,8 @@ export default function AboutPage() {
       <PageBannerHeader
         id="about-hero"
         variant="photo"
-        bannerSrc="/images/about-banner.jpg"
-        bannerAlt="Business professionals shaking hands across a conference table"
+        bannerSize="hub"
+        imageKey="about"
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "About" },
@@ -182,13 +182,14 @@ export default function AboutPage() {
                     <div className="flex flex-col sm:flex-row sm:items-center gap-4 pb-5 mb-5 border-b border-[#E2DDD3]">
                       <div className="relative w-40 aspect-[4/5] rounded-[6px] overflow-hidden border border-[#E2DDD3] bg-[#EFF4F0] shrink-0">
                         <Image
-                          src={leader.photo}
-                          alt={`${leader.name}, ${leader.role}`}
-                          width={leader.photoWidth}
-                          height={leader.photoHeight}
+                          src={leader.photo.src}
+                          alt={leader.photo.alt}
+                          width={leader.photo.width}
+                          height={leader.photo.height}
                           sizes="160px"
                           quality={85}
-                          className="w-full h-full object-cover object-top"
+                          className="w-full h-full object-cover"
+                          style={{ objectPosition: leader.photo.objectPosition }}
                         />
                       </div>
                       <div>

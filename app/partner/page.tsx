@@ -44,6 +44,9 @@ export default function PartnerPage() {
       {/* 1. BANNER SLOT (SHORT TWO-SENTENCE INTRO ONLY) */}
       <PageBannerHeader
         id="partner-hero"
+        variant="photo"
+        bannerSize="compact"
+        imageKey="partner"
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Partner" },
