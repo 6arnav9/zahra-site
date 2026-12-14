@@ -3,11 +3,14 @@ import Link from "next/link";
 import { ServiceDetailTemplate } from "../../components/services/ServiceDetailTemplate";
 import { SITE_BRAND } from "../../lib/siteData";
 
-export const metadata: Metadata = {
+import { buildPageMetadata } from "../../lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
   title: "Construction Manpower Supplier UAE & Gulf | Al Zahra HR",
   description:
     "Construction manpower supplier in the UAE, Gulf, and Europe. Request full project crews or individual trades across 23 construction roles.",
-};
+  path: "/services/construction-recruitment",
+});
 
 const CONSTRUCTION_TRADE_CATEGORIES = [
   {

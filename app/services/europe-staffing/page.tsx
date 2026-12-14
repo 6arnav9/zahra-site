@@ -7,11 +7,14 @@ import {
   SOURCING_REGIONS,
 } from "../../lib/siteData";
 
-export const metadata: Metadata = {
+import { buildPageMetadata } from "../../lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
   title: "Europe Staffing Agency for Workers | Al Zahra HR",
   description:
     "Europe staffing agency connecting employers in Cyprus, Croatia, Romania, Malta, Greece, Russia, and Serbia with screened overseas workers.",
-};
+  path: "/services/europe-staffing",
+});
 
 const EUROPE_FAQS = [
   {

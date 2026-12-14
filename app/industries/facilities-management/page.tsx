@@ -2,11 +2,14 @@ import type { Metadata } from "next";
 import { SectorDetailTemplate } from "../../components/industries/SectorDetailTemplate";
 import { SITE_BRAND } from "../../lib/siteData";
 
-export const metadata: Metadata = {
+import { buildPageMetadata } from "../../lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
   title: "Facilities Management Recruitment | Al Zahra HR",
   description:
     "Facilities management staffing across the Gulf and Europe for 18 roles covering technical, MEP, maintenance, cleaning, and supervisory teams.",
-};
+  path: "/industries/facilities-management",
+});
 
 const FACILITY_TYPES = [
   "Commercial",

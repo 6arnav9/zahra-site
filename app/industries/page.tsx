@@ -17,12 +17,14 @@ import {
   StructuredData,
 } from "../components/ui";
 import { CORE_SECTORS, SITE_BRAND } from "../lib/siteData";
+import { buildPageMetadata } from "../lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Industries We Supply | Gulf & Europe | Al Zahra HR",
   description:
     "Al Zahra HR recruits for four core industries—Construction, Facilities Management, Engineering, and Security—plus specialist sectors on request.",
-};
+  path: "/industries",
+});
 
 const SECTOR_ICONS = {
   construction: HardHat,
@@ -69,19 +71,34 @@ const INDUSTRIES_FAQS = [
 
 const INDUSTRIES_SCHEMA = {
   "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
+  "@graph": [
     {
-      "@type": "ListItem",
-      position: 1,
-      name: "Home",
-      item: "https://alzahrahr.com",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://alzahrahr.com",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Industries",
+          item: "https://alzahrahr.com/industries",
+        },
+      ],
     },
     {
-      "@type": "ListItem",
-      position: 2,
-      name: "Industries",
-      item: "https://alzahrahr.com/industries",
+      "@type": "FAQPage",
+      mainEntity: INDUSTRIES_FAQS.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer,
+        },
+      })),
     },
   ],
 };

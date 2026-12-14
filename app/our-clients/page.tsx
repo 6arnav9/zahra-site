@@ -11,12 +11,14 @@ import {
   StructuredData,
 } from "../components/ui";
 import { ALL_CLIENTS, SITE_BRAND } from "../lib/siteData";
+import { buildPageMetadata } from "../lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Our Clients & Partners | Al Zahra HR",
   description:
     "View the 34 employers and partner organisations across the Gulf and Europe that have recruited through Al Zahra Human Resource Consultancy since 2001.",
-};
+  path: "/our-clients",
+});
 
 const CLIENTS_SCHEMA = {
   "@context": "https://schema.org",

@@ -2,11 +2,14 @@ import type { Metadata } from "next";
 import { ServiceDetailTemplate } from "../../components/services/ServiceDetailTemplate";
 import { SITE_BRAND } from "../../lib/siteData";
 
-export const metadata: Metadata = {
+import { buildPageMetadata } from "../../lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
   title: "Local Recruitment Agency UAE | National Hiring | Al Zahra HR",
   description:
     "Local recruitment agency in the UAE for candidates already in the country, typically quicker to start.",
-};
+  path: "/services/national-recruitment",
+});
 
 const NATIONAL_FAQS = [
   {

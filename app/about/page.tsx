@@ -13,36 +13,47 @@ import {
   StructuredData,
 } from "../components/ui";
 import { ABOUT_FAQS, OFFICE_LOCATIONS, SITE_BRAND } from "../lib/siteData";
+import { buildPageMetadata } from "../lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "About Us | Al Zahra HR",
   description:
-    "Founded in 2001 by Mr Ashish Kumar Singh, Al Zahra Human Resource Consultancy connects Gulf and Europe employers with talent through offices in Dubai, India, and Nepal.",
-};
+    "Founded in 2001 by Mr Ashish Kumar Singh, Al Zahra HR connects Gulf and Europe employers with talent through offices in Dubai, India, and Nepal.",
+  path: "/about",
+});
 
 const ABOUT_SCHEMA = {
   "@context": "https://schema.org",
-  "@type": "AboutPage",
-  name: `About ${SITE_BRAND.legalName}`,
-  url: "https://alzahrahr.com/about",
-  mainEntity: {
-    "@type": "EmploymentAgency",
-    name: SITE_BRAND.legalName,
-    alternateName: SITE_BRAND.shortName,
-    foundingDate: "2001",
-    founder: {
-      "@type": "Person",
-      name: "Mr Ashish Kumar Singh",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://alzahrahr.com",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "About",
+          item: "https://alzahrahr.com/about",
+        },
+      ],
     },
-    email: SITE_BRAND.email,
-    telephone: "+97145808141",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "401, NGI Building, Port Saeed, Deira",
-      addressLocality: "Dubai",
-      addressCountry: "AE",
+    {
+      "@type": "FAQPage",
+      mainEntity: ABOUT_FAQS.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer,
+        },
+      })),
     },
-  },
+  ],
 };
 
 const LEADERSHIP_MESSAGES = [
@@ -160,6 +171,24 @@ export default function AboutPage() {
                   See where we source and serve &rarr;
                 </Link>
               </p>
+
+              <div
+                id="facts-at-a-glance"
+                className="mt-6 bg-[#F7F5F0] rounded-[8px] border border-[#E2DDD3] p-5 sm:p-6"
+              >
+                <h3 className="font-serif text-lg font-bold text-[#1A1D1A] mb-2">
+                  Facts at a Glance
+                </h3>
+                <p className="text-base text-[#1A1D1A] leading-relaxed">
+                  {SITE_BRAND.legalName} is a Dubai-headquartered overseas
+                  recruitment and manpower supply company established in 2001.
+                  It operates its own recruitment offices in India and Nepal and
+                  works with partner agencies in other countries to serve
+                  employers across the Gulf and Europe. The company supplies
+                  construction, facilities management, engineering, and security
+                  workers, with 500,000+ workers deployed.
+                </p>
+              </div>
             </div>
           </div>
         </PageContainer>

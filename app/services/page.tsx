@@ -12,12 +12,14 @@ import {
   StructuredData,
 } from "../components/ui";
 import { APPROVED_SERVICES, SITE_BRAND } from "../lib/siteData";
+import { buildPageMetadata } from "../lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Services & Recruitment Process | Al Zahra HR",
   description:
     "An overseas recruitment agency in the Gulf and Europe offering six workforce models and a six-step process from sourcing through to departure.",
-};
+  path: "/services",
+});
 
 const SERVICES_HUB_FAQS = [
   {
@@ -64,6 +66,17 @@ const SERVICES_HUB_SCHEMA = {
         "@type": "EmploymentAgency",
         name: SITE_BRAND.legalName,
       },
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: SERVICES_HUB_FAQS.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer,
+        },
+      })),
     },
   ],
 };

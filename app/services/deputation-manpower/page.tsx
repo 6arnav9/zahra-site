@@ -2,11 +2,14 @@ import type { Metadata } from "next";
 import { ServiceDetailTemplate } from "../../components/services/ServiceDetailTemplate";
 import { SITE_BRAND } from "../../lib/siteData";
 
-export const metadata: Metadata = {
+import { buildPageMetadata } from "../../lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
   title: "Deputation Manpower UAE | Project Staffing | Al Zahra HR",
   description:
     "Deputation manpower in the UAE for defined project durations, shutdowns, seasonal work, and short contracts.",
-};
+  path: "/services/deputation-manpower",
+});
 
 const DEPUTATION_FAQS = [
   {

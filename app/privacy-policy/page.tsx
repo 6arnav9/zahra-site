@@ -7,17 +7,19 @@ import {
   StructuredData,
 } from "../components/ui";
 import { SITE_BRAND } from "../lib/siteData";
+import { buildPageMetadata } from "../lib/seo";
 
 /*
  * DRAFT — Privacy Policy wording must be reviewed and approved by Ashish or a lawyer
  * before launch (including email provider name and formal retention period).
  */
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Privacy Policy | Al Zahra HR",
   description:
     "How Al Zahra Human Resource Consultancy handles contact form submissions, partner agency details, emailed CVs, analytics, and data requests.",
-};
+  path: "/privacy-policy",
+});
 
 const PRIVACY_SCHEMA = {
   "@context": "https://schema.org",

@@ -4,6 +4,9 @@ import "./globals.css";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import FloatingWhatsApp from "./components/ui/FloatingWhatsApp";
+import { StructuredData } from "./components/ui";
+import { DEFAULT_OG_IMAGE, IS_INDEXABLE, SITE_URL } from "./lib/seo";
+import { SITE_BRAND } from "./lib/siteData";
 
 const sourceSerif = Source_Serif_4({
   subsets: ["latin"],
@@ -19,10 +22,57 @@ const sourceSans = Source_Sans_3({
   display: "swap",
 });
 
+const SITE_DESCRIPTION =
+  "Dubai HQ since 2001. Overseas recruitment agency for the Gulf and Europe supplying Construction, Facilities Management, Engineering, and Security.";
+
 export const metadata: Metadata = {
-  title: "Al Zahra HR | Overseas Recruitment Agency for the Gulf and Europe",
-  description:
-    "Headquartered in Dubai since 2001. Overseas recruitment agency for the Gulf and Europe supplying Construction, Facilities Management, Engineering, and Security.",
+  metadataBase: new URL(SITE_URL),
+  title: "Overseas Recruitment Agency Gulf & Europe | Al Zahra HR",
+  description: SITE_DESCRIPTION,
+  alternates: {
+    canonical: "/",
+  },
+  robots: IS_INDEXABLE
+    ? { index: true, follow: true }
+    : { index: false, follow: false },
+  openGraph: {
+    type: "website",
+    siteName: SITE_BRAND.shortName,
+    title: "Overseas Recruitment Agency Gulf & Europe | Al Zahra HR",
+    description: SITE_DESCRIPTION,
+    url: "/",
+    locale: "en_US",
+    images: [DEFAULT_OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Overseas Recruitment Agency Gulf & Europe | Al Zahra HR",
+    description: SITE_DESCRIPTION,
+    images: [DEFAULT_OG_IMAGE.url],
+  },
+};
+
+const SITEWIDE_ORG_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "EmploymentAgency",
+  name: SITE_BRAND.legalName,
+  alternateName: SITE_BRAND.shortName,
+  url: SITE_URL,
+  logo: `${SITE_URL}/Zahra Logo Header.png`,
+  foundingDate: "2001",
+  email: SITE_BRAND.email,
+  telephone: "+971 4 580 8141",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "401, NGI Building, Port Saeed, Deira",
+    addressLocality: "Dubai",
+    addressCountry: "AE",
+  },
+  sameAs: [
+    "https://www.linkedin.com/company/al-zahra-human-resource-consultancy/home/",
+    "https://www.instagram.com/alzahrahrc/",
+    "https://www.facebook.com/profile.php?id=61588720289171",
+  ],
 };
 
 export default function RootLayout({
@@ -36,6 +86,7 @@ export default function RootLayout({
         suppressHydrationWarning
         className={`${sourceSerif.variable} ${sourceSans.variable} font-sans antialiased bg-[#F7F5F0] text-[#1A1D1A] flex flex-col min-h-screen`}
       >
+        <StructuredData data={SITEWIDE_ORG_SCHEMA} />
         <Navbar />
         <main className="flex-grow">{children}</main>
         <Footer />

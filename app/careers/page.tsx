@@ -8,12 +8,14 @@ import {
   StructuredData,
 } from "../components/ui";
 import { CORE_SECTORS, SITE_BRAND } from "../lib/siteData";
+import { buildPageMetadata } from "../lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Careers & Job Seeker CVs | Al Zahra HR",
   description:
     "Send your CV by email to info@alzahrahr.com to be considered for overseas roles matched to client requirements at Al Zahra HR.",
-};
+  path: "/careers",
+});
 
 const CAREERS_SCHEMA = {
   "@context": "https://schema.org",

@@ -2,11 +2,14 @@ import type { Metadata } from "next";
 import { ServiceDetailTemplate } from "../../components/services/ServiceDetailTemplate";
 import { SITE_BRAND } from "../../lib/siteData";
 
-export const metadata: Metadata = {
+import { buildPageMetadata } from "../../lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
   title: "Turnkey Workforce Deployment | Al Zahra HR",
   description:
     "Turnkey workforce deployment from sourcing to departure, with one team and one point of contact across our six recruitment steps.",
-};
+  path: "/services/turnkey-solutions",
+});
 
 const TURNKEY_FAQS = [
   {

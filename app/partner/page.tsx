@@ -8,12 +8,14 @@ import {
   StructuredData,
 } from "../components/ui";
 import { SITE_BRAND } from "../lib/siteData";
+import { buildPageMetadata } from "../lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Partner Agency Enquiry | Source Countries | Al Zahra HR",
   description:
     "Partner agency enquiry for licensed recruitment agencies and trade centers in source countries looking to work with Al Zahra HR.",
-};
+  path: "/partner",
+});
 
 const PARTNER_SCHEMA = {
   "@context": "https://schema.org",

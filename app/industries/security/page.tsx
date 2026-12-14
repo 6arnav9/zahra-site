@@ -2,11 +2,14 @@ import type { Metadata } from "next";
 import { SectorDetailTemplate } from "../../components/industries/SectorDetailTemplate";
 import { SITE_BRAND } from "../../lib/siteData";
 
-export const metadata: Metadata = {
+import { buildPageMetadata } from "../../lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
   title: "Security Personnel Recruitment | Al Zahra HR",
   description:
     "Security staffing across the Gulf and Europe for 10 roles covering guarding, patrol, CCTV control rooms, event security, and supervisors.",
-};
+  path: "/industries/security",
+});
 
 const SECURITY_ROLE_GROUPS = [
   {

@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageContainer, Section } from "./components/ui";
+import { buildPageMetadata } from "./lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Page Not Found | Al Zahra HR",
   description:
     "The page you requested could not be found. Return to Home, Services, Industries, or Contact at Al Zahra HR.",
-};
+  path: "/404",
+  noindex: true,
+});
 
 export default function NotFound() {
   return (

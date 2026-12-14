@@ -7,17 +7,19 @@ import {
   StructuredData,
 } from "../components/ui";
 import { SITE_BRAND } from "../lib/siteData";
+import { buildPageMetadata } from "../lib/seo";
 
 /*
  * DRAFT — Website Terms of Use wording must be reviewed and approved by Ashish
  * or a lawyer before launch.
  */
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Terms of Use | Al Zahra HR",
   description:
     "Website Terms of Use for Al Zahra Human Resource Consultancy covering general site information, no placement guarantees, links, and contact.",
-};
+  path: "/terms",
+});
 
 const TERMS_SCHEMA = {
   "@context": "https://schema.org",

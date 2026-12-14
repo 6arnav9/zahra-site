@@ -2,11 +2,14 @@ import type { Metadata } from "next";
 import { SectorDetailTemplate } from "../../components/industries/SectorDetailTemplate";
 import { SITE_BRAND } from "../../lib/siteData";
 
-export const metadata: Metadata = {
+import { buildPageMetadata } from "../../lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
   title: "Construction Roles We Recruit | Al Zahra HR",
   description:
     "Construction roles we recruit across the Gulf and Europe—23 engineering, MEP, structural, finishing, equipment, and site labour positions.",
-};
+  path: "/industries/construction",
+});
 
 const CONSTRUCTION_ROLE_GROUPS = [
   {

@@ -14,12 +14,14 @@ import {
   SITE_BRAND,
   SOURCING_REGIONS,
 } from "../lib/siteData";
+import { buildPageMetadata } from "../lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Where We Source & Serve | Gulf & Europe | Al Zahra HR",
   description:
     "Al Zahra HR sources through our offices in India and Nepal and partner agencies in 12 countries, serving Gulf and Europe employers across 13+ markets.",
-};
+  path: "/where-we-source-serve",
+});
 
 const GULF_MARKETS = [
   "United Arab Emirates (Dubai HQ)",

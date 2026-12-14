@@ -8,11 +8,14 @@ import {
   SOURCING_REGIONS,
 } from "../../lib/siteData";
 
-export const metadata: Metadata = {
+import { buildPageMetadata } from "../../lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
   title: "International Manpower Supply Gulf & Europe | Al Zahra HR",
   description:
     "International manpower supply across the Gulf and Europe. Al Zahra HR sources, screens, and deploys workers from India, Nepal, and partner agencies.",
-};
+  path: "/services/international-recruitment",
+});
 
 const INTERNATIONAL_FAQS = [
   {

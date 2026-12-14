@@ -10,12 +10,14 @@ import {
   WhatsAppButton,
 } from "../components/ui";
 import { OFFICE_LOCATIONS, SITE_BRAND } from "../lib/siteData";
+import { buildPageMetadata } from "../lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Contact & Request Manpower | Al Zahra HR",
   description:
     "Send a manpower request to Al Zahra Human Resource Consultancy, message us on WhatsApp, or contact our Dubai, India, and Nepal offices.",
-};
+  path: "/contact",
+});
 
 const CONTACT_SCHEMA = {
   "@context": "https://schema.org",

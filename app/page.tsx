@@ -16,9 +16,9 @@ import {
   Reveal,
   Section,
   SectionHeader,
-  StructuredData,
 } from "./components/ui";
 import { ManpowerQuickForm } from "./components/forms/ManpowerQuickForm";
+import { buildPageMetadata } from "./lib/seo";
 import {
   APPROVED_SERVICES,
   CORE_SECTORS,
@@ -29,11 +29,12 @@ import {
   SOURCING_REGIONS,
 } from "./lib/siteData";
 
-export const metadata: Metadata = {
-  title: "Al Zahra HR | Overseas Recruitment Agency for the Gulf and Europe",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Overseas Recruitment Agency Gulf & Europe | Al Zahra HR",
   description:
-    "Headquartered in Dubai since 2001. Overseas recruitment agency for the Gulf and Europe supplying Construction, Facilities Management, Engineering, and Security.",
-};
+    "Dubai HQ since 2001. Overseas recruitment agency for the Gulf and Europe supplying Construction, Facilities Management, Engineering, and Security.",
+  path: "/",
+});
 
 const SECTOR_ICONS = {
   construction: HardHat,
@@ -42,33 +43,9 @@ const SECTOR_ICONS = {
   security: ShieldCheck,
 } as const;
 
-const ORGANIZATION_SCHEMA = {
-  "@context": "https://schema.org",
-  "@type": "EmploymentAgency",
-  name: SITE_BRAND.legalName,
-  alternateName: SITE_BRAND.shortName,
-  url: "https://alzahrahr.com",
-  foundingDate: "2001",
-  email: SITE_BRAND.email,
-  telephone: "+97145808141",
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "401, NGI Building, Port Saeed, Deira",
-    addressLocality: "Dubai",
-    addressCountry: "AE",
-  },
-  sameAs: [
-    "https://www.linkedin.com/company/al-zahra-human-resource-consultancy/home/",
-    "https://www.instagram.com/alzahrahrc/",
-    "https://www.facebook.com/profile.php?id=61588720289171",
-  ],
-};
-
 export default function HomePage() {
   return (
     <>
-      <StructuredData data={ORGANIZATION_SCHEMA} />
-
       {/* 1. HERO WITH FULL-BLEED PHOTO ON DESKTOP, PHOTO-TOP + OVERLAPPING FORM CARD ON MOBILE */}
       <section id="home-hero" className="relative bg-[#F7F5F0]">
         <div className="relative lg:overflow-hidden">
@@ -242,6 +219,23 @@ export default function HomePage() {
               All industries &rarr;
             </Link>
           </div>
+
+          <div
+            id="facts-at-a-glance"
+            className="mt-6 bg-white rounded-[6px] border border-[#E2DDD3] p-6"
+          >
+            <h3 className="font-serif text-lg font-bold text-[#1A1D1A] mb-2">
+              Facts at a Glance
+            </h3>
+            <p className="text-base text-[#4E544F] leading-relaxed">
+              {SITE_BRAND.legalName} is a Dubai-headquartered overseas
+              recruitment and manpower supply company established in 2001. With
+              its own recruitment offices in India and Nepal and partner
+              agencies in other countries, it serves employers across the Gulf
+              and Europe for Construction, Facilities Management, Engineering,
+              and Security, with 500,000+ workers deployed.
+            </p>
+          </div>
         </div>
       </Section>
 
@@ -285,6 +279,23 @@ export default function HomePage() {
                 </Link>
               </Reveal>
             ))}
+          </div>
+
+          <div
+            id="facts-at-a-glance"
+            className="mt-6 bg-white rounded-[6px] border border-[#E2DDD3] p-6"
+          >
+            <h3 className="font-serif text-lg font-bold text-[#1A1D1A] mb-2">
+              Facts at a Glance
+            </h3>
+            <p className="text-base text-[#4E544F] leading-relaxed">
+              {SITE_BRAND.legalName} is a Dubai-headquartered overseas
+              recruitment and manpower supply company established in 2001. With
+              its own recruitment offices in India and Nepal and partner
+              agencies in other countries, it serves employers across the Gulf
+              and Europe for Construction, Facilities Management, Engineering,
+              and Security, with 500,000+ workers deployed.
+            </p>
           </div>
         </div>
       </Section>
@@ -388,6 +399,23 @@ export default function HomePage() {
                 </Link>
               </div>
             </div>
+          </div>
+
+          <div
+            id="facts-at-a-glance"
+            className="mt-6 bg-white rounded-[6px] border border-[#E2DDD3] p-6"
+          >
+            <h3 className="font-serif text-lg font-bold text-[#1A1D1A] mb-2">
+              Facts at a Glance
+            </h3>
+            <p className="text-base text-[#4E544F] leading-relaxed">
+              {SITE_BRAND.legalName} is a Dubai-headquartered overseas
+              recruitment and manpower supply company established in 2001. With
+              its own recruitment offices in India and Nepal and partner
+              agencies in other countries, it serves employers across the Gulf
+              and Europe for Construction, Facilities Management, Engineering,
+              and Security, with 500,000+ workers deployed.
+            </p>
           </div>
         </div>
       </Section>
