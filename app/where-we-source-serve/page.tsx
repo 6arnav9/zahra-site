@@ -5,10 +5,12 @@ import {
   ClosingCtaBand,
   PageBannerHeader,
   PageContainer,
+  Reveal,
   Section,
   SectionHeader,
   StructuredData,
 } from "../components/ui";
+import { SourceServeCorridorGraphic } from "../components/network/SourceServeCorridorGraphic";
 import {
   EUROPE_STAFFING_COUNTRIES,
   SITE_BRAND,
@@ -76,7 +78,7 @@ export default function WhereWeSourceServePage() {
         }
       />
 
-      {/* 2. CANDIDATE SOURCING BY REGION (SEPARATE FROM CLIENT MARKETS) */}
+      {/* 2. CORRIDOR GRAPHIC & CANDIDATE SOURCING BY REGION */}
       <Section id="sourcing-network" bg="white" paddingSize="lg">
         <PageContainer>
           <SectionHeader
@@ -85,38 +87,45 @@ export default function WhereWeSourceServePage() {
             description="We operate our own recruitment offices in India and Nepal, and collaborate with independent partner agencies in the wider source countries listed below."
           />
 
+          <div className="mb-8">
+            <Reveal>
+              <SourceServeCorridorGraphic />
+            </Reveal>
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {SOURCING_REGIONS.map((group) => {
+            {SOURCING_REGIONS.map((group, idx) => {
               const isOwn = group.region === "Own Recruitment Offices";
               return (
-                <div
-                  key={group.region}
-                  className={`rounded-[8px] border p-6 sm:p-7 ${
-                    isOwn
-                      ? "bg-[#EFF4F0] border-[#DCEADF]"
-                      : "bg-[#F7F5F0] border-[#E2DDD3]"
-                  }`}
-                >
-                  <div className="flex items-center gap-2 text-[#185D33] mb-2">
-                    <Building2 className="w-4 h-4 shrink-0" aria-hidden="true" />
-                    <span className="text-sm font-semibold uppercase tracking-[0.06em]">
-                      {isOwn ? "Al Zahra Offices" : "Partner Agency Network"}
-                    </span>
-                  </div>
-                  <h2 className="font-serif text-xl font-bold text-[#1A1D1A] mb-3">
-                    {group.region}
-                  </h2>
-                  <p className="text-base text-[#1A1D1A] font-medium leading-relaxed">
-                    {group.countries.join(" · ")}
-                  </p>
-                  {!isOwn && (
-                    <p className="mt-3 text-base text-[#4E544F] leading-relaxed">
-                      Candidates in these countries are sourced in coordination
-                      with local partner agencies rather than an Al Zahra branch
-                      office.
+                <Reveal key={group.region} delayMs={idx * 60}>
+                  <div
+                    className={`h-full rounded-[8px] border p-6 sm:p-7 ${
+                      isOwn
+                        ? "bg-[#EFF4F0] border-[#DCEADF]"
+                        : "bg-[#F7F5F0] border-[#E2DDD3]"
+                    }`}
+                  >
+                    <div className="flex items-center gap-2 text-[#185D33] mb-2">
+                      <Building2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+                      <span className="text-sm font-semibold uppercase tracking-[0.06em]">
+                        {isOwn ? "Al Zahra Offices" : "Partner Agency Network"}
+                      </span>
+                    </div>
+                    <h2 className="font-serif text-xl font-bold text-[#1A1D1A] mb-3">
+                      {group.region}
+                    </h2>
+                    <p className="text-base text-[#1A1D1A] font-medium leading-relaxed">
+                      {group.countries.join(" · ")}
                     </p>
-                  )}
-                </div>
+                    {!isOwn && (
+                      <p className="mt-3 text-base text-[#4E544F] leading-relaxed">
+                        Candidates in these countries are sourced in coordination
+                        with local partner agencies rather than an Al Zahra branch
+                        office.
+                      </p>
+                    )}
+                  </div>
+                </Reveal>
               );
             })}
           </div>
