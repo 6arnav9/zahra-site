@@ -27,10 +27,10 @@ export interface PartnerPayload {
   agencyName: string;
   country: string;
   city: string;
-  licenceNumber: string;
-  tradesSupplied: string;
-  yearsOperation: string;
-  contactName: string;
+  licenceNumber?: string;
+  tradesSupplied?: string;
+  yearsOperation?: string;
+  contactName?: string;
   phone: string;
   email: string;
   website?: string;
@@ -78,6 +78,30 @@ function sanitizeMultiline(value: unknown, maxLen = 2000): string {
 
 export function isValidEmail(value: string): boolean {
   return value.length <= 254 && EMAIL_REGEX.test(value);
+}
+
+function parseOptionalSingleLine(
+  value: unknown,
+  label: string,
+  maxLen: number
+): { ok: true; value: string } | { ok: false; error: string } {
+  if (value === undefined || value === null) {
+    return { ok: true, value: "" };
+  }
+  if (typeof value !== "string") {
+    return { ok: false, error: `${label} must be a text value.` };
+  }
+  const cleaned = value
+    .replace(/[\r\n]+/g, " ")
+    .replace(CONTROL_CHARS_RE, " ")
+    .trim();
+  if (cleaned.length > maxLen) {
+    return {
+      ok: false,
+      error: `${label} must be ${maxLen} characters or fewer.`,
+    };
+  }
+  return { ok: true, value: cleaned };
 }
 
 export function isValidPhone(value: string): boolean {
@@ -188,30 +212,48 @@ export function validateSubmission(
     const agencyName = sanitizeSingleLine(body.agencyName, 160);
     const country = sanitizeSingleLine(body.country, 100);
     const city = sanitizeSingleLine(body.city, 100);
-    const licenceNumber = sanitizeSingleLine(body.licenceNumber, 120);
-    const tradesSupplied = sanitizeSingleLine(body.tradesSupplied, 300);
-    const yearsOperation = sanitizeSingleLine(body.yearsOperation, 40);
-    const contactName = sanitizeSingleLine(body.contactName, 120);
     const phone = sanitizeSingleLine(body.phone, 60);
     const email = sanitizeSingleLine(body.email, 254);
 
-    if (
-      !agencyName ||
-      !country ||
-      !city ||
-      !licenceNumber ||
-      !tradesSupplied ||
-      !yearsOperation ||
-      !contactName ||
-      !phone ||
-      !email
-    ) {
+    if (!agencyName || !country || !city || !phone || !email) {
       return { ok: false, error: "Please complete all required partner fields." };
     }
 
     if (!isValidEmail(email)) {
       return { ok: false, error: "Please enter a valid email address." };
     }
+
+    if (!isValidPhone(phone)) {
+      return { ok: false, error: "Please enter a valid phone or WhatsApp number." };
+    }
+
+    const optLicence = parseOptionalSingleLine(
+      body.licenceNumber,
+      "Local licence / registration number",
+      120
+    );
+    if (!optLicence.ok) return optLicence;
+
+    const optTrades = parseOptionalSingleLine(
+      body.tradesSupplied,
+      "Trades or candidate pools supplied",
+      300
+    );
+    if (!optTrades.ok) return optTrades;
+
+    const optYears = parseOptionalSingleLine(
+      body.yearsOperation,
+      "Years of operation",
+      40
+    );
+    if (!optYears.ok) return optYears;
+
+    const optContact = parseOptionalSingleLine(
+      body.contactName,
+      "Contact person",
+      120
+    );
+    if (!optContact.ok) return optContact;
 
     return {
       ok: true,
@@ -220,10 +262,10 @@ export function validateSubmission(
         agencyName,
         country,
         city,
-        licenceNumber,
-        tradesSupplied,
-        yearsOperation,
-        contactName,
+        licenceNumber: optLicence.value || undefined,
+        tradesSupplied: optTrades.value || undefined,
+        yearsOperation: optYears.value || undefined,
+        contactName: optContact.value || undefined,
         phone,
         email,
         website,
@@ -291,10 +333,10 @@ export function buildEmailPayload(
       `Agency / Trade Center Name: ${data.agencyName}`,
       `Country: ${data.country}`,
       `City: ${data.city}`,
-      `Local Licence / Registration No.: ${data.licenceNumber}`,
-      `Trades / Candidate Pools: ${data.tradesSupplied}`,
-      `Years of Operation: ${data.yearsOperation}`,
-      `Contact Person: ${data.contactName}`,
+      `Local Licence / Registration No.: ${data.licenceNumber || "Not provided"}`,
+      `Trades / Candidate Pools: ${data.tradesSupplied || "Not provided"}`,
+      `Years of Operation: ${data.yearsOperation || "Not provided"}`,
+      `Contact Person: ${data.contactName || "Not provided"}`,
       `Phone / WhatsApp: ${data.phone}`,
       `Email: ${data.email}`,
     ].join("\n"),

@@ -32,10 +32,6 @@ export function PartnerEnquiryForm() {
       !agencyName.trim() ||
       !country.trim() ||
       !city.trim() ||
-      !licenceNumber.trim() ||
-      !tradesSupplied.trim() ||
-      !yearsOperation.trim() ||
-      !contactName.trim() ||
       !phone.trim() ||
       !email.trim()
     ) {
@@ -152,12 +148,12 @@ export function PartnerEnquiryForm() {
 
           <div>
             <label htmlFor="partner-licence" className="block text-sm font-semibold text-[#1A1D1A] mb-1">
-              Local Licence / Registration Number *
+              Local Licence / Registration Number <span className="font-normal text-[#4E544F]">(optional)</span>
             </label>
             <input
               id="partner-licence"
               type="text"
-              required
+              maxLength={120}
               value={licenceNumber}
               onChange={(e) => setLicenceNumber(e.target.value)}
               className={inputClass}
@@ -194,12 +190,12 @@ export function PartnerEnquiryForm() {
 
           <div>
             <label htmlFor="partner-trades" className="block text-sm font-semibold text-[#1A1D1A] mb-1">
-              Trades or Candidate Pools Supplied *
+              Trades or Candidate Pools Supplied <span className="font-normal text-[#4E544F]">(optional)</span>
             </label>
             <input
               id="partner-trades"
               type="text"
-              required
+              maxLength={300}
               placeholder="e.g. Construction trades, MEP, Security"
               value={tradesSupplied}
               onChange={(e) => setTradesSupplied(e.target.value)}
@@ -209,12 +205,12 @@ export function PartnerEnquiryForm() {
 
           <div>
             <label htmlFor="partner-years" className="block text-sm font-semibold text-[#1A1D1A] mb-1">
-              Years of Operation *
+              Years of Operation <span className="font-normal text-[#4E544F]">(optional)</span>
             </label>
             <input
               id="partner-years"
               type="text"
-              required
+              maxLength={40}
               value={yearsOperation}
               onChange={(e) => setYearsOperation(e.target.value)}
               className={inputClass}
@@ -223,12 +219,12 @@ export function PartnerEnquiryForm() {
 
           <div>
             <label htmlFor="partner-contact" className="block text-sm font-semibold text-[#1A1D1A] mb-1">
-              Contact Person *
+              Contact Person <span className="font-normal text-[#4E544F]">(optional)</span>
             </label>
             <input
               id="partner-contact"
               type="text"
-              required
+              maxLength={120}
               value={contactName}
               onChange={(e) => setContactName(e.target.value)}
               className={inputClass}

@@ -266,3 +266,73 @@ test("POST /api/contact rejects cross-origin (403), non-JSON (415), and oversize
   );
   assert.equal(oversized.status, 413);
 });
+
+test("partner form accepts omitted or blank optional fields while validating supplied types and lengths", () => {
+  const omitted = validateSubmission({
+    formType: "partner",
+    agencyName: "Nepal Staffing Hub",
+    country: "Nepal",
+    city: "Kathmandu",
+    phone: "+977 9800000000",
+    email: "ops@nepalstaffing.np",
+  });
+  assert.equal(omitted.ok, true);
+  if (omitted.ok) {
+    const email = buildEmailPayload(omitted.data);
+    assert.match(email.text, /Local Licence \/ Registration No\.: Not provided/);
+    assert.match(email.text, /Contact Person: Not provided/);
+  }
+
+  const blanks = validateSubmission({
+    formType: "partner",
+    agencyName: "Nepal Staffing Hub",
+    country: "Nepal",
+    city: "Kathmandu",
+    licenceNumber: "   ",
+    tradesSupplied: "",
+    yearsOperation: "",
+    contactName: "",
+    phone: "+977 9800000000",
+    email: "ops@nepalstaffing.np",
+  });
+  assert.equal(blanks.ok, true);
+
+  // Required fields still enforced
+  assert.equal(
+    validateSubmission({
+      formType: "partner",
+      agencyName: "Nepal Staffing Hub",
+      country: "",
+      city: "Kathmandu",
+      phone: "+977 9800000000",
+      email: "ops@nepalstaffing.np",
+    }).ok,
+    false
+  );
+
+  // Invalid optional type or excessive length rejected
+  assert.equal(
+    validateSubmission({
+      formType: "partner",
+      agencyName: "Nepal Staffing Hub",
+      country: "Nepal",
+      city: "Kathmandu",
+      yearsOperation: 12,
+      phone: "+977 9800000000",
+      email: "ops@nepalstaffing.np",
+    }).ok,
+    false
+  );
+  assert.equal(
+    validateSubmission({
+      formType: "partner",
+      agencyName: "Nepal Staffing Hub",
+      country: "Nepal",
+      city: "Kathmandu",
+      licenceNumber: "X".repeat(121),
+      phone: "+977 9800000000",
+      email: "ops@nepalstaffing.np",
+    }).ok,
+    false
+  );
+});
