@@ -52,6 +52,7 @@ export default function TermsOfUsePage() {
           { label: "Terms of Use" },
         ]}
         eyebrow="Website Notice"
+        icon="clipboard"
         title="Website Terms of Use"
         lead={`General terms governing access to and use of the ${SITE_BRAND.legalName} website.`}
       />

@@ -53,6 +53,7 @@ export default function CareersPage() {
           { label: "Careers" },
         ]}
         eyebrow="For Job Seekers"
+        icon="clipboard"
         title="Careers for Job Seekers"
         lead={
           <>

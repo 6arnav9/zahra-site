@@ -27,7 +27,7 @@ export function ClientLogoGrid({ items, showNames = true }: ClientLogoGridProps)
         return (
           <div
             key={item.name}
-            className="bg-white border border-[#E2DDD3] rounded-[8px] p-4 flex flex-col items-center justify-center text-center gap-2.5 min-h-[120px]"
+            className="card-lift bg-white border border-[#E2DDD3] hover:border-[#185D33] hover:shadow-[0_6px_16px_rgba(26,29,26,0.06)] rounded-[8px] p-4 flex flex-col items-center justify-center text-center gap-2.5 min-h-[120px] transition-all duration-150"
           >
             <div className="relative w-full max-w-[140px] h-12 flex items-center justify-center">
               <Image

@@ -30,6 +30,7 @@ export default function TurnkeySolutionsPage() {
       slug="turnkey-solutions"
       breadcrumbLabel="Turnkey Solutions"
       eyebrow="Service 02 · End-to-End Coordination"
+      icon="layers"
       h1="Turnkey Workforce Deployment, from Sourcing to Departure"
       lead={
         <>

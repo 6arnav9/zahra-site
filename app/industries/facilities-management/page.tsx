@@ -25,6 +25,7 @@ const FACILITY_TYPES = [
 const FM_ROLE_GROUPS = [
   {
     heading: "Management & Supervision",
+    icon: "clipboard" as const,
     roles: [
       "Facility Managers",
       "Technical Supervisors",
@@ -35,6 +36,7 @@ const FM_ROLE_GROUPS = [
   },
   {
     heading: "MEP & Technical",
+    icon: "zap" as const,
     roles: [
       "MEP Engineers",
       "Electrical Engineers",
@@ -47,6 +49,7 @@ const FM_ROLE_GROUPS = [
   },
   {
     heading: "Building Maintenance",
+    icon: "wrench" as const,
     roles: [
       "Building Maintenance Technicians",
       "Civil Maintenance Workers",
@@ -55,6 +58,7 @@ const FM_ROLE_GROUPS = [
   },
   {
     heading: "Cleaning & Support",
+    icon: "cleaning" as const,
     roles: [
       "Cleaning Supervisors",
       "Housekeeping Staff",
@@ -69,6 +73,7 @@ export default function FacilitiesManagementIndustryPage() {
       slug="facilities-management"
       breadcrumbLabel="Facilities Management"
       eyebrow="Core Sector 02 · Hard & Soft Services"
+      icon="building"
       h1="Facilities Management Recruitment & Roles"
       lead="Technical, MEP, maintenance, cleaning, and supervisory teams across eight commercial and operational facility environments."
       overviewParagraphs={[

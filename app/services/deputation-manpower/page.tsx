@@ -30,6 +30,7 @@ export default function DeputationManpowerPage() {
       slug="deputation-manpower"
       breadcrumbLabel="Deputation Manpower"
       eyebrow="Service 05 · Assignment-Based Staffing"
+      icon="briefcase"
       h1="Deputation Manpower in the UAE for Project Assignments"
       lead={
         <>

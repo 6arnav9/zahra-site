@@ -49,6 +49,7 @@ export default function PartnerPage() {
           { label: "Partner" },
         ]}
         eyebrow="Source-Country Agencies & Trade Centers"
+        icon="users"
         title="Recruitment Agency & Trade Center Partners"
         lead={
           <>

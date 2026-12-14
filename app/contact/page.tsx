@@ -70,6 +70,7 @@ export default function ContactPage() {
           { label: "Contact" },
         ]}
         eyebrow="For Employers"
+        icon="briefcase"
         title="Contact & Request Manpower"
         lead={
           <>

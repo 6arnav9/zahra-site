@@ -9,7 +9,7 @@ import {
   Section,
   StructuredData,
 } from "../ui";
-import type { FaqItem } from "../ui";
+import type { FaqItem, IconName } from "../ui";
 import { APPROVED_SERVICES, SITE_BRAND } from "../../lib/siteData";
 
 interface ServiceSectionBlock {
@@ -23,6 +23,7 @@ export interface ServiceDetailTemplateProps {
   eyebrow: string;
   h1: string;
   lead: React.ReactNode;
+  icon?: IconName;
   whoItsFor: string[];
   whatsIncluded: string[];
   extraSection?: ServiceSectionBlock;
@@ -39,6 +40,7 @@ export function ServiceDetailTemplate({
   eyebrow,
   h1,
   lead,
+  icon,
   whoItsFor,
   whatsIncluded,
   extraSection,
@@ -110,9 +112,11 @@ export function ServiceDetailTemplate({
     <>
       <StructuredData data={schemaData} />
 
-      {/* 1. PAGE BANNER HEADER */}
+      {/* 1. TINTED BANNER HEADER WITH ICON */}
       <PageBannerHeader
         id="service-hero"
+        variant="tinted"
+        icon={icon}
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Services", href: "/services" },

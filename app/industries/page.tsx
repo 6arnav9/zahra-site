@@ -111,6 +111,7 @@ export default function IndustriesHubPage() {
       {/* 1. BANNER SLOT */}
       <PageBannerHeader
         id="industries-hero"
+        variant="photo"
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Industries" },

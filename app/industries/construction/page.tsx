@@ -14,6 +14,7 @@ export const metadata: Metadata = buildPageMetadata({
 const CONSTRUCTION_ROLE_GROUPS = [
   {
     heading: "Engineers and Supervision",
+    icon: "clipboard" as const,
     roles: [
       "Civil Engineers",
       "Site Engineers",
@@ -28,10 +29,12 @@ const CONSTRUCTION_ROLE_GROUPS = [
   },
   {
     heading: "MEP Trades",
+    icon: "zap" as const,
     roles: ["Electricians", "Plumbers", "HVAC Technicians"],
   },
   {
     heading: "Structural and Finishing Trades",
+    icon: "hammer" as const,
     roles: [
       "Welders",
       "Fabricators",
@@ -44,10 +47,12 @@ const CONSTRUCTION_ROLE_GROUPS = [
   },
   {
     heading: "Equipment and Driving",
+    icon: "truck" as const,
     roles: ["Equipment Operators", "Heavy Vehicle Drivers"],
   },
   {
     heading: "Labour",
+    icon: "users" as const,
     roles: ["Helpers", "Construction Labourers"],
   },
 ] as const;
@@ -58,6 +63,7 @@ export default function ConstructionIndustryPage() {
       slug="construction"
       breadcrumbLabel="Construction"
       eyebrow="Core Sector 01 · Civil & Building Projects"
+      icon="hard-hat"
       h1="Construction Roles We Recruit"
       lead="Overseas sourcing for civil contracting, infrastructure, and MEP site teams across the Gulf and Europe."
       overviewParagraphs={[

@@ -89,6 +89,7 @@ export default function ServicesHubPage() {
       {/* 1. SERVICES HUB BANNER */}
       <PageBannerHeader
         id="services-hero"
+        variant="photo"
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Services" },

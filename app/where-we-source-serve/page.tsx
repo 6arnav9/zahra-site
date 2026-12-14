@@ -64,6 +64,7 @@ export default function WhereWeSourceServePage() {
           { label: "Where We Source & Serve" },
         ]}
         eyebrow="Sourcing Regions & Client Markets"
+        icon="globe"
         title="Where We Source & Serve"
         lead={
           <>

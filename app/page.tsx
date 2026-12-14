@@ -11,8 +11,8 @@ import {
 import {
   ClientLogoGrid,
   ClosingCtaBand,
-  CountUpStat,
   ProcessSteps,
+  ProofStatStrip,
   Reveal,
   Section,
   SectionHeader,
@@ -108,37 +108,10 @@ export default function HomePage() {
 
         {/* 2. PROMINENT PROOF STRIP OVERLAPPING BOTTOM EDGE OF DESKTOP HERO */}
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 mt-6 lg:-mt-12 relative z-20 pb-8 lg:pb-10">
-          <div className="bg-white rounded-[8px] border border-[#E2DDD3] shadow-[0_8px_24px_rgba(26,29,26,0.08)] p-6 sm:p-8">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 divide-y md:divide-y-0 md:divide-x divide-[#E2DDD3]">
-              <div className="pt-0 md:pr-6">
-                <p className="font-serif text-3xl sm:text-[34px] font-bold text-[#185D33] leading-tight tabular-nums">
-                  Since 2001
-                </p>
-                <p className="text-base text-[#4E544F] mt-2 leading-relaxed">
-                  Headquartered in Dubai with dedicated recruitment offices in India and Nepal.
-                </p>
-              </div>
-              <div className="pt-5 md:pt-0 md:px-6">
-                <p className="font-serif text-3xl sm:text-[34px] font-bold text-[#185D33] leading-tight">
-                  <CountUpStat target={500000} suffix="+" />
-                </p>
-                <p className="text-base text-[#4E544F] mt-2 leading-relaxed">
-                  Workers deployed across projects, facilities, and client operations.
-                </p>
-              </div>
-              <div className="pt-5 md:pt-0 md:pl-6">
-                <p className="font-serif text-3xl sm:text-[34px] font-bold text-[#185D33] leading-tight">
-                  <CountUpStat target={13} suffix="+" />
-                </p>
-                <p className="text-base text-[#4E544F] mt-2 leading-relaxed">
-                  Sourcing countries supported through our offices and partner agency network.
-                </p>
-              </div>
-            </div>
-            <p className="mt-6 pt-5 border-t border-[#E2DDD3] text-base text-[#4E544F]">
-              {SITE_BRAND.branchLicenceNote}
-            </p>
-          </div>
+          <ProofStatStrip
+            showLicenceNote
+            className="shadow-[0_8px_24px_rgba(26,29,26,0.08)]"
+          />
         </div>
       </section>
 

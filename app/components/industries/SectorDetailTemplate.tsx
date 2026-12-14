@@ -3,15 +3,18 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import {
   ClosingCtaBand,
+  IconTile,
   PageBannerHeader,
   PageContainer,
   Section,
   StructuredData,
 } from "../ui";
+import type { IconName } from "../ui";
 import { CORE_SECTORS, SITE_BRAND } from "../../lib/siteData";
 
 export interface RoleGroup {
   heading: string;
+  icon?: IconName;
   roles: readonly string[];
 }
 
@@ -27,6 +30,7 @@ export interface SectorDetailTemplateProps {
   eyebrow: string;
   h1: string;
   lead: string;
+  icon?: IconName;
   overviewParagraphs: readonly string[];
   facilityTypes?: readonly string[];
   roleGroups: readonly RoleGroup[];
@@ -40,6 +44,7 @@ export function SectorDetailTemplate({
   eyebrow,
   h1,
   lead,
+  icon,
   overviewParagraphs,
   facilityTypes,
   roleGroups,
@@ -77,9 +82,11 @@ export function SectorDetailTemplate({
     <>
       <StructuredData data={schemaData} />
 
-      {/* 1. BANNER SLOT */}
+      {/* 1. TINTED BANNER SLOT WITH SECTOR ICON */}
       <PageBannerHeader
         id="sector-hero"
+        variant="tinted"
+        icon={icon}
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Industries", href: "/industries" },
@@ -162,9 +169,14 @@ export function SectorDetailTemplate({
                 key={group.heading}
                 className="bg-white rounded-[8px] border border-[#E2DDD3] p-6"
               >
-                <h3 className="font-serif text-xl font-bold text-[#1A1D1A] mb-3 pb-2.5 border-b border-[#E2DDD3]">
-                  {group.heading}
-                </h3>
+                <div className="flex items-center gap-3 mb-3 pb-3 border-b border-[#E2DDD3]">
+                  {group.icon && (
+                    <IconTile name={group.icon} size="sm" surface="tint" />
+                  )}
+                  <h3 className="font-serif text-xl font-bold text-[#1A1D1A]">
+                    {group.heading}
+                  </h3>
+                </div>
                 <ul className="space-y-1.5 text-base text-[#4E544F]">
                   {group.roles.map((role) => (
                     <li key={role}>{role}</li>

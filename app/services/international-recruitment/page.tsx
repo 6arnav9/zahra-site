@@ -36,6 +36,7 @@ export default function InternationalRecruitmentPage() {
       slug="international-recruitment"
       breadcrumbLabel="International Recruitment"
       eyebrow="Service 01 · Overseas Sourcing"
+      icon="globe"
       h1="International Manpower Supply for the Gulf and Europe"
       lead={
         <>

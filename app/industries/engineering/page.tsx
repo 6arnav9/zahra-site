@@ -14,6 +14,7 @@ export const metadata: Metadata = buildPageMetadata({
 const ENGINEERING_ROLE_GROUPS = [
   {
     heading: "Civil & Structural",
+    icon: "compass" as const,
     roles: [
       "Civil Engineers",
       "Structural Engineers",
@@ -25,6 +26,7 @@ const ENGINEERING_ROLE_GROUPS = [
   },
   {
     heading: "MEP & Mechanical",
+    icon: "wrench" as const,
     roles: [
       "Mechanical Engineers",
       "Electrical Engineers",
@@ -34,6 +36,7 @@ const ENGINEERING_ROLE_GROUPS = [
   },
   {
     heading: "Project, Design & Safety",
+    icon: "drafting" as const,
     roles: [
       "Project Engineers",
       "CAD / Drafting Technicians",
@@ -48,6 +51,7 @@ export default function EngineeringIndustryPage() {
       slug="engineering"
       breadcrumbLabel="Engineering"
       eyebrow="Core Sector 03 · Technical Disciplines"
+      icon="compass"
       h1="Engineering Sector Recruitment & Roles"
       lead="Overseas recruitment for civil, structural, MEP, mechanical, design, and safety engineering professionals across the Gulf and Europe."
       overviewParagraphs={[

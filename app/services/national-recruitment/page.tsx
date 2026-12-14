@@ -30,6 +30,7 @@ export default function NationalRecruitmentPage() {
       slug="national-recruitment"
       breadcrumbLabel="National Recruitment"
       eyebrow="Service 06 · In-Country Sourcing"
+      icon="map-pin"
       h1="Local Recruitment Agency in the UAE"
       lead={
         <>

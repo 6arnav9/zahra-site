@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ServiceDetailTemplate } from "../../components/services/ServiceDetailTemplate";
+import { IconTile, type IconName } from "../../components/ui";
 import { SITE_BRAND } from "../../lib/siteData";
 
 import { buildPageMetadata } from "../../lib/seo";
@@ -12,33 +13,42 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/services/construction-recruitment",
 });
 
-const CONSTRUCTION_TRADE_CATEGORIES = [
+const CONSTRUCTION_TRADE_CATEGORIES: readonly {
+  heading: string;
+  icon: IconName;
+  summary: string;
+}[] = [
   {
     heading: "Engineers and Supervision",
+    icon: "clipboard",
     summary:
       "Site leadership, project planning, quality assurance, safety supervision, and surveying staff for active builds.",
   },
   {
     heading: "MEP Trades",
+    icon: "zap",
     summary:
       "Electrical, plumbing, and heating/ventilation installation and site maintenance trades.",
   },
   {
     heading: "Structural and Finishing Trades",
+    icon: "hammer",
     summary:
       "Structural steel, fabrication, masonry, carpentry, tiling, and finishing trades for building packages.",
   },
   {
     heading: "Equipment and Driving",
+    icon: "truck",
     summary:
       "Site machinery operators and heavy transport drivers supporting civil and logistics operations.",
   },
   {
     heading: "Labour",
+    icon: "users",
     summary:
       "Site helpers and general construction labourers supporting daily site crews.",
   },
-] as const;
+];
 
 const CONSTRUCTION_FAQS = [
   {
@@ -60,6 +70,7 @@ export default function ConstructionRecruitmentPage() {
       slug="construction-recruitment"
       breadcrumbLabel="Construction Recruitment"
       eyebrow="Service 03 · Site Crews & Trades"
+      icon="hard-hat"
       h1="Construction Manpower Supplier in the UAE, Gulf and Europe"
       lead={
         <>
@@ -89,9 +100,12 @@ export default function ConstructionRecruitmentPage() {
                   key={group.heading}
                   className="bg-white rounded-[8px] border border-[#E2DDD3] p-6"
                 >
-                  <h3 className="font-serif text-xl font-bold text-[#1A1D1A] mb-2">
-                    {group.heading}
-                  </h3>
+                  <div className="flex items-center gap-3 mb-3">
+                    <IconTile name={group.icon} size="sm" surface="tint" />
+                    <h3 className="font-serif text-xl font-bold text-[#1A1D1A]">
+                      {group.heading}
+                    </h3>
+                  </div>
                   <p className="text-base text-[#4E544F] leading-relaxed">
                     {group.summary}
                   </p>

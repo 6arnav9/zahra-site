@@ -52,6 +52,7 @@ export default function PrivacyPolicyPage() {
           { label: "Privacy Policy" },
         ]}
         eyebrow="Data Handling Notice"
+        icon="shield"
         title="Privacy Policy"
         lead={`How ${SITE_BRAND.legalName} handles details submitted through our website forms and emailed CVs.`}
       />

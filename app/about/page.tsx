@@ -3,11 +3,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { Building2, MapPin, Phone, ShieldCheck } from "lucide-react";
 import {
-  Breadcrumbs,
   ClosingCtaBand,
-  CountUpStat,
   FaqAccordion,
+  PageBannerHeader,
   PageContainer,
+  ProofStatStrip,
   Section,
   SectionHeader,
   StructuredData,
@@ -88,56 +88,22 @@ export default function AboutPage() {
     <>
       <StructuredData data={ABOUT_SCHEMA} />
 
-      {/* 1. PAGE HEADER & PROOF NUMBERS */}
-      <Section id="about-hero" bg="parchment" paddingSize="md">
+      {/* 1. PHOTO BANNER & PROOF STRIP */}
+      <PageBannerHeader
+        id="about-hero"
+        variant="photo"
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "About" },
+        ]}
+        eyebrow="Headquartered in Dubai Since 2001"
+        title={`About ${SITE_BRAND.legalName}`}
+        lead="An overseas recruitment and manpower supply company headquartered in Dubai, serving employers across the Gulf and Europe through our recruitment offices in India and Nepal and partner agencies in wider source countries."
+      />
+
+      <Section id="about-proof" bg="parchment" paddingSize="sm">
         <PageContainer>
-          <Breadcrumbs
-            items={[
-              { label: "Home", href: "/" },
-              { label: "About" },
-            ]}
-          />
-
-          <div className="max-w-3xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.08em] text-[#185D33] mb-2">
-              Headquartered in Dubai Since 2001
-            </p>
-            <h1 className="font-serif text-[clamp(2rem,4vw,3rem)] font-bold leading-[1.15] tracking-[-0.02em] text-[#1A1D1A] mb-4">
-              About {SITE_BRAND.legalName}
-            </h1>
-            <p className="text-base sm:text-[18px] leading-[1.65] text-[#4E544F]">
-              An overseas recruitment and manpower supply company headquartered in Dubai, serving employers across the Gulf and Europe through our recruitment offices in India and Nepal and partner agencies in wider source countries.
-            </p>
-          </div>
-
-          <div className="mt-8 bg-white rounded-[8px] border border-[#E2DDD3] p-6 sm:p-8">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 divide-y md:divide-y-0 md:divide-x divide-[#E2DDD3]">
-              <div className="pt-0 md:pr-6">
-                <p className="font-serif text-3xl font-bold text-[#185D33] tabular-nums">
-                  Since 2001
-                </p>
-                <p className="text-base text-[#4E544F] mt-1.5">
-                  Founded by Mr Ashish Kumar Singh with global headquarters in Dubai.
-                </p>
-              </div>
-              <div className="pt-5 md:pt-0 md:px-6">
-                <p className="font-serif text-3xl font-bold text-[#185D33]">
-                  <CountUpStat target={500000} suffix="+" />
-                </p>
-                <p className="text-base text-[#4E544F] mt-1.5">
-                  Workers deployed across client operations, sites, and projects.
-                </p>
-              </div>
-              <div className="pt-5 md:pt-0 md:pl-6">
-                <p className="font-serif text-3xl font-bold text-[#185D33]">
-                  <CountUpStat target={13} suffix="+" />
-                </p>
-                <p className="text-base text-[#4E544F] mt-1.5">
-                  Countries served across the Gulf and Europe.
-                </p>
-              </div>
-            </div>
-          </div>
+          <ProofStatStrip />
         </PageContainer>
       </Section>
 

@@ -14,6 +14,7 @@ export const metadata: Metadata = buildPageMetadata({
 const SECURITY_ROLE_GROUPS = [
   {
     heading: "On-Site Guarding & Patrol",
+    icon: "shield" as const,
     roles: [
       "Security Guards",
       "Female Security Guards",
@@ -24,10 +25,12 @@ const SECURITY_ROLE_GROUPS = [
   },
   {
     heading: "Monitoring & Control",
+    icon: "video" as const,
     roles: ["CCTV Operators", "Control Room Operators"],
   },
   {
     heading: "Supervision & Events",
+    icon: "users" as const,
     roles: ["Security Supervisors", "Shift Leaders", "Event Security Staff"],
   },
 ] as const;
@@ -38,6 +41,7 @@ export default function SecurityIndustryPage() {
       slug="security"
       breadcrumbLabel="Security"
       eyebrow="Core Sector 04 · Site Protection & Operations"
+      icon="shield"
       h1="Security Sector Recruitment & Roles"
       lead="Screened security guards, CCTV operators, patrol officers, and shift supervisors across the Gulf and Europe."
       overviewParagraphs={[

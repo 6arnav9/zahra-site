@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
 
@@ -24,7 +25,18 @@ const INDUSTRY_LINKS = [
 ];
 
 export default function Navbar() {
+  const pathname = usePathname() || "/";
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const isExact = (href: string) => pathname === href;
+  const isSection = (prefix: string) =>
+    pathname === prefix || pathname.startsWith(`${prefix}/`);
+  const desktopLinkClass = (active: boolean) =>
+    `py-2 transition-colors ${
+      active
+        ? "text-[#185D33] underline decoration-2 underline-offset-8"
+        : "text-[#1A1D1A] hover:text-[#185D33]"
+    }`;
   const [mobileSection, setMobileSection] = useState<"services" | "industries" | null>(null);
   const [scrolled, setScrolled] = useState(false);
 
@@ -105,28 +117,32 @@ export default function Navbar() {
 
         {/* Desktop navigation */}
         <nav aria-label="Primary" className="hidden lg:flex items-center gap-4 xl:gap-5 text-sm font-semibold">
-          <Link href="/" className="py-2 text-[#1A1D1A] hover:text-[#185D33] transition-colors">
+          <Link href="/" className={desktopLinkClass(isExact("/"))}>
             Home
           </Link>
-          <Link href="/about" className="py-2 text-[#1A1D1A] hover:text-[#185D33] transition-colors">
+          <Link href="/about" className={desktopLinkClass(isExact("/about"))}>
             About
           </Link>
 
           <div className="relative group">
             <Link
               href="/services"
-              className="py-2 inline-flex items-center gap-1 text-[#1A1D1A] hover:text-[#185D33] transition-colors"
+              className={`inline-flex items-center gap-1 ${desktopLinkClass(isSection("/services"))}`}
             >
               <span>Services</span>
               <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
             </Link>
             <div className="invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-opacity duration-150 absolute top-full start-0 pt-2 w-64 z-50">
-              <div className="bg-white border border-[#E2DDD3] rounded-[8px] p-2">
+              <div className="bg-white border border-[#E2DDD3] rounded-[8px] p-2 shadow-[0_8px_20px_rgba(26,29,26,0.08)]">
                 {SERVICE_LINKS.map((item) => (
                   <Link
                     key={item.href}
                     href={item.href}
-                    className="block px-3 py-2 text-sm font-medium text-[#1A1D1A] rounded-[4px] hover:bg-[#F7F5F0] hover:text-[#185D33] transition-colors"
+                    className={`block px-3 py-2 text-sm font-medium rounded-[4px] transition-colors ${
+                      isExact(item.href)
+                        ? "bg-[#EFF4F0] text-[#185D33] font-semibold"
+                        : "text-[#1A1D1A] hover:bg-[#F7F5F0] hover:text-[#185D33]"
+                    }`}
                   >
                     {item.name}
                   </Link>
@@ -138,18 +154,22 @@ export default function Navbar() {
           <div className="relative group">
             <Link
               href="/industries"
-              className="py-2 inline-flex items-center gap-1 text-[#1A1D1A] hover:text-[#185D33] transition-colors"
+              className={`inline-flex items-center gap-1 ${desktopLinkClass(isSection("/industries"))}`}
             >
               <span>Industries</span>
               <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
             </Link>
             <div className="invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-opacity duration-150 absolute top-full start-0 pt-2 w-56 z-50">
-              <div className="bg-white border border-[#E2DDD3] rounded-[8px] p-2">
+              <div className="bg-white border border-[#E2DDD3] rounded-[8px] p-2 shadow-[0_8px_20px_rgba(26,29,26,0.08)]">
                 {INDUSTRY_LINKS.map((item) => (
                   <Link
                     key={item.href}
                     href={item.href}
-                    className="block px-3 py-2 text-sm font-medium text-[#1A1D1A] rounded-[4px] hover:bg-[#F7F5F0] hover:text-[#185D33] transition-colors"
+                    className={`block px-3 py-2 text-sm font-medium rounded-[4px] transition-colors ${
+                      isExact(item.href)
+                        ? "bg-[#EFF4F0] text-[#185D33] font-semibold"
+                        : "text-[#1A1D1A] hover:bg-[#F7F5F0] hover:text-[#185D33]"
+                    }`}
                   >
                     {item.name}
                   </Link>
@@ -158,16 +178,16 @@ export default function Navbar() {
             </div>
           </div>
 
-          <Link href="/our-clients" className="py-2 text-[#1A1D1A] hover:text-[#185D33] transition-colors">
+          <Link href="/our-clients" className={desktopLinkClass(isExact("/our-clients"))}>
             Clients
           </Link>
-          <Link href="/where-we-source-serve" className="py-2 text-[#1A1D1A] hover:text-[#185D33] transition-colors">
+          <Link href="/where-we-source-serve" className={desktopLinkClass(isExact("/where-we-source-serve"))}>
             Network
           </Link>
-          <Link href="/careers" className="py-2 text-[#1A1D1A] hover:text-[#185D33] transition-colors">
+          <Link href="/careers" className={desktopLinkClass(isExact("/careers"))}>
             Careers
           </Link>
-          <Link href="/partner" className="py-2 text-[#1A1D1A] hover:text-[#185D33] transition-colors">
+          <Link href="/partner" className={desktopLinkClass(isExact("/partner"))}>
             Partner
           </Link>
         </nav>
