@@ -12,6 +12,7 @@ import {
   FaqAccordion,
   PageBannerHeader,
   PageContainer,
+  Reveal,
   Section,
   SectionHeader,
   StructuredData,
@@ -137,31 +138,32 @@ export default function IndustriesHubPage() {
           />
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {CORE_SECTORS.map((sector) => {
+            {CORE_SECTORS.map((sector, idx) => {
               const Icon = SECTOR_ICONS[sector.slug];
               return (
-                <Link
-                  key={sector.slug}
-                  href={sector.href}
-                  className="group arrow-nudge-group card-lift flex flex-col justify-between bg-[#F7F5F0] rounded-[8px] border border-[#E2DDD3] hover:border-[#185D33] p-6 sm:p-8 transition-colors"
-                >
-                  <div>
-                    <div className="w-11 h-11 rounded-[6px] bg-[#EFF4F0] border border-[#DCEADF] text-[#185D33] flex items-center justify-center mb-4">
-                      <Icon className="w-5 h-5" aria-hidden="true" />
+                <Reveal key={sector.slug} delayMs={idx * 60} className="h-full">
+                  <Link
+                    href={sector.href}
+                    className="group arrow-nudge-group card-lift flex flex-col justify-between h-full bg-[#F7F5F0] rounded-[8px] border border-[#E2DDD3] hover:border-[#185D33] p-6 sm:p-8 transition-colors"
+                  >
+                    <div>
+                      <div className="w-11 h-11 rounded-[6px] bg-[#EFF4F0] border border-[#DCEADF] text-[#185D33] flex items-center justify-center mb-4">
+                        <Icon className="w-5 h-5" aria-hidden="true" />
+                      </div>
+                      <h2 className="font-serif text-2xl font-bold text-[#1A1D1A] mb-2.5 group-hover:text-[#185D33] transition-colors">
+                        {sector.title}
+                      </h2>
+                      <p className="text-base text-[#4E544F] leading-relaxed">
+                        {sector.summary}
+                      </p>
                     </div>
-                    <h2 className="font-serif text-2xl font-bold text-[#1A1D1A] mb-2.5 group-hover:text-[#185D33] transition-colors">
-                      {sector.title}
-                    </h2>
-                    <p className="text-base text-[#4E544F] leading-relaxed">
-                      {sector.summary}
-                    </p>
-                  </div>
 
-                  <span className="inline-flex items-center gap-1.5 mt-6 text-base font-semibold text-[#185D33]">
-                    View {sector.title} roles{" "}
-                    <ArrowRight className="w-4 h-4 arrow-nudge" aria-hidden="true" />
-                  </span>
-                </Link>
+                    <span className="inline-flex items-center gap-1.5 mt-6 text-base font-semibold text-[#185D33]">
+                      View {sector.title} roles{" "}
+                      <ArrowRight className="w-4 h-4 arrow-nudge" aria-hidden="true" />
+                    </span>
+                  </Link>
+                </Reveal>
               );
             })}
           </div>
@@ -184,18 +186,19 @@ export default function IndustriesHubPage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {ON_REQUEST_DETAILS.map((item) => (
-              <div
-                key={item.name}
-                className="bg-white rounded-[6px] border border-[#E2DDD3] p-5"
-              >
-                <h3 className="font-serif text-lg font-bold text-[#1A1D1A] mb-1.5">
-                  {item.name}
-                </h3>
-                <p className="text-base text-[#4E544F] leading-relaxed">
-                  {item.summary}
-                </p>
-              </div>
+            {ON_REQUEST_DETAILS.map((item, idx) => (
+              <Reveal key={item.name} delayMs={idx * 60} className="h-full">
+                <div
+                  className="h-full bg-white rounded-[6px] border border-[#E2DDD3] p-5"
+                >
+                  <h3 className="font-serif text-lg font-bold text-[#1A1D1A] mb-1.5">
+                    {item.name}
+                  </h3>
+                  <p className="text-base text-[#4E544F] leading-relaxed">
+                    {item.summary}
+                  </p>
+                </div>
+              </Reveal>
             ))}
           </div>
         </PageContainer>

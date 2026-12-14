@@ -7,6 +7,7 @@ import {
   PageBannerHeader,
   PageContainer,
   ProcessSteps,
+  Reveal,
   Section,
   SectionHeader,
   StructuredData,
@@ -117,28 +118,29 @@ export default function ServicesHubPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {APPROVED_SERVICES.map((service, idx) => (
-              <Link
-                key={service.slug}
-                href={service.href}
-                className="group arrow-nudge-group card-lift flex flex-col justify-between bg-[#F7F5F0] rounded-[8px] border border-[#E2DDD3] hover:border-[#185D33] p-6 transition-colors"
-              >
-                <div>
-                  <p className="text-sm font-semibold text-[#185D33] mb-2 tabular-nums">
-                    {String(idx + 1).padStart(2, "0")}
-                  </p>
-                  <h2 className="font-serif text-xl font-bold text-[#1A1D1A] mb-2.5 group-hover:text-[#185D33] transition-colors">
-                    {service.title}
-                  </h2>
-                  <p className="text-base text-[#4E544F] leading-relaxed">
-                    {service.description}
-                  </p>
-                </div>
+              <Reveal key={service.slug} delayMs={idx * 60} className="h-full">
+                <Link
+                  href={service.href}
+                  className="group arrow-nudge-group card-lift flex flex-col justify-between h-full bg-[#F7F5F0] rounded-[8px] border border-[#E2DDD3] hover:border-[#185D33] p-6 transition-colors"
+                >
+                  <div>
+                    <p className="text-sm font-semibold text-[#185D33] mb-2 tabular-nums">
+                      {String(idx + 1).padStart(2, "0")}
+                    </p>
+                    <h2 className="font-serif text-xl font-bold text-[#1A1D1A] mb-2.5 group-hover:text-[#185D33] transition-colors">
+                      {service.title}
+                    </h2>
+                    <p className="text-base text-[#4E544F] leading-relaxed">
+                      {service.description}
+                    </p>
+                  </div>
 
-                <span className="inline-flex items-center gap-1.5 mt-5 text-base font-semibold text-[#185D33]">
-                  Explore service{" "}
-                  <ArrowRight className="w-4 h-4 arrow-nudge" aria-hidden="true" />
-                </span>
-              </Link>
+                  <span className="inline-flex items-center gap-1.5 mt-5 text-base font-semibold text-[#185D33]">
+                    Explore service{" "}
+                    <ArrowRight className="w-4 h-4 arrow-nudge" aria-hidden="true" />
+                  </span>
+                </Link>
+              </Reveal>
             ))}
           </div>
         </PageContainer>

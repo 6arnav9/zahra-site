@@ -40,7 +40,7 @@ export function SourceServeCorridorGraphic() {
 
       {/* Desktop horizontal inline-SVG corridor graphic */}
       <svg
-        viewBox="0 0 960 336"
+        viewBox="0 0 960 356"
         role="img"
         aria-label="Diagram showing Al Zahra sourcing hubs in India, Nepal, South Asia, Southeast Asia, and Africa connecting via Dubai headquarters to Gulf and Europe client markets"
         className="hidden md:block w-full h-auto"
@@ -54,27 +54,27 @@ export function SourceServeCorridorGraphic() {
 
         {/* Left-to-center connectors */}
         <path
-          d="M 300 54 C 345 54, 345 168, 390 168"
+          d="M 300 54 C 345 54, 345 178, 390 178"
           fill="none"
           stroke="#185D33"
           strokeWidth="2.2"
         />
         <path
-          d="M 300 135 C 345 135, 345 168, 390 168"
+          d="M 300 135 C 345 135, 345 178, 390 178"
           fill="none"
           stroke="#6A716B"
           strokeWidth="1.6"
           strokeDasharray="5 4"
         />
         <path
-          d="M 300 211 C 345 211, 345 168, 390 168"
+          d="M 300 211 C 345 211, 345 178, 390 178"
           fill="none"
           stroke="#6A716B"
           strokeWidth="1.6"
           strokeDasharray="5 4"
         />
         <path
-          d="M 300 287 C 345 287, 345 168, 390 168"
+          d="M 300 296 C 345 296, 345 178, 390 178"
           fill="none"
           stroke="#6A716B"
           strokeWidth="1.6"
@@ -83,23 +83,23 @@ export function SourceServeCorridorGraphic() {
 
         {/* Center-to-right connectors */}
         <path
-          d="M 570 168 C 615 168, 615 94, 660 94"
+          d="M 570 178 C 615 178, 615 104, 660 104"
           fill="none"
           stroke="#185D33"
           strokeWidth="2.2"
         />
         <path
-          d="M 570 168 C 615 168, 615 242, 660 242"
+          d="M 570 178 C 615 178, 615 252, 660 252"
           fill="none"
           stroke="#185D33"
           strokeWidth="2.2"
         />
 
         {/* Endpoint anchor dots */}
-        <circle cx="390" cy="168" r="4" fill="#185D33" />
-        <circle cx="570" cy="168" r="4" fill="#185D33" />
-        <circle cx="660" cy="94" r="4" fill="#185D33" />
-        <circle cx="660" cy="242" r="4" fill="#185D33" />
+        <circle cx="390" cy="178" r="4" fill="#185D33" />
+        <circle cx="570" cy="178" r="4" fill="#185D33" />
+        <circle cx="660" cy="104" r="4" fill="#185D33" />
+        <circle cx="660" cy="252" r="4" fill="#185D33" />
 
         {/* Left Column: Own Offices */}
         <rect
@@ -174,12 +174,12 @@ export function SourceServeCorridorGraphic() {
           Philippines · Indonesia · Vietnam
         </text>
 
-        {/* Left Column: Africa Partners */}
+        {/* Left Column: Africa Partners (wrapped cleanly on 2 lines) */}
         <rect
           x="16"
           y="254"
           width="284"
-          height="66"
+          height="84"
           rx="6"
           fill="#F7F5F0"
           stroke="#E2DDD3"
@@ -195,14 +195,17 @@ export function SourceServeCorridorGraphic() {
         >
           AFRICA PARTNERS
         </text>
-        <text x="32" y="303" fill="#1A1D1A" fontSize="13.5" fontWeight="600">
-          Kenya · Uganda · Ghana · Nigeria · Ethiopia · Egypt
+        <text x="32" y="303" fill="#1A1D1A" fontSize="14" fontWeight="600">
+          Kenya · Uganda · Ghana
+        </text>
+        <text x="32" y="324" fill="#1A1D1A" fontSize="14" fontWeight="600">
+          Nigeria · Ethiopia · Egypt
         </text>
 
         {/* Center Anchor: Dubai Headquarters */}
         <rect
           x="390"
-          y="110"
+          y="120"
           width="180"
           height="116"
           rx="8"
@@ -212,7 +215,7 @@ export function SourceServeCorridorGraphic() {
         />
         <text
           x="480"
-          y="144"
+          y="154"
           textAnchor="middle"
           fill="#185D33"
           fontSize="12"
@@ -223,7 +226,7 @@ export function SourceServeCorridorGraphic() {
         </text>
         <text
           x="480"
-          y="173"
+          y="183"
           textAnchor="middle"
           fill="#1A1D1A"
           fontSize="18"
@@ -233,7 +236,7 @@ export function SourceServeCorridorGraphic() {
         </text>
         <text
           x="480"
-          y="200"
+          y="210"
           textAnchor="middle"
           fill="#4E544F"
           fontSize="14"
@@ -245,7 +248,7 @@ export function SourceServeCorridorGraphic() {
         {/* Right Column: Gulf Region */}
         <rect
           x="660"
-          y="34"
+          y="44"
           width="284"
           height="120"
           rx="8"
@@ -255,7 +258,7 @@ export function SourceServeCorridorGraphic() {
         />
         <text
           x="680"
-          y="64"
+          y="74"
           fill="#185D33"
           fontSize="12"
           fontWeight="700"
@@ -263,17 +266,17 @@ export function SourceServeCorridorGraphic() {
         >
           GULF CLIENT MARKETS
         </text>
-        <text x="680" y="96" fill="#1A1D1A" fontSize="16" fontWeight="700">
+        <text x="680" y="106" fill="#1A1D1A" fontSize="16" fontWeight="700">
           UAE · Saudi Arabia · Qatar
         </text>
-        <text x="680" y="122" fill="#4E544F" fontSize="15" fontWeight="600">
+        <text x="680" y="132" fill="#4E544F" fontSize="15" fontWeight="600">
           Oman · Kuwait · Bahrain
         </text>
 
         {/* Right Column: Europe Staffing */}
         <rect
           x="660"
-          y="182"
+          y="192"
           width="284"
           height="120"
           rx="8"
@@ -283,7 +286,7 @@ export function SourceServeCorridorGraphic() {
         />
         <text
           x="680"
-          y="212"
+          y="222"
           fill="#185D33"
           fontSize="12"
           fontWeight="700"
@@ -291,10 +294,10 @@ export function SourceServeCorridorGraphic() {
         >
           EUROPE STAFFING
         </text>
-        <text x="680" y="244" fill="#1A1D1A" fontSize="15.5" fontWeight="700">
+        <text x="680" y="254" fill="#1A1D1A" fontSize="15.5" fontWeight="700">
           Cyprus · Croatia · Romania · Malta
         </text>
-        <text x="680" y="270" fill="#4E544F" fontSize="15" fontWeight="600">
+        <text x="680" y="280" fill="#4E544F" fontSize="15" fontWeight="600">
           Greece · Russia · Serbia
         </text>
       </svg>

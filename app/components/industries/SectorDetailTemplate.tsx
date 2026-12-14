@@ -6,6 +6,7 @@ import {
   IconTile,
   PageBannerHeader,
   PageContainer,
+  Reveal,
   Section,
   StructuredData,
 } from "../ui";
@@ -164,25 +165,26 @@ export function SectorDetailTemplate({
               roleGroups.length === 4 ? "lg:grid-cols-2" : "lg:grid-cols-3"
             } gap-5`}
           >
-            {roleGroups.map((group) => (
-              <div
-                key={group.heading}
-                className="bg-white rounded-[8px] border border-[#E2DDD3] p-6"
-              >
-                <div className="flex items-center gap-3 mb-3 pb-3 border-b border-[#E2DDD3]">
-                  {group.icon && (
-                    <IconTile name={group.icon} size="sm" surface="tint" />
-                  )}
-                  <h3 className="font-serif text-xl font-bold text-[#1A1D1A]">
-                    {group.heading}
-                  </h3>
+            {roleGroups.map((group, idx) => (
+              <Reveal key={group.heading} delayMs={idx * 60} className="h-full">
+                <div
+                  className="h-full bg-white rounded-[8px] border border-[#E2DDD3] p-6"
+                >
+                  <div className="flex items-center gap-3 mb-3 pb-3 border-b border-[#E2DDD3]">
+                    {group.icon && (
+                      <IconTile name={group.icon} size="sm" surface="tint" />
+                    )}
+                    <h3 className="font-serif text-xl font-bold text-[#1A1D1A]">
+                      {group.heading}
+                    </h3>
+                  </div>
+                  <ul className="space-y-1.5 text-base text-[#4E544F]">
+                    {group.roles.map((role) => (
+                      <li key={role}>{role}</li>
+                    ))}
+                  </ul>
                 </div>
-                <ul className="space-y-1.5 text-base text-[#4E544F]">
-                  {group.roles.map((role) => (
-                    <li key={role}>{role}</li>
-                  ))}
-                </ul>
-              </div>
+              </Reveal>
             ))}
           </div>
         </PageContainer>

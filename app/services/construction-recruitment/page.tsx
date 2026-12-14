@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ServiceDetailTemplate } from "../../components/services/ServiceDetailTemplate";
-import { IconTile, type IconName } from "../../components/ui";
+import { IconTile, Reveal, type IconName } from "../../components/ui";
 import { SITE_BRAND } from "../../lib/siteData";
 
 import { buildPageMetadata } from "../../lib/seo";
@@ -95,21 +95,22 @@ export default function ConstructionRecruitmentPage() {
         body: (
           <div className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {CONSTRUCTION_TRADE_CATEGORIES.map((group) => (
-                <div
-                  key={group.heading}
-                  className="bg-white rounded-[8px] border border-[#E2DDD3] p-6"
-                >
-                  <div className="flex items-center gap-3 mb-3">
-                    <IconTile name={group.icon} size="sm" surface="tint" />
-                    <h3 className="font-serif text-xl font-bold text-[#1A1D1A]">
-                      {group.heading}
-                    </h3>
+              {CONSTRUCTION_TRADE_CATEGORIES.map((group, idx) => (
+                <Reveal key={group.heading} delayMs={idx * 60} className="h-full">
+                  <div
+                    className="h-full bg-white rounded-[8px] border border-[#E2DDD3] p-6"
+                  >
+                    <div className="flex items-center gap-3 mb-3">
+                      <IconTile name={group.icon} size="sm" surface="tint" />
+                      <h3 className="font-serif text-xl font-bold text-[#1A1D1A]">
+                        {group.heading}
+                      </h3>
+                    </div>
+                    <p className="text-base text-[#4E544F] leading-relaxed">
+                      {group.summary}
+                    </p>
                   </div>
-                  <p className="text-base text-[#4E544F] leading-relaxed">
-                    {group.summary}
-                  </p>
-                </div>
+                </Reveal>
               ))}
             </div>
 

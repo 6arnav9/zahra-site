@@ -8,6 +8,7 @@ import {
   PageBannerHeader,
   PageContainer,
   ProofStatStrip,
+  Reveal,
   Section,
   SectionHeader,
   StructuredData,
@@ -170,50 +171,51 @@ export default function AboutPage() {
           />
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {LEADERSHIP_MESSAGES.map((leader) => (
-              <article
-                key={leader.name}
-                className="bg-white rounded-[8px] border border-[#E2DDD3] p-6 sm:p-8 flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex flex-col sm:flex-row sm:items-center gap-4 pb-5 mb-5 border-b border-[#E2DDD3]">
-                    <div className="relative w-40 aspect-[4/5] rounded-[6px] overflow-hidden border border-[#E2DDD3] bg-[#EFF4F0] shrink-0">
-                      <Image
-                        src={leader.photo}
-                        alt={`${leader.name}, ${leader.role}`}
-                        width={leader.photoWidth}
-                        height={leader.photoHeight}
-                        sizes="160px"
-                        quality={85}
-                        className="w-full h-full object-cover object-top"
-                      />
+            {LEADERSHIP_MESSAGES.map((leader, idx) => (
+              <Reveal key={leader.name} delayMs={idx * 60} className="h-full">
+                <article
+                  className="h-full bg-white rounded-[8px] border border-[#E2DDD3] p-6 sm:p-8 flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex flex-col sm:flex-row sm:items-center gap-4 pb-5 mb-5 border-b border-[#E2DDD3]">
+                      <div className="relative w-40 aspect-[4/5] rounded-[6px] overflow-hidden border border-[#E2DDD3] bg-[#EFF4F0] shrink-0">
+                        <Image
+                          src={leader.photo}
+                          alt={`${leader.name}, ${leader.role}`}
+                          width={leader.photoWidth}
+                          height={leader.photoHeight}
+                          sizes="160px"
+                          quality={85}
+                          className="w-full h-full object-cover object-top"
+                        />
+                      </div>
+                      <div>
+                        <h3 className="font-serif text-xl font-bold text-[#1A1D1A]">
+                          {leader.name}
+                        </h3>
+                        <p className="text-base font-medium text-[#185D33]">
+                          {leader.role}
+                        </p>
+                      </div>
                     </div>
-                    <div>
-                      <h3 className="font-serif text-xl font-bold text-[#1A1D1A]">
-                        {leader.name}
-                      </h3>
-                      <p className="text-base font-medium text-[#185D33]">
-                        {leader.role}
-                      </p>
+
+                    <div className="space-y-4 text-base leading-[1.7] text-[#1A1D1A]">
+                      {leader.paragraphs.map((paragraph, i) => (
+                        <p key={i}>{paragraph}</p>
+                      ))}
                     </div>
                   </div>
 
-                  <div className="space-y-4 text-base leading-[1.7] text-[#1A1D1A]">
-                    {leader.paragraphs.map((paragraph, i) => (
-                      <p key={i}>{paragraph}</p>
-                    ))}
-                  </div>
-                </div>
-
-                <footer className="mt-6 pt-4 border-t border-[#E2DDD3]">
-                  <p className="text-base font-semibold text-[#1A1D1A]">
-                    {leader.name}
-                  </p>
-                  <p className="text-base text-[#4E544F]">
-                    {leader.role}, {SITE_BRAND.legalName}
-                  </p>
-                </footer>
-              </article>
+                  <footer className="mt-6 pt-4 border-t border-[#E2DDD3]">
+                    <p className="text-base font-semibold text-[#1A1D1A]">
+                      {leader.name}
+                    </p>
+                    <p className="text-base text-[#4E544F]">
+                      {leader.role}, {SITE_BRAND.legalName}
+                    </p>
+                  </footer>
+                </article>
+              </Reveal>
             ))}
           </div>
         </PageContainer>
@@ -229,11 +231,11 @@ export default function AboutPage() {
           />
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {OFFICE_LOCATIONS.map((office) => (
-              <div
-                key={office.name}
-                className="bg-[#F7F5F0] rounded-[8px] border border-[#E2DDD3] p-6 flex flex-col justify-between"
-              >
+            {OFFICE_LOCATIONS.map((office, idx) => (
+              <Reveal key={office.name} delayMs={idx * 60} className="h-full">
+                <div
+                  className="h-full bg-[#F7F5F0] rounded-[8px] border border-[#E2DDD3] p-6 flex flex-col justify-between"
+                >
                 <div>
                   <div className="flex items-center gap-2 text-[#185D33] mb-2">
                     <Building2 className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -271,7 +273,8 @@ export default function AboutPage() {
                     </a>
                   </p>
                 )}
-              </div>
+                </div>
+              </Reveal>
             ))}
           </div>
 

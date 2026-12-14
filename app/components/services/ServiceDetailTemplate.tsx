@@ -6,6 +6,7 @@ import {
   FaqAccordion,
   PageBannerHeader,
   PageContainer,
+  Reveal,
   Section,
   StructuredData,
 } from "../ui";
@@ -131,33 +132,37 @@ export function ServiceDetailTemplate({
       <Section id="service-scope" bg="white" paddingSize="lg">
         <PageContainer>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div className="bg-[#F7F5F0] rounded-[8px] border border-[#E2DDD3] p-6 sm:p-8">
-              <h2 className="font-serif text-2xl font-bold text-[#1A1D1A] mb-4">
-                Who It&apos;s For
-              </h2>
-              <div className="space-y-4 text-base leading-[1.7] text-[#1A1D1A]">
-                {whoItsFor.map((p, idx) => (
-                  <p key={idx}>{p}</p>
-                ))}
+            <Reveal delayMs={0} className="h-full">
+              <div className="h-full bg-[#F7F5F0] rounded-[8px] border border-[#E2DDD3] p-6 sm:p-8">
+                <h2 className="font-serif text-2xl font-bold text-[#1A1D1A] mb-4">
+                  Who It&apos;s For
+                </h2>
+                <div className="space-y-4 text-base leading-[1.7] text-[#1A1D1A]">
+                  {whoItsFor.map((p, idx) => (
+                    <p key={idx}>{p}</p>
+                  ))}
+                </div>
               </div>
-            </div>
+            </Reveal>
 
-            <div className="bg-[#F7F5F0] rounded-[8px] border border-[#E2DDD3] p-6 sm:p-8">
-              <h2 className="font-serif text-2xl font-bold text-[#1A1D1A] mb-4">
-                What&apos;s Included
-              </h2>
-              <div className="space-y-4 text-base leading-[1.7] text-[#1A1D1A]">
-                {whatsIncluded.map((p, idx) => (
-                  <p key={idx} className="flex items-start gap-2.5">
-                    <CheckCircle2
-                      className="w-5 h-5 text-[#185D33] shrink-0 mt-1"
-                      aria-hidden="true"
-                    />
-                    <span>{p}</span>
-                  </p>
-                ))}
+            <Reveal delayMs={60} className="h-full">
+              <div className="h-full bg-[#F7F5F0] rounded-[8px] border border-[#E2DDD3] p-6 sm:p-8">
+                <h2 className="font-serif text-2xl font-bold text-[#1A1D1A] mb-4">
+                  What&apos;s Included
+                </h2>
+                <div className="space-y-4 text-base leading-[1.7] text-[#1A1D1A]">
+                  {whatsIncluded.map((p, idx) => (
+                    <p key={idx} className="flex items-start gap-2.5">
+                      <CheckCircle2
+                        className="w-5 h-5 text-[#185D33] shrink-0 mt-1"
+                        aria-hidden="true"
+                      />
+                      <span>{p}</span>
+                    </p>
+                  ))}
+                </div>
               </div>
-            </div>
+            </Reveal>
           </div>
         </PageContainer>
       </Section>
