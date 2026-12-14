@@ -27,7 +27,7 @@ const SITE_DESCRIPTION =
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Overseas Recruitment Agency Gulf & Europe | Al Zahra HR",
+  title: "Al Zahra HR | Overseas Recruitment Agency, Gulf & Europe",
   description: SITE_DESCRIPTION,
   alternates: {
     canonical: "/",
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: SITE_BRAND.shortName,
-    title: "Overseas Recruitment Agency Gulf & Europe | Al Zahra HR",
+    title: "Al Zahra HR | Overseas Recruitment Agency, Gulf & Europe",
     description: SITE_DESCRIPTION,
     url: "/",
     locale: "en_US",
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Overseas Recruitment Agency Gulf & Europe | Al Zahra HR",
+    title: "Al Zahra HR | Overseas Recruitment Agency, Gulf & Europe",
     description: SITE_DESCRIPTION,
     images: [DEFAULT_OG_IMAGE.url],
   },
@@ -54,26 +54,36 @@ export const metadata: Metadata = {
 
 const SITEWIDE_ORG_SCHEMA = {
   "@context": "https://schema.org",
-  "@type": "EmploymentAgency",
-  name: SITE_BRAND.legalName,
-  alternateName: SITE_BRAND.shortName,
-  url: SITE_URL,
-  logo: `${SITE_URL}/Zahra Logo Header.png`,
-  foundingDate: "2001",
-  email: SITE_BRAND.email,
-  telephone: "+971 4 580 8141",
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "401, NGI Building, Port Saeed, Deira",
-    addressLocality: "Dubai",
-    addressCountry: "AE",
-  },
-  sameAs: [
-    "https://www.linkedin.com/company/al-zahra-human-resource-consultancy/home/",
-    "https://www.instagram.com/alzahrahrc/",
-    "https://www.facebook.com/profile.php?id=61588720289171",
-    "https://www.youtube.com/@ALZAHRAHRC",
-    "https://www.tiktok.com/@alzahrahrc",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      name: SITE_BRAND.shortName,
+      alternateName: SITE_BRAND.legalName,
+      url: SITE_URL,
+    },
+    {
+      "@type": "EmploymentAgency",
+      name: SITE_BRAND.legalName,
+      alternateName: SITE_BRAND.shortName,
+      url: SITE_URL,
+      logo: `${SITE_URL}/Zahra Logo Header.png`,
+      foundingDate: "2001",
+      email: SITE_BRAND.email,
+      telephone: "+971 4 580 8141",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "401, NGI Building, Port Saeed, Deira",
+        addressLocality: "Dubai",
+        addressCountry: "AE",
+      },
+      sameAs: [
+        "https://www.linkedin.com/company/al-zahra-human-resource-consultancy/home/",
+        "https://www.instagram.com/alzahrahrc/",
+        "https://www.facebook.com/profile.php?id=61588720289171",
+        "https://www.youtube.com/@ALZAHRAHRC",
+        "https://www.tiktok.com/@alzahrahrc",
+      ],
+    },
   ],
 };
 

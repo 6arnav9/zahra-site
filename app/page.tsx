@@ -34,7 +34,7 @@ import {
 } from "./lib/siteData";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Overseas Recruitment Agency Gulf & Europe | Al Zahra HR",
+  title: "Al Zahra HR | Overseas Recruitment Agency, Gulf & Europe",
   description:
     "Dubai HQ since 2001. Overseas recruitment agency for the Gulf and Europe supplying Construction, Facilities Management, Engineering, and Security.",
   path: "/",
