@@ -71,8 +71,11 @@ const nextConfig: NextConfig = {
     ];
   },
   async headers() {
+    const isDev = process.env.NODE_ENV !== "production";
+
     // Note: when enabling Umami Cloud in the launch slice, add https://cloud.umami.is
     // to script-src and connect-src below.
+    // 'unsafe-eval' and ws:/wss: are enabled ONLY in local development for React/Turbopack HMR.
     const csp = [
       "default-src 'self'",
       "base-uri 'self'",
@@ -82,8 +85,10 @@ const nextConfig: NextConfig = {
       "img-src 'self' data: blob:",
       "font-src 'self' data:",
       "style-src 'self' 'unsafe-inline'",
-      "script-src 'self' 'unsafe-inline'",
-      "connect-src 'self'",
+      isDev
+        ? "script-src 'self' 'unsafe-inline' 'unsafe-eval'"
+        : "script-src 'self' 'unsafe-inline'",
+      isDev ? "connect-src 'self' ws: wss:" : "connect-src 'self'",
     ].join("; ");
 
     const securityHeaders = [
