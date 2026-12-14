@@ -3,9 +3,9 @@ import { SectorDetailTemplate } from "../../components/industries/SectorDetailTe
 import { SITE_BRAND } from "../../lib/siteData";
 
 export const metadata: Metadata = {
-  title: "Construction Manpower & Roles | Al Zahra HR",
+  title: "Construction Roles We Recruit | Al Zahra HR",
   description:
-    "Construction recruitment across the Gulf and Europe for 23 roles spanning engineers, MEP trades, structural, finishing, equipment, and labour.",
+    "Construction roles we recruit across the Gulf and Europe—23 engineering, MEP, structural, finishing, equipment, and site labour positions.",
 };
 
 const CONSTRUCTION_ROLE_GROUPS = [
@@ -55,7 +55,7 @@ export default function ConstructionIndustryPage() {
       slug="construction"
       breadcrumbLabel="Construction"
       eyebrow="Core Sector 01 · Civil & Building Projects"
-      h1="Construction Sector Recruitment & Roles"
+      h1="Construction Roles We Recruit"
       lead="Overseas sourcing for civil contracting, infrastructure, and MEP site teams across the Gulf and Europe."
       overviewParagraphs={[
         `${SITE_BRAND.legalName} supplies construction workers across the Gulf and Europe. Through our India and Nepal offices and partner agencies, we screen and deploy workers matched to your project.`,

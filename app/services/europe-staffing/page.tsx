@@ -32,7 +32,7 @@ export default function EuropeStaffingPage() {
       slug="europe-staffing"
       breadcrumbLabel="Europe Staffing"
       eyebrow="Service 04 · European Workforce Supply"
-      h1="Europe Staffing Agency for Skilled Workforce Deployment"
+      h1="Europe Staffing Agency for Overseas Workers"
       lead={
         <>
           {SITE_BRAND.legalName} operates as a{" "}

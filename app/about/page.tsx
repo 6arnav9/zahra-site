@@ -181,14 +181,14 @@ export default function AboutPage() {
                 className="bg-white rounded-[8px] border border-[#E2DDD3] p-6 sm:p-8 flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-center gap-4 pb-5 mb-5 border-b border-[#E2DDD3]">
-                    <div className="relative w-24 aspect-[4/5] rounded-[6px] overflow-hidden border border-[#E2DDD3] bg-[#EFF4F0] shrink-0">
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-4 pb-5 mb-5 border-b border-[#E2DDD3]">
+                    <div className="relative w-40 aspect-[4/5] rounded-[6px] overflow-hidden border border-[#E2DDD3] bg-[#EFF4F0] shrink-0">
                       <Image
                         src={leader.photo}
                         alt={`${leader.name}, ${leader.role}`}
                         width={leader.photoWidth}
                         height={leader.photoHeight}
-                        sizes="112px"
+                        sizes="160px"
                         quality={85}
                         className="w-full h-full object-cover object-top"
                       />

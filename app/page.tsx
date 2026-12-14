@@ -320,7 +320,7 @@ export default function HomePage() {
             title="Sourcing Hubs in Asia & Africa. Employers Across the Gulf & Europe."
             actions={
               <Link
-                href="/where-we-source-and-serve"
+                href="/where-we-source-serve"
                 className="text-base font-semibold text-[#185D33] hover:text-[#124726] underline underline-offset-4"
               >
                 Full country coverage &rarr;

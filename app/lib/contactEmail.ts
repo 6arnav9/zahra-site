@@ -348,7 +348,7 @@ export async function processContactSubmission(
   const apiKey = options?.apiKey ?? process.env.RESEND_API_KEY;
   const resolvedMode =
     options?.mode ??
-    (process.env.EMAIL_MODE === "test" || !apiKey ? "test" : "live");
+    (process.env.EMAIL_MODE === "test" ? "test" : "live");
 
   if (resolvedMode === "test") {
     console.info("[Al Zahra Test Mode Email]", {
@@ -390,7 +390,7 @@ export async function processContactSubmission(
       body: {
         ok: false,
         error:
-          "We could not send your request right now. Please message us directly on WhatsApp (+971 55 999 6543).",
+          "We could not send your request right now because our email service is not active or is unavailable. Please message us on WhatsApp (+971 55 999 6543) or email info@alzahrahr.com directly.",
       },
     };
   }
