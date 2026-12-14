@@ -58,8 +58,8 @@ export const SITE_IMAGES: Record<SiteImageKey, SiteImageConfig> = {
     kind: "banner",
     src: "/images/banners/home-hero.jpg",
     alt: "",
-    objectPosition: "50% 35%",
-    overlayStrength: "medium",
+    objectPosition: "50% 45%",
+    overlayStrength: "strong",
     placeholder: false,
   },
   about: {
@@ -67,8 +67,8 @@ export const SITE_IMAGES: Record<SiteImageKey, SiteImageConfig> = {
     kind: "banner",
     src: "/images/banners/about.jpg",
     alt: "",
-    objectPosition: "50% 35%",
-    overlayStrength: "medium",
+    objectPosition: "50% 45%",
+    overlayStrength: "strong",
     placeholder: false,
   },
   "our-clients": {
@@ -85,8 +85,8 @@ export const SITE_IMAGES: Record<SiteImageKey, SiteImageConfig> = {
     kind: "banner",
     src: "/images/banners/services.jpg",
     alt: "",
-    objectPosition: "50% 25%",
-    overlayStrength: "medium",
+    objectPosition: "50% 45%",
+    overlayStrength: "light",
     placeholder: false,
   },
   industries: {
