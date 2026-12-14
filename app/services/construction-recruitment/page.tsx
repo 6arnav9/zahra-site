@@ -1,51 +1,39 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ServiceDetailTemplate } from "../../components/services/ServiceDetailTemplate";
 import { SITE_BRAND } from "../../lib/siteData";
 
 export const metadata: Metadata = {
   title: "Construction Manpower Supplier UAE & Gulf | Al Zahra HR",
   description:
-    "Construction manpower supplier in the UAE, Gulf, and Europe. Request full project crews or individual trades across 23 vetted construction roles.",
+    "Construction manpower supplier in the UAE, Gulf, and Europe. Request full project crews or individual trades across 23 construction roles.",
 };
 
-const CONSTRUCTION_ROLE_GROUPS = [
+const CONSTRUCTION_TRADE_CATEGORIES = [
   {
     heading: "Engineers and Supervision",
-    roles: [
-      "Civil Engineers",
-      "Site Engineers",
-      "Project Engineers",
-      "Planning Engineers",
-      "QA/QC Engineers",
-      "Safety Officers",
-      "Supervisors",
-      "Surveyors",
-      "Foremen",
-    ],
+    summary:
+      "Site leadership, project planning, quality assurance, safety supervision, and surveying staff for active builds.",
   },
   {
     heading: "MEP Trades",
-    roles: ["Electricians", "Plumbers", "HVAC Technicians"],
+    summary:
+      "Electrical, plumbing, and heating/ventilation installation and site maintenance trades.",
   },
   {
     heading: "Structural and Finishing Trades",
-    roles: [
-      "Welders",
-      "Fabricators",
-      "Steel Fixers",
-      "Carpenters",
-      "Masons",
-      "Tile Fixers",
-      "Painters",
-    ],
+    summary:
+      "Structural steel, fabrication, masonry, carpentry, tiling, and finishing trades for building packages.",
   },
   {
     heading: "Equipment and Driving",
-    roles: ["Equipment Operators", "Heavy Vehicle Drivers"],
+    summary:
+      "Site machinery operators and heavy transport drivers supporting civil and logistics operations.",
   },
   {
     heading: "Labour",
-    roles: ["Helpers", "Construction Labourers"],
+    summary:
+      "Site helpers and general construction labourers supporting daily site crews.",
   },
 ] as const;
 
@@ -73,12 +61,10 @@ export default function ConstructionRecruitmentPage() {
       lead={
         <>
           {SITE_BRAND.legalName} serves contractors as a{" "}
-          <strong className="font-semibold text-[#1A1D1A]">
-            construction manpower supplier UAE
-          </strong>{" "}
-          and regional projects rely on across the Gulf and Europe. Through our
-          India and Nepal offices and partner agencies, we screen and deploy
-          workers matched to your project.
+          <strong>construction manpower supplier UAE</strong> and regional
+          projects rely on across the Gulf and Europe. Through our India and
+          Nepal offices and partner agencies, we screen and deploy workers
+          matched to your project.
         </>
       }
       whoItsFor={[
@@ -86,29 +72,41 @@ export default function ConstructionRecruitmentPage() {
         "Project teams needing either targeted individual trades or complete, coordinated construction site crews from a single recruitment partner.",
       ]}
       whatsIncluded={[
-        "Sourcing and trade screening across 23 core engineering, supervision, MEP, structural, finishing, equipment, and site labour roles.",
+        "Sourcing and trade screening across five construction trade categories covering engineering supervision through site labour.",
         "Flexibility to mobilise individual specialists or full project crews aligned to your construction schedule.",
         "Support for construction placements in the UAE, wider Gulf states, and Europe.",
       ]}
       extraSection={{
-        heading: "Construction Roles We Supply",
+        heading: "Trade Groups Covered",
         body: (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {CONSTRUCTION_ROLE_GROUPS.map((group) => (
-              <div
-                key={group.heading}
-                className="bg-white rounded-[8px] border border-[#E2DDD3] p-6"
+          <div className="space-y-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {CONSTRUCTION_TRADE_CATEGORIES.map((group) => (
+                <div
+                  key={group.heading}
+                  className="bg-white rounded-[8px] border border-[#E2DDD3] p-6"
+                >
+                  <h3 className="font-serif text-xl font-bold text-[#1A1D1A] mb-2">
+                    {group.heading}
+                  </h3>
+                  <p className="text-base text-[#4E544F] leading-relaxed">
+                    {group.summary}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <div className="bg-white rounded-[8px] border border-[#E2DDD3] px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <p className="text-base text-[#1A1D1A]">
+                Want to review all 23 specific construction roles we supply?
+              </p>
+              <Link
+                href="/industries/construction"
+                className="text-base font-semibold text-[#185D33] hover:text-[#114425] underline underline-offset-4 shrink-0"
               >
-                <h3 className="font-serif text-xl font-bold text-[#1A1D1A] mb-3 pb-2.5 border-b border-[#E2DDD3]">
-                  {group.heading}
-                </h3>
-                <ul className="space-y-1.5 text-base text-[#4E544F]">
-                  {group.roles.map((role) => (
-                    <li key={role}>{role}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+                See full Construction role list &rarr;
+              </Link>
+            </div>
           </div>
         ),
       }}

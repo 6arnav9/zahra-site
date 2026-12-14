@@ -2,9 +2,9 @@ import React from "react";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import {
-  Breadcrumbs,
   ClosingCtaBand,
   FaqAccordion,
+  PageBannerHeader,
   PageContainer,
   Section,
   StructuredData,
@@ -95,30 +95,18 @@ export function ServiceDetailTemplate({
     <>
       <StructuredData data={schemaData} />
 
-      {/* 1. PAGE HEADER */}
-      <Section id="service-hero" bg="parchment" paddingSize="md">
-        <PageContainer>
-          <Breadcrumbs
-            items={[
-              { label: "Home", href: "/" },
-              { label: "Services", href: "/services" },
-              { label: breadcrumbLabel },
-            ]}
-          />
-
-          <div className="max-w-3xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.08em] text-[#185D33] mb-2">
-              {eyebrow}
-            </p>
-            <h1 className="font-serif text-[clamp(2rem,4vw,3rem)] font-bold leading-[1.15] tracking-[-0.02em] text-[#1A1D1A] mb-4">
-              {h1}
-            </h1>
-            <div className="text-base sm:text-[18px] leading-[1.65] text-[#4E544F]">
-              {lead}
-            </div>
-          </div>
-        </PageContainer>
-      </Section>
+      {/* 1. PAGE BANNER HEADER */}
+      <PageBannerHeader
+        id="service-hero"
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "Services", href: "/services" },
+          { label: breadcrumbLabel },
+        ]}
+        eyebrow={eyebrow}
+        title={h1}
+        lead={lead}
+      />
 
       {/* 2. WHO IT'S FOR & WHAT'S INCLUDED */}
       <Section id="service-scope" bg="white" paddingSize="lg">

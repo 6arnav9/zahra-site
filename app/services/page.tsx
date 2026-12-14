@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import {
-  Breadcrumbs,
   ClosingCtaBand,
   FaqAccordion,
+  PageBannerHeader,
   PageContainer,
   ProcessSteps,
   Section,
@@ -73,29 +73,24 @@ export default function ServicesHubPage() {
     <>
       <StructuredData data={SERVICES_HUB_SCHEMA} />
 
-      {/* 1. SERVICES HUB HEADER */}
-      <Section id="services-hero" bg="parchment" paddingSize="md">
-        <PageContainer>
-          <Breadcrumbs
-            items={[
-              { label: "Home", href: "/" },
-              { label: "Services" },
-            ]}
-          />
-
-          <div className="max-w-3xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.08em] text-[#185D33] mb-2">
-              Workforce Solutions Since 2001
-            </p>
-            <h1 className="font-serif text-[clamp(2rem,4vw,3rem)] font-bold leading-[1.15] tracking-[-0.02em] text-[#1A1D1A] mb-4">
-              Overseas Recruitment Agency in the Gulf and Europe
-            </h1>
-            <p className="text-base sm:text-[18px] leading-[1.65] text-[#4E544F]">
-              {SITE_BRAND.legalName} supplies skilled workers, full project crews, and local candidates through six defined recruitment services backed by our offices in Dubai, India, and Nepal and partner agencies across wider source countries.
-            </p>
-          </div>
-        </PageContainer>
-      </Section>
+      {/* 1. SERVICES HUB BANNER */}
+      <PageBannerHeader
+        id="services-hero"
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "Services" },
+        ]}
+        eyebrow="Workforce Solutions Since 2001"
+        title="Overseas Recruitment Agency in the Gulf and Europe"
+        lead={
+          <>
+            {SITE_BRAND.legalName} supplies workers, full project crews, and
+            local candidates through six defined recruitment services backed by
+            our offices in Dubai, India, and Nepal and partner agencies across
+            wider source countries.
+          </>
+        }
+      />
 
       {/* 2. SIX APPROVED SERVICES */}
       <Section id="services-list" bg="white" paddingSize="lg">

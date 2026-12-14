@@ -8,7 +8,7 @@ import {
 } from "../../lib/siteData";
 
 export const metadata: Metadata = {
-  title: "Europe Staffing Agency for Skilled Workers | Al Zahra HR",
+  title: "Europe Staffing Agency for Workers | Al Zahra HR",
   description:
     "Europe staffing agency connecting employers in Cyprus, Croatia, Romania, Malta, Greece, Russia, and Serbia with screened overseas workers.",
 };
