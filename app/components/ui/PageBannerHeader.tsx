@@ -6,6 +6,7 @@ import { PageContainer } from "./PageContainer";
 import {
   getBannerConfig,
   getBannerOverlayGradients,
+  getBannerSrc,
   PLACEHOLDER_BANNER_GRADIENT,
   type SiteBannerKey,
 } from "../../lib/siteImages";
@@ -57,7 +58,7 @@ export function PageBannerHeader({
           ) : (
             <>
               <Image
-                src={image.src}
+                src={getBannerSrc(image)}
                 alt={image.alt}
                 fill
                 priority

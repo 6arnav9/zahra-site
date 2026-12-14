@@ -269,6 +269,23 @@ export function getBannerOverlayGradients(strength: OverlayStrength): {
 export const PLACEHOLDER_BANNER_GRADIENT =
   "linear-gradient(115deg, #1A1D1A 0%, #163923 55%, #185D33 100%)";
 
+let parsedBannerVersions: Record<string, number> = {};
+try {
+  if (process.env.NEXT_PUBLIC_BANNER_VERSIONS) {
+    parsedBannerVersions = JSON.parse(process.env.NEXT_PUBLIC_BANNER_VERSIONS) as Record<
+      string,
+      number
+    >;
+  }
+} catch {
+  parsedBannerVersions = {};
+}
+
+export function getBannerSrc(config: SiteBannerImageConfig): string {
+  const v = parsedBannerVersions[config.src];
+  return v ? `${config.src}?v=${v}` : config.src;
+}
+
 export function getBannerConfig(key: SiteBannerKey): SiteBannerImageConfig {
   return SITE_IMAGES[key] as SiteBannerImageConfig;
 }

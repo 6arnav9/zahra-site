@@ -21,6 +21,7 @@ import { ManpowerQuickForm } from "./components/forms/ManpowerQuickForm";
 import {
   getBannerConfig,
   getBannerOverlayGradients,
+  getBannerSrc,
 } from "./lib/siteImages";
 import { buildPageMetadata } from "./lib/seo";
 import {
@@ -62,7 +63,7 @@ export default function HomePage() {
               <div className="relative lg:static lg:col-span-7 px-4 sm:px-6 lg:px-0 pt-10 pb-16 lg:py-4 text-white">
                 <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
                   <Image
-                    src={heroBanner.src}
+                    src={getBannerSrc(heroBanner)}
                     alt={heroBanner.alt}
                     fill
                     priority
