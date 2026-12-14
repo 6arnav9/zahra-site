@@ -8,7 +8,6 @@ export const SITE_BRAND = {
   whatsappUrl: "https://wa.me/971559996543",
   dubaiPhoneDisplay: "+971 4 580 8141",
   dubaiPhoneHref: "tel:+97145808141",
-  branchLicenceNote: "Licensed recruitment agencies in our branch offices.",
 } as const;
 
 export const HOMEPAGE_CLIENTS: ClientLogoItem[] = [

@@ -1,14 +1,11 @@
 import React from "react";
 import { CountUpStat } from "./CountUpStat";
-import { SITE_BRAND } from "../../lib/siteData";
 
 interface ProofStatStripProps {
-  showLicenceNote?: boolean;
   className?: string;
 }
 
 export function ProofStatStrip({
-  showLicenceNote = false,
   className = "",
 }: ProofStatStripProps) {
   return (
@@ -45,12 +42,6 @@ export function ProofStatStrip({
           </p>
         </div>
       </div>
-
-      {showLicenceNote && (
-        <p className="mt-6 pt-5 border-t border-[#E2DDD3] text-base text-[#4E544F]">
-          {SITE_BRAND.branchLicenceNote}
-        </p>
-      )}
     </div>
   );
 }

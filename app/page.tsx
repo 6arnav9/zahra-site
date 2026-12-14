@@ -110,7 +110,6 @@ export default function HomePage() {
         {/* 2. PROMINENT PROOF STRIP OVERLAPPING BOTTOM EDGE OF DESKTOP HERO */}
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 mt-6 lg:-mt-12 relative z-20 pb-8 lg:pb-10">
           <ProofStatStrip
-            showLicenceNote
             className="shadow-[0_8px_24px_rgba(26,29,26,0.08)]"
           />
         </div>

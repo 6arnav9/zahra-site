@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Building2, MapPin, Phone, ShieldCheck } from "lucide-react";
+import { Building2, MapPin, Phone } from "lucide-react";
 import {
   ClosingCtaBand,
   FaqAccordion,
@@ -224,7 +224,7 @@ export default function AboutPage() {
         </PageContainer>
       </Section>
 
-      {/* 4. THREE OFFICES & BRANCH LICENCES */}
+      {/* 4. THREE OFFICES */}
       <Section id="offices" bg="white" paddingSize="lg">
         <PageContainer>
           <SectionHeader
@@ -279,24 +279,6 @@ export default function AboutPage() {
                 </div>
               </Reveal>
             ))}
-          </div>
-
-          <div className="mt-6 bg-[#EFF4F0] rounded-[8px] border border-[#DCEADF] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="flex items-start gap-3">
-              <ShieldCheck
-                className="w-5 h-5 text-[#185D33] shrink-0 mt-0.5"
-                aria-hidden="true"
-              />
-              <p className="text-base font-medium text-[#1A1D1A]">
-                {SITE_BRAND.branchLicenceNote}
-              </p>
-            </div>
-            <Link
-              href="/contact"
-              className="text-base font-semibold text-[#185D33] hover:text-[#114425] underline underline-offset-4 shrink-0"
-            >
-              Contact our team &rarr;
-            </Link>
           </div>
         </PageContainer>
       </Section>

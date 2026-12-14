@@ -47,6 +47,7 @@ export interface EmailMessage {
   replyTo?: string;
   subject: string;
   text: string;
+  html: string;
 }
 
 export interface TransportResult {
@@ -61,6 +62,58 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const CONTROL_CHARS_RE = /[\u0000-\u001F\u007F]+/g;
 const MULTILINE_CONTROL_CHARS_RE = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]+/g;
 const SAFE_PHONE_CHARS_RE = /^[+\d\s().-]+$/;
+
+export function escapeHtml(value: string): string {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
+function renderHtmlEmail(
+  heading: string,
+  rows: readonly [string, string][],
+  notes?: string
+): string {
+  const rowHtml = rows
+    .map(
+      ([label, value]) =>
+        `<tr><td style="padding:8px 12px;border-bottom:1px solid #e2ddd3;font-weight:600;color:#1a1d1a;vertical-align:top;width:38%;">${escapeHtml(
+          label
+        )}</td><td style="padding:8px 12px;border-bottom:1px solid #e2ddd3;color:#1a1d1a;vertical-align:top;">${escapeHtml(
+          value
+        )}</td></tr>`
+    )
+    .join("");
+
+  const notesHtml = notes
+    ? `<div style="margin-top:16px;padding:12px 14px;background:#f7f5f0;border:1px solid #e2ddd3;border-radius:6px;"><p style="margin:0 0 6px;font-weight:600;color:#1a1d1a;">Additional Notes</p><p style="margin:0;color:#1a1d1a;line-height:1.5;">${escapeHtml(
+        notes
+      ).replace(/\r?\n/g, "<br />")}</p></div>`
+    : "";
+
+  return `<!DOCTYPE html><html lang="en"><body style="margin:0;padding:24px;background:#f7f5f0;font-family:Arial,Helvetica,sans-serif;color:#1a1d1a;"><div style="max-width:620px;margin:0 auto;background:#ffffff;border:1px solid #e2ddd3;border-radius:8px;overflow:hidden;"><div style="background:#185d33;color:#ffffff;padding:16px 20px;"><p style="margin:0;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;opacity:0.9;">Al Zahra Human Resource Consultancy</p><h1 style="margin:6px 0 0;font-size:18px;line-height:1.3;">${escapeHtml(
+    heading
+  )}</h1></div><div style="padding:20px;"><table style="width:100%;border-collapse:collapse;font-size:14px;line-height:1.5;">${rowHtml}</table>${notesHtml}<p style="margin:18px 0 0;font-size:12px;color:#4e544f;">Submitted via alzahrahr.com contact API. Recipient locked to ${TARGET_EMAIL}.</p></div></div></body></html>`;
+}
+
+function sanitizeFromAddress(rawFrom?: string): string {
+  const cleaned = sanitizeSingleLine(rawFrom, 254);
+  if (!cleaned) return DEFAULT_FROM;
+  if (isValidEmail(cleaned)) return cleaned;
+
+  const angleMatch = cleaned.match(/^([^<>]+)<([^\s<>]+)>$/);
+  if (angleMatch) {
+    const displayName = angleMatch[1].trim().replaceAll('"', "");
+    const emailPart = angleMatch[2].trim();
+    if (displayName && isValidEmail(emailPart)) {
+      return `${displayName} <${emailPart}>`;
+    }
+  }
+  return DEFAULT_FROM;
+}
 
 function sanitizeSingleLine(value: unknown, maxLen = 200): string {
   if (typeof value !== "string") return "";
@@ -280,9 +333,17 @@ export function buildEmailPayload(
   data: ValidatedSubmission,
   fromAddress = process.env.EMAIL_FROM || DEFAULT_FROM
 ): EmailMessage {
-  const safeFrom = sanitizeSingleLine(fromAddress, 254) || DEFAULT_FROM;
+  const safeFrom = sanitizeFromAddress(fromAddress);
   if (data.formType === "employer-quick") {
-    const replyTo = isValidEmail(data.contactDetails) ? data.contactDetails : undefined;
+    const replyTo = isValidEmail(data.contactDetails)
+      ? sanitizeSingleLine(data.contactDetails, 254)
+      : undefined;
+    const rows: [string, string][] = [
+      ["Form", "Quick Manpower Request (Homepage)"],
+      ["Trades Needed", data.tradesNeeded],
+      ["Number of Workers", data.workerCount],
+      ["Contact Details", data.contactDetails],
+    ];
     return {
       to: TARGET_EMAIL,
       from: safeFrom,
@@ -295,14 +356,26 @@ export function buildEmailPayload(
         `Number of Workers: ${data.workerCount}`,
         `Contact Details: ${data.contactDetails}`,
       ].join("\n"),
+      html: renderHtmlEmail("New Quick Manpower Request (Homepage)", rows),
     };
   }
 
   if (data.formType === "employer-full") {
+    const rows: [string, string][] = [
+      ["Form", "Employer Manpower Request (/contact)"],
+      ["Company Name", data.companyName],
+      ["Contact Person", data.contactName],
+      ["Email", data.email],
+      ["Phone / WhatsApp", data.phone],
+      ["Destination Country", data.country],
+      ["Trades Needed", data.tradesNeeded],
+      ["Number of Workers", data.workerCount],
+      ["Target Start Date", data.startDate],
+    ];
     return {
       to: TARGET_EMAIL,
       from: safeFrom,
-      replyTo: data.email,
+      replyTo: sanitizeSingleLine(data.email, 254),
       subject: `[Employer Request] ${data.companyName} - ${data.tradesNeeded}`,
       text: [
         "New Employer Manpower Request (/contact)",
@@ -319,13 +392,30 @@ export function buildEmailPayload(
       ]
         .filter(Boolean)
         .join("\n"),
+      html: renderHtmlEmail(
+        "New Employer Manpower Request (/contact)",
+        rows,
+        data.notes || undefined
+      ),
     };
   }
 
+  const rows: [string, string][] = [
+    ["Form", "Partner Agency / Trade Center Enquiry (/partner)"],
+    ["Agency / Trade Center Name", data.agencyName],
+    ["Country", data.country],
+    ["City", data.city],
+    ["Local Licence / Registration No.", data.licenceNumber || "Not provided"],
+    ["Trades / Candidate Pools", data.tradesSupplied || "Not provided"],
+    ["Years of Operation", data.yearsOperation || "Not provided"],
+    ["Contact Person", data.contactName || "Not provided"],
+    ["Phone / WhatsApp", data.phone],
+    ["Email", data.email],
+  ];
   return {
     to: TARGET_EMAIL,
     from: safeFrom,
-    replyTo: data.email,
+    replyTo: sanitizeSingleLine(data.email, 254),
     subject: `[Partner Enquiry] ${data.agencyName} - ${data.country}`,
     text: [
       "New Partner Agency / Trade Center Enquiry (/partner)",
@@ -340,26 +430,43 @@ export function buildEmailPayload(
       `Phone / WhatsApp: ${data.phone}`,
       `Email: ${data.email}`,
     ].join("\n"),
+    html: renderHtmlEmail(
+      "New Partner Agency / Trade Center Enquiry (/partner)",
+      rows
+    ),
   };
 }
 
 export async function sendViaResend(
   message: EmailMessage,
-  apiKey: string
+  apiKey: string,
+  idempotencyKey?: string
 ): Promise<TransportResult> {
+  const cleanKey = apiKey.trim();
+  if (!cleanKey) {
+    return { ok: false, error: "RESEND_API_KEY is missing." };
+  }
+
   try {
+    const headers: Record<string, string> = {
+      Authorization: `Bearer ${cleanKey}`,
+      "Content-Type": "application/json",
+    };
+    if (idempotencyKey) {
+      headers["Idempotency-Key"] = idempotencyKey;
+    }
+
     const response = await fetch("https://api.resend.com/emails", {
       method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-      },
+      headers,
+      signal: AbortSignal.timeout(10_000),
       body: JSON.stringify({
         from: message.from,
         to: [message.to],
         reply_to: message.replyTo,
         subject: message.subject,
         text: message.text,
+        html: message.html,
       }),
     });
 
@@ -390,6 +497,7 @@ export async function processContactSubmission(
     mode?: "test" | "live";
     apiKey?: string;
     fromAddress?: string;
+    idempotencyKey?: string;
     sendFn?: (message: EmailMessage) => Promise<TransportResult>;
   }
 ): Promise<{
@@ -423,8 +531,9 @@ export async function processContactSubmission(
 
   const email = buildEmailPayload(validation.data, options?.fromAddress);
   const referenceId = `AZ-${Date.now().toString(36).toUpperCase()}`;
+  const idempotencyKey = options?.idempotencyKey ?? crypto.randomUUID();
 
-  const apiKey = options?.apiKey ?? process.env.RESEND_API_KEY;
+  const apiKey = (options?.apiKey ?? process.env.RESEND_API_KEY ?? "").trim();
   const allowEnvTestMode =
     process.env.EMAIL_MODE === "test" && process.env.VERCEL_ENV !== "production";
   const resolvedMode =
@@ -456,12 +565,7 @@ export async function processContactSubmission(
 
   const sender =
     options?.sendFn ??
-    ((msg: EmailMessage) => {
-      if (!apiKey) {
-        return Promise.resolve({ ok: false, error: "RESEND_API_KEY is missing." });
-      }
-      return sendViaResend(msg, apiKey);
-    });
+    ((msg: EmailMessage) => sendViaResend(msg, apiKey, idempotencyKey));
 
   const sent = await sender(email);
   if (!sent.ok) {

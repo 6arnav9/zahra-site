@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Building2, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
+import { Building2, Mail, MapPin, Phone } from "lucide-react";
 import { EmployerRequestForm } from "../components/forms";
 import {
   PageBannerHeader,
@@ -79,7 +79,7 @@ export default function ContactPage() {
         }
       />
 
-      {/* 2. EMPLOYER MANPOWER REQUEST FORM + OFFICES & LICENCES */}
+      {/* 2. EMPLOYER MANPOWER REQUEST FORM + OFFICES */}
       <Section id="contact-main" bg="parchment" paddingSize="md">
         <PageContainer>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -155,19 +155,6 @@ export default function ContactPage() {
                       )}
                     </div>
                   ))}
-                </div>
-              </div>
-
-              {/* Approved Branch Licence Note */}
-              <div className="bg-[#EFF4F0] rounded-[8px] border border-[#DCEADF] p-6">
-                <div className="flex items-start gap-3">
-                  <ShieldCheck
-                    className="w-5 h-5 text-[#185D33] shrink-0 mt-0.5"
-                    aria-hidden="true"
-                  />
-                  <p className="text-base font-medium text-[#1A1D1A] leading-relaxed">
-                    {SITE_BRAND.branchLicenceNote}
-                  </p>
                 </div>
               </div>
 

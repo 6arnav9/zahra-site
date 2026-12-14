@@ -2,7 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   buildEmailPayload,
+  escapeHtml,
   processContactSubmission,
+  sendViaResend,
   validateSubmission,
 } from "../app/lib/contactEmail.ts";
 import { createRateLimiter } from "../app/lib/rateLimit.ts";
@@ -335,4 +337,181 @@ test("partner form accepts omitted or blank optional fields while validating sup
     }).ok,
     false
   );
+});
+
+test("escapes HTML in generated HTML email bodies across all three forms", () => {
+  const quick = validateSubmission({
+    formType: "employer-quick",
+    tradesNeeded: "<script>alert(1)</script> & Welders",
+    workerCount: "25",
+    contactDetails: "ops@example.com",
+  });
+  assert.equal(quick.ok, true);
+  if (quick.ok) {
+    const email = buildEmailPayload(quick.data);
+    assert.match(email.html, /&lt;script&gt;alert\(1\)&lt;\/script&gt; &amp; Welders/);
+    assert.ok(!email.html.includes("<script>"));
+    assert.equal(email.to, "info@alzahrahr.com");
+  }
+
+  const full = validateSubmission({
+    formType: "employer-full",
+    companyName: 'Al "Test" <Builder>',
+    tradesNeeded: "Electricians",
+    workerCount: "40",
+    country: "UAE",
+    startDate: "2026-07-01",
+    contactName: "Samir",
+    email: "samir@example.com",
+    phone: "+971 50 111 2222",
+    notes: "Line 1 <img src=x onerror=alert(2)>\nLine 2 'quoted'",
+  });
+  assert.equal(full.ok, true);
+  if (full.ok) {
+    const email = buildEmailPayload(full.data);
+    assert.match(email.html, /Al &quot;Test&quot; &lt;Builder&gt;/);
+    assert.match(email.html, /Line 1 &lt;img src=x onerror=alert\(2\)&gt;<br \/>Line 2 &#39;quoted&#39;/);
+    assert.ok(!email.html.includes("<img"));
+  }
+
+  const partner = validateSubmission({
+    formType: "partner",
+    agencyName: "Global <Agency> & Co",
+    country: "India",
+    city: "Mumbai",
+    phone: "+91 9800000000",
+    email: "ops@agency.in",
+  });
+  assert.equal(partner.ok, true);
+  if (partner.ok) {
+    const email = buildEmailPayload(partner.data);
+    assert.match(email.html, /Global &lt;Agency&gt; &amp; Co/);
+    assert.match(email.html, /Partner Agency \/ Trade Center Enquiry/);
+  }
+
+  assert.equal(escapeHtml(`a&b<c>"d"'e'`), "a&amp;b&lt;c&gt;&quot;d&quot;&#39;e&#39;");
+});
+
+test("blocks email header injection and malformed EMAIL_FROM overrides", () => {
+  const injectedEmail = validateSubmission({
+    formType: "employer-full",
+    companyName: "Test LLC",
+    tradesNeeded: "Welders",
+    workerCount: "10",
+    country: "UAE",
+    startDate: "Next month",
+    contactName: "Samir",
+    email: "samir@example.com\r\nBcc: attacker@evil.test",
+    phone: "+971 50 111 2222",
+  });
+  assert.equal(injectedEmail.ok, false);
+
+  const injectedFrom = validateSubmission({
+    formType: "employer-quick",
+    tradesNeeded: "Welders",
+    workerCount: "10",
+    contactDetails: "samir@example.com",
+  });
+  assert.equal(injectedFrom.ok, true);
+  if (injectedFrom.ok) {
+    const email = buildEmailPayload(
+      injectedFrom.data,
+      "bad-from\r\nBcc: attacker@evil.test"
+    );
+    assert.equal(email.to, "info@alzahrahr.com");
+    assert.equal(email.from, "Al Zahra HR Website <website@alzahrahr.com>");
+    assert.ok(!email.from.includes("\r") && !email.from.includes("\n"));
+  }
+});
+
+test("sendViaResend dispatches HTML/text with Idempotency-Key and hides provider errors/secrets on failure", async () => {
+  const origFetch = globalThis.fetch;
+  let capturedUrl = "";
+  let capturedAuth = "";
+  let capturedIdempotency = "";
+  let capturedPayload: Record<string, unknown> = {};
+
+  globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+    capturedUrl = String(input);
+    const headers = (init?.headers ?? {}) as Record<string, string>;
+    capturedAuth = headers.Authorization;
+    capturedIdempotency = headers["Idempotency-Key"];
+    capturedPayload = JSON.parse(String(init?.body ?? "{}"));
+    return new Response(JSON.stringify({ id: "re_msg_123" }), {
+      status: 200,
+      headers: { "Content-Type": "application/json" },
+    });
+  }) as typeof fetch;
+
+  try {
+    const okRes = await processContactSubmission(
+      {
+        formType: "employer-full",
+        companyName: "Mock Builder LLC",
+        tradesNeeded: "Masons",
+        workerCount: "30",
+        country: "UAE",
+        startDate: "2026-08-01",
+        contactName: "Amina",
+        email: "amina@builder.ae",
+        phone: "+971 50 222 3333",
+      },
+      {
+        mode: "live",
+        apiKey: "re_secret_test_key_never_leak",
+        idempotencyKey: "idem-key-123",
+      }
+    );
+    assert.equal(okRes.status, 200);
+    assert.equal(okRes.body.ok, true);
+    assert.equal(okRes.body.mode, "live");
+    assert.equal(capturedUrl, "https://api.resend.com/emails");
+    assert.equal(capturedAuth, "Bearer re_secret_test_key_never_leak");
+    assert.equal(capturedIdempotency, "idem-key-123");
+    assert.deepEqual(capturedPayload.to, ["info@alzahrahr.com"]);
+    assert.equal(capturedPayload.reply_to, "amina@builder.ae");
+    assert.match(String(capturedPayload.subject), /^\[Employer Request\] Mock Builder LLC/);
+    assert.ok(typeof capturedPayload.html === "string" && capturedPayload.html.length > 50);
+
+    // Provider rejection never returns false success or exposes API key / internal error
+    globalThis.fetch = (async () =>
+      new Response(
+        JSON.stringify({ message: "Invalid re_secret_test_key_never_leak token" }),
+        { status: 403, headers: { "Content-Type": "application/json" } }
+      )) as typeof fetch;
+
+    const failRes = await processContactSubmission(
+      {
+        formType: "partner",
+        agencyName: "Dhaka Skills Center",
+        country: "Bangladesh",
+        city: "Dhaka",
+        phone: "+880 1700000000",
+        email: "dhaka@partner.bd",
+      },
+      {
+        mode: "live",
+        apiKey: "re_secret_test_key_never_leak",
+      }
+    );
+    assert.equal(failRes.status, 502);
+    assert.equal(failRes.body.ok, false);
+    assert.ok(!JSON.stringify(failRes.body).includes("re_secret_test_key_never_leak"));
+    assert.ok(!JSON.stringify(failRes.body).includes("Invalid"));
+
+    // Whitespace-only API key fails cleanly without hitting fetch
+    const blankRes = await sendViaResend(
+      {
+        to: "info@alzahrahr.com",
+        from: "website@alzahrahr.com",
+        subject: "Test",
+        text: "Test",
+        html: "<p>Test</p>",
+      },
+      "   "
+    );
+    assert.equal(blankRes.ok, false);
+  } finally {
+    globalThis.fetch = origFetch;
+  }
 });

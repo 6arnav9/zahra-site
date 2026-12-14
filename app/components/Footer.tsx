@@ -69,7 +69,7 @@ export default function Footer() {
     <footer id="site-footer" className="bg-[#1A1D1A] text-[#F7F5F0] font-sans border-t border-[#2E332E]">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-24 md:pb-10">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-8 pb-12 border-b border-[#2E332E]">
-          {/* Column 1: Legal Name, Logo, Licence Line & Approved Socials */}
+          {/* Column 1: Legal Name, Logo & Approved Socials */}
           <div className="space-y-4 lg:col-span-4">
             <Link
               href="/"
@@ -90,9 +90,6 @@ export default function Footer() {
             </p>
             <p className="text-sm text-[#D5D2CA] leading-relaxed">
               Dubai-headquartered overseas manpower recruitment company operating since 2001, serving employers across the Gulf and Europe.
-            </p>
-            <p className="text-xs text-[#D5D2CA] leading-relaxed">
-              Licensed recruitment agencies in our branch offices.
             </p>
 
             <div className="flex flex-wrap gap-2 pt-1">
