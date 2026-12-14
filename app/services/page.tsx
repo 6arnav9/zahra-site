@@ -91,6 +91,8 @@ export default function ServicesHubPage() {
       <PageBannerHeader
         id="services-hero"
         variant="photo"
+        bannerSrc="/images/services-banner.jpg"
+        bannerAlt="Project engineer wearing a safety helmet reviewing architectural floor plans"
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Services" },

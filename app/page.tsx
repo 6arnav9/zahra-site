@@ -56,7 +56,7 @@ export default function HomePage() {
                 <div className="absolute inset-0 overflow-hidden pointer-events-none">
                   <Image
                     src="/images/home-banner.jpg"
-                    alt="Skilled construction and site workers in safety gear on a commercial project"
+                    alt="Two engineers wearing safety helmets and high-visibility gear reviewing blueprints beneath a commercial steel roof"
                     fill
                     priority
                     sizes="100vw"

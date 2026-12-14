@@ -40,6 +40,8 @@ export default function OurClientsPage() {
       <PageBannerHeader
         id="clients-hero"
         variant="photo"
+        bannerSrc="/images/clients-banner.jpg"
+        bannerAlt="Curved glass and steel facade of a modern commercial building"
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Our Clients & Partners" },

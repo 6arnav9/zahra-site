@@ -93,6 +93,8 @@ export default function AboutPage() {
       <PageBannerHeader
         id="about-hero"
         variant="photo"
+        bannerSrc="/images/about-banner.jpg"
+        bannerAlt="Business professionals shaking hands across a conference table"
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "About" },
