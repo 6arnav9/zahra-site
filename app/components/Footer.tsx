@@ -47,12 +47,12 @@ const SOCIAL_LINKS = [
   },
   {
     name: "YouTube",
-    href: "https://www.youtube.com",
+    href: "https://www.youtube.com/@ALZAHRAHRC",
     Icon: YouTubeIcon,
   },
   {
     name: "TikTok",
-    href: "https://www.tiktok.com",
+    href: "https://www.tiktok.com/@alzahrahrc",
     Icon: TikTokIcon,
   },
   {

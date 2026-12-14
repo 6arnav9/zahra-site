@@ -72,6 +72,8 @@ const SITEWIDE_ORG_SCHEMA = {
     "https://www.linkedin.com/company/al-zahra-human-resource-consultancy/home/",
     "https://www.instagram.com/alzahrahrc/",
     "https://www.facebook.com/profile.php?id=61588720289171",
+    "https://www.youtube.com/@ALZAHRAHRC",
+    "https://www.tiktok.com/@alzahrahrc",
   ],
 };
 

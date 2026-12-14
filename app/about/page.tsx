@@ -61,8 +61,8 @@ const LEADERSHIP_MESSAGES = [
     name: "Mr Ashish Kumar Singh",
     role: "Founder and CEO",
     photo: "/images/ashish-kumar-singh.jpg",
-    photoWidth: 291,
-    photoHeight: 364,
+    photoWidth: 830,
+    photoHeight: 1037,
     paragraphs: [
       "At Al Zahra Human Resource Consultancy, we believe that the success of any business begins with the right people. Since our inception in 2001, we’ve dedicated ourselves to building lasting partnerships between employers and professionals across industries.",
       "Over the years, our mission has remained simple — to provide ethical, efficient, and reliable recruitment solutions that bring real value to both our clients and candidates. Through innovation, collaboration, and trust, we continue to grow as a bridge connecting skilled individuals from India and Nepal to opportunities across the Gulf and beyond.",
