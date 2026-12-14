@@ -39,7 +39,7 @@ export function FormAlert({
           <button
             type="button"
             onClick={onReset}
-            className="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-[4px] border border-[#185D33] text-sm font-semibold text-[#185D33] hover:bg-[#F7F5F0] transition-colors"
+            className="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-[4px] border border-[#185D33] text-sm font-semibold text-[#185D33] hover:bg-[#F7F5F0] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#185D33] focus-visible:ring-offset-2"
           >
             Send Another Request
           </button>
@@ -61,7 +61,7 @@ export function FormAlert({
         <WhatsAppButton label="Message Us on WhatsApp (+971 55 999 6543)" />
         <a
           href="mailto:info@alzahrahr.com"
-          className="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-[4px] border border-[#185D33] text-sm font-semibold text-[#185D33] hover:bg-[#F7F5F0] transition-colors"
+          className="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-[4px] border border-[#185D33] text-sm font-semibold text-[#185D33] hover:bg-[#F7F5F0] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#185D33] focus-visible:ring-offset-2"
         >
           Email info@alzahrahr.com
         </a>

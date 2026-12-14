@@ -104,7 +104,7 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   aria-label={name}
                   title={name}
-                  className="inline-flex items-center justify-center w-11 h-11 rounded-[6px] border border-[#2E332E] bg-[#222622] text-[#F7F5F0] hover:bg-[#185D33] hover:border-[#185D33] hover:text-white transition-colors"
+                  className="inline-flex items-center justify-center w-11 h-11 rounded-[6px] border border-[#2E332E] bg-[#222622] text-[#F7F5F0] hover:bg-[#185D33] hover:border-[#185D33] hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#1A1D1A]"
                 >
                   <Icon className="w-5 h-5" />
                 </a>
@@ -122,7 +122,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-[#D5D2CA] hover:text-white transition-colors"
+                    className="text-sm text-[#D5D2CA] hover:text-white transition-colors rounded-[2px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                   >
                     {link.name}
                   </Link>
@@ -141,7 +141,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-[#D5D2CA] hover:text-white transition-colors"
+                    className="text-sm text-[#D5D2CA] hover:text-white transition-colors rounded-[2px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                   >
                     {link.name}
                   </Link>
@@ -208,10 +208,16 @@ export default function Footer() {
         <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#D5D2CA]">
           <p>© {currentYear} Al Zahra Human Resource Consultancy. All rights reserved.</p>
           <div className="flex items-center gap-5">
-            <Link href="/privacy-policy" className="hover:text-white transition-colors">
+            <Link
+              href="/privacy-policy"
+              className="hover:text-white transition-colors rounded-[2px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            >
               Privacy Policy
             </Link>
-            <Link href="/terms" className="hover:text-white transition-colors">
+            <Link
+              href="/terms"
+              className="hover:text-white transition-colors rounded-[2px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            >
               Terms of Use
             </Link>
           </div>

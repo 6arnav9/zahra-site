@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
 
 const SERVICE_LINKS = [
@@ -32,13 +32,14 @@ export default function Navbar() {
   const isSection = (prefix: string) =>
     pathname === prefix || pathname.startsWith(`${prefix}/`);
   const desktopLinkClass = (active: boolean) =>
-    `py-2 transition-colors ${
+    `py-2 rounded-[4px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#185D33] focus-visible:ring-offset-2 ${
       active
         ? "text-[#185D33] underline decoration-2 underline-offset-8"
         : "text-[#1A1D1A] hover:text-[#185D33]"
     }`;
   const [mobileSection, setMobileSection] = useState<"services" | "industries" | null>(null);
   const [scrolled, setScrolled] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -49,8 +50,21 @@ export default function Navbar() {
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
+    if (!mobileOpen) return () => {
+      document.body.style.overflow = "";
+    };
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMobileOpen(false);
+        setMobileSection(null);
+        menuButtonRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
     return () => {
       document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKeyDown);
     };
   }, [mobileOpen]);
 
@@ -208,6 +222,7 @@ export default function Navbar() {
           </Link>
 
           <button
+            ref={menuButtonRef}
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}

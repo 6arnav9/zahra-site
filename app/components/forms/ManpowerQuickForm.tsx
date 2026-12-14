@@ -7,7 +7,7 @@ import { FormAlert } from "./FormAlert";
 import { WhatsAppButton } from "../ui";
 
 const inputClass =
-  "w-full min-h-[44px] px-3.5 py-2.5 rounded-[4px] bg-white border border-[#E2DDD3] text-base text-[#1A1D1A] placeholder:text-[#4E544F]/70 focus:outline-none focus:border-[#185D33] focus:ring-2 focus:ring-[#185D33]/25";
+  "w-full min-h-[44px] px-3.5 py-2.5 rounded-[4px] bg-white border border-[#E2DDD3] text-base text-[#1A1D1A] placeholder:text-[#595F5A] focus:outline-none focus:border-[#185D33] focus:ring-2 focus:ring-[#185D33]/25";
 
 export function ManpowerQuickForm({ className = "" }: { className?: string }) {
   const [tradesNeeded, setTradesNeeded] = useState("");
