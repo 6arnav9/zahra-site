@@ -178,7 +178,7 @@ export default function HomePage() {
               </h2>
             </div>
             <Link
-              href="/clients"
+              href="/our-clients"
               className="text-base font-semibold text-[#185D33] hover:text-[#124726] underline underline-offset-4 shrink-0"
             >
               View all 34 clients &rarr;

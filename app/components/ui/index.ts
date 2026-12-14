@@ -1,4 +1,6 @@
 export { Button } from "./Button";
+export { Breadcrumbs } from "./Breadcrumbs";
+export type { BreadcrumbItem } from "./Breadcrumbs";
 export { AnimatedCounter } from "./AnimatedCounter";
 export { CountUpStat } from "./CountUpStat";
 export { Reveal } from "./Reveal";
