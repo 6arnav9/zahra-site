@@ -60,14 +60,12 @@ export default function Navbar() {
   };
 
   return (
-    <header
-      id="site-navbar"
-      className={`sticky top-0 z-40 w-full bg-white border-b border-[#E2DDD3] text-[#1A1D1A] font-sans transition-shadow duration-150 ${
-        scrolled ? "shadow-[0_2px_10px_rgba(26,29,26,0.06)]" : ""
-      }`}
-    >
-      {/* Top utility strip (desktop) */}
-      <div className="hidden lg:block bg-[#F7F5F0] border-b border-[#E2DDD3] text-xs text-[#4E544F]">
+    <>
+      {/* Top utility strip (desktop only; scrolls away naturally while navbar stays sticky) */}
+      <div
+        id="site-topbar"
+        className="hidden lg:block w-full bg-[#F7F5F0] border-b border-[#E2DDD3] text-xs text-[#4E544F] font-sans"
+      >
         <div className="max-w-[1200px] mx-auto px-8 py-1.5 flex items-center justify-between">
           <span>Headquartered in Dubai since 2001 · Serving the Gulf &amp; Europe</span>
           <div className="flex items-center gap-4">
@@ -96,6 +94,13 @@ export default function Navbar() {
           </div>
         </div>
       </div>
+
+      <header
+        id="site-navbar"
+        className={`sticky top-0 z-40 w-full bg-white border-b border-[#E2DDD3] text-[#1A1D1A] font-sans transition-shadow duration-150 ${
+          scrolled ? "shadow-[0_2px_10px_rgba(26,29,26,0.06)]" : ""
+        }`}
+      >
 
       {/* Main bar */}
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
@@ -309,5 +314,6 @@ export default function Navbar() {
         </nav>
       )}
     </header>
+    </>
   );
 }

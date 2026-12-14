@@ -89,11 +89,11 @@ export default function HomePage() {
                   <h1 className="font-serif text-[clamp(2rem,4vw,3.125rem)] font-bold leading-[1.12] tracking-[-0.02em] text-white mb-5">
                     Overseas Recruitment Agency for the Gulf and Europe
                   </h1>
-                  <p className="text-base sm:text-[17px] leading-[1.65] text-[#F7F5F0] max-w-[56ch]">
-                    An established overseas recruitment agency in the Gulf and Europe connecting
-                    employers in Construction, Facilities Management, Engineering, and Security
-                    with screened workers through our offices in India and Nepal and partner
-                    agencies across 13+ countries.
+                  <p
+                    id="home-hero-copy"
+                    className="text-base leading-[1.6] text-[#F7F5F0] lg:max-w-none"
+                  >
+                    Connecting Gulf and Europe employers in Construction, Facilities Management, Engineering, and Security with screened workers through our own offices in India and Nepal and partner agencies in South Asia, Southeast Asia and Africa.
                   </p>
                 </div>
               </div>

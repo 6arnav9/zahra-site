@@ -62,11 +62,11 @@ export default function ContactPage() {
     <>
       <StructuredData data={CONTACT_SCHEMA} />
 
-      {/* 1. BANNER SLOT */}
+      {/* 1. COMPACT FORM BANNER */}
       <PageBannerHeader
         id="contact-hero"
         variant="photo"
-        bannerSize="compact"
+        bannerSize="form"
         imageKey="contact"
         breadcrumbs={[
           { label: "Home", href: "/" },
@@ -84,7 +84,7 @@ export default function ContactPage() {
       />
 
       {/* 2. EMPLOYER MANPOWER REQUEST FORM + OFFICES & LICENCES */}
-      <Section id="contact-main" bg="parchment" paddingSize="lg">
+      <Section id="contact-main" bg="parchment" paddingSize="md">
         <PageContainer>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-7">

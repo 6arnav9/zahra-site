@@ -5,7 +5,6 @@ import {
   ClosingCtaBand,
   PageBannerHeader,
   PageContainer,
-  ProofStatStrip,
   Section,
   SectionHeader,
   StructuredData,
@@ -53,7 +52,11 @@ export default function OurClientsPage() {
 
       <Section id="clients-proof" bg="parchment" paddingSize="sm">
         <PageContainer>
-          <ProofStatStrip />
+          <p className="text-base sm:text-[17px] leading-relaxed text-[#4E544F] max-w-3xl">
+            We support contracting groups, developers, facilities operators, and
+            partner recruitment agencies across the Gulf and Europe through
+            direct offices and approved sourcing partners.
+          </p>
         </PageContainer>
       </Section>
 

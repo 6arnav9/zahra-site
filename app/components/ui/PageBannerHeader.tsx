@@ -13,7 +13,7 @@ import {
 interface PageBannerHeaderProps {
   id?: string;
   variant?: "photo" | "tinted";
-  bannerSize?: "hub" | "compact";
+  bannerSize?: "hub" | "compact" | "form";
   imageKey?: SiteBannerKey;
   breadcrumbs: BreadcrumbItem[];
   eyebrow: string;
@@ -37,7 +37,11 @@ export function PageBannerHeader({
     const image = getBannerConfig(imageKey);
     const overlays = getBannerOverlayGradients(image.overlayStrength);
     const paddingClass =
-      bannerSize === "compact" ? "py-6 sm:py-9" : "py-11 sm:py-14";
+      bannerSize === "form"
+        ? "py-4 sm:py-5"
+        : bannerSize === "compact"
+          ? "py-6 sm:py-9"
+          : "py-11 sm:py-14";
 
     return (
       <section
