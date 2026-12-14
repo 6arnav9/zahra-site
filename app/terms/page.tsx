@@ -47,12 +47,14 @@ export default function TermsOfUsePage() {
 
       <PageBannerHeader
         id="terms-hero"
+        variant="photo"
+        bannerSize="compact"
+        imageKey="terms"
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Terms of Use" },
         ]}
         eyebrow="Website Notice"
-        icon="clipboard"
         title="Website Terms of Use"
         lead={`General terms governing access to and use of the ${SITE_BRAND.legalName} website.`}
       />

@@ -47,12 +47,14 @@ export default function PrivacyPolicyPage() {
 
       <PageBannerHeader
         id="privacy-hero"
+        variant="photo"
+        bannerSize="compact"
+        imageKey="privacy-policy"
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Privacy Policy" },
         ]}
         eyebrow="Data Handling Notice"
-        icon="shield"
         title="Privacy Policy"
         lead={`How ${SITE_BRAND.legalName} handles details submitted through our website forms and emailed CVs.`}
       />

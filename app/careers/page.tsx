@@ -139,9 +139,9 @@ export default function CareersPage() {
                     <li key={s.slug}>
                       <Link
                         href={s.href}
-                        className="font-semibold text-[#185D33] hover:text-[#114425] underline underline-offset-4"
+                        className="font-semibold text-[#185D33] hover:text-[#114425] underline underline-offset-4 rounded-[2px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#185D33]"
                       >
-                        {s.title} roles &rarr;
+                        {`${s.title} roles \u2192`}
                       </Link>
                     </li>
                   ))}

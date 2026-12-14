@@ -19,7 +19,9 @@ export type SiteBannerKey =
   | "industry-construction"
   | "industry-facilities-management"
   | "industry-engineering"
-  | "industry-security";
+  | "industry-security"
+  | "privacy-policy"
+  | "terms";
 
 export type SitePortraitKey = "leader-ashish" | "leader-kshitij";
 
@@ -219,6 +221,24 @@ export const SITE_IMAGES: Record<SiteImageKey, SiteImageConfig> = {
     key: "industry-security",
     kind: "banner",
     src: "/images/banners/industry-security.jpg",
+    alt: "",
+    objectPosition: "50% 50%",
+    overlayStrength: "medium",
+    placeholder: true,
+  },
+  "privacy-policy": {
+    key: "privacy-policy",
+    kind: "banner",
+    src: "/images/banners/privacy-policy.jpg",
+    alt: "",
+    objectPosition: "50% 50%",
+    overlayStrength: "medium",
+    placeholder: true,
+  },
+  terms: {
+    key: "terms",
+    kind: "banner",
+    src: "/images/banners/terms.jpg",
     alt: "",
     objectPosition: "50% 50%",
     overlayStrength: "medium",
