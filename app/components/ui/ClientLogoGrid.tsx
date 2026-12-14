@@ -11,11 +11,19 @@ interface ClientLogoGridProps {
   showNames?: boolean;
 }
 
+const BYPASS_OPTIMIZER_PATHS = new Set([
+  "/logos/saleh-constructions.png",
+  "/logos/aroma.png",
+  "/logos/orient-irrigation.png",
+]);
+
 export function ClientLogoGrid({ items, showNames = true }: ClientLogoGridProps) {
   return (
     <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
       {items.map((item) => {
-        const isSvg = item.src.toLowerCase().endsWith(".svg");
+        const bypassOptimizer =
+          item.src.toLowerCase().endsWith(".svg") ||
+          BYPASS_OPTIMIZER_PATHS.has(item.src);
         return (
           <div
             key={item.name}
@@ -27,7 +35,8 @@ export function ClientLogoGrid({ items, showNames = true }: ClientLogoGridProps)
                 alt={`${item.name} logo`}
                 fill
                 sizes="140px"
-                unoptimized={isSvg}
+                loading="eager"
+                unoptimized={bypassOptimizer}
                 className="object-contain p-1"
               />
             </div>
