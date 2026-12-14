@@ -231,9 +231,10 @@ export default function HomePage() {
               {SITE_BRAND.legalName} is a Dubai-headquartered overseas
               recruitment and manpower supply company established in 2001. With
               its own recruitment offices in India and Nepal and partner
-              agencies in other countries, it serves employers across the Gulf
-              and Europe for Construction, Facilities Management, Engineering,
-              and Security, with 500,000+ workers deployed.
+              agencies in other countries, it works to source workers for
+              employers across the Gulf and Europe for Construction, Facilities
+              Management, Engineering, and Security, with 500,000+ workers
+              deployed.
             </p>
           </div>
         </div>
@@ -292,9 +293,10 @@ export default function HomePage() {
               {SITE_BRAND.legalName} is a Dubai-headquartered overseas
               recruitment and manpower supply company established in 2001. With
               its own recruitment offices in India and Nepal and partner
-              agencies in other countries, it serves employers across the Gulf
-              and Europe for Construction, Facilities Management, Engineering,
-              and Security, with 500,000+ workers deployed.
+              agencies in other countries, it works to source workers for
+              employers across the Gulf and Europe for Construction, Facilities
+              Management, Engineering, and Security, with 500,000+ workers
+              deployed.
             </p>
           </div>
         </div>
@@ -412,9 +414,10 @@ export default function HomePage() {
               {SITE_BRAND.legalName} is a Dubai-headquartered overseas
               recruitment and manpower supply company established in 2001. With
               its own recruitment offices in India and Nepal and partner
-              agencies in other countries, it serves employers across the Gulf
-              and Europe for Construction, Facilities Management, Engineering,
-              and Security, with 500,000+ workers deployed.
+              agencies in other countries, it works to source workers for
+              employers across the Gulf and Europe for Construction, Facilities
+              Management, Engineering, and Security, with 500,000+ workers
+              deployed.
             </p>
           </div>
         </div>

@@ -183,10 +183,10 @@ export default function AboutPage() {
                   {SITE_BRAND.legalName} is a Dubai-headquartered overseas
                   recruitment and manpower supply company established in 2001.
                   It operates its own recruitment offices in India and Nepal and
-                  works with partner agencies in other countries to serve
-                  employers across the Gulf and Europe. The company supplies
-                  construction, facilities management, engineering, and security
-                  workers, with 500,000+ workers deployed.
+                  works with partner agencies in other countries to source
+                  workers for employers across the Gulf and Europe. The company
+                  supplies construction, facilities management, engineering, and
+                  security workers, with 500,000+ workers deployed.
                 </p>
               </div>
             </div>
