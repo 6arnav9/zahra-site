@@ -54,10 +54,6 @@ const CONTACT_SCHEMA = {
 };
 
 export default function ContactPage() {
-  const licenceMailto = `mailto:${SITE_BRAND.email}?subject=${encodeURIComponent(
-    "Request for Branch Licence Details"
-  )}`;
-
   return (
     <>
       <StructuredData data={CONTACT_SCHEMA} />
@@ -163,23 +159,16 @@ export default function ContactPage() {
               </div>
 
               {/* Approved Branch Licence Note */}
-              <div className="bg-[#EFF4F0] rounded-[8px] border border-[#DCEADF] p-6 space-y-3">
+              <div className="bg-[#EFF4F0] rounded-[8px] border border-[#DCEADF] p-6">
                 <div className="flex items-start gap-3">
                   <ShieldCheck
                     className="w-5 h-5 text-[#185D33] shrink-0 mt-0.5"
                     aria-hidden="true"
                   />
                   <p className="text-base font-medium text-[#1A1D1A] leading-relaxed">
-                    {SITE_BRAND.branchLicenceNote} Clients can request branch
-                    licence details directly by email below.
+                    {SITE_BRAND.branchLicenceNote}
                   </p>
                 </div>
-                <a
-                  href={licenceMailto}
-                  className="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-[4px] border border-[#185D33] bg-white text-base font-semibold text-[#185D33] hover:bg-[#F7F5F0] transition-colors"
-                >
-                  Request licence details
-                </a>
               </div>
 
               <div className="bg-white rounded-[8px] border border-[#E2DDD3] p-5 text-base text-[#4E544F]">

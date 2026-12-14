@@ -23,11 +23,11 @@ const sourceSans = Source_Sans_3({
 });
 
 const SITE_DESCRIPTION =
-  "Dubai HQ since 2001. Overseas recruitment agency for the Gulf and Europe supplying Construction, Facilities Management, Engineering, and Security.";
+  "Dubai HQ since 2001. Overseas manpower recruitment agency for the Gulf and Europe supplying Construction, Facilities Management, Engineering, and Security.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Al Zahra HR | Overseas Recruitment Agency, Gulf & Europe",
+  title: "Al Zahra HR | Overseas Manpower Recruitment, Gulf & Europe",
   description: SITE_DESCRIPTION,
   alternates: {
     canonical: "/",
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: SITE_BRAND.shortName,
-    title: "Al Zahra HR | Overseas Recruitment Agency, Gulf & Europe",
+    title: "Al Zahra HR | Overseas Manpower Recruitment, Gulf & Europe",
     description: SITE_DESCRIPTION,
     url: "/",
     locale: "en_US",
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Al Zahra HR | Overseas Recruitment Agency, Gulf & Europe",
+    title: "Al Zahra HR | Overseas Manpower Recruitment, Gulf & Europe",
     description: SITE_DESCRIPTION,
     images: [DEFAULT_OG_IMAGE.url],
   },

@@ -1,6 +1,6 @@
 # Al Zahra Human Resource Consultancy (Al Zahra HR)
 
-Dubai-headquartered overseas recruitment and manpower supply company established in 2001. Own recruitment offices in India and Nepal, with partner agencies across South Asia, Southeast Asia, and Africa, serving employers across the Gulf and Europe.
+Dubai-headquartered overseas manpower recruitment company established in 2001. Own recruitment offices in India and Nepal, with partner agencies across South Asia, Southeast Asia, and Africa, serving employers across the Gulf and Europe.
 
 ## Key Pages
 - Home (/): Employer overview, quick manpower request, proof numbers, core sectors, services, and process.
@@ -9,7 +9,7 @@ Dubai-headquartered overseas recruitment and manpower supply company established
 - International Recruitment (/services/international-recruitment): Overseas sourcing for Gulf and Europe employers.
 - Turnkey Solutions (/services/turnkey-solutions): Complete recruitment handled from sourcing through to deployment.
 - Construction Recruitment (/services/construction-recruitment): Trade categories and project crews across the UAE, Gulf, and Europe.
-- Europe Staffing (/services/europe-staffing): Overseas recruitment for Cyprus, Croatia, Romania, Malta, Greece, Russia, and Serbia.
+- Europe Staffing (/services/europe-staffing): Overseas manpower recruitment for Cyprus, Croatia, Romania, Malta, Greece, Russia, and Serbia.
 - Deputation Manpower (/services/deputation-manpower): Temporary and project-duration worker assignments.
 - National Recruitment (/services/national-recruitment): Hiring candidates already inside the destination country.
 - Industries (/industries): Core sectors (Construction, Facilities Management, Engineering, Security) and on-request categories.

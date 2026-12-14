@@ -53,7 +53,7 @@ export default function EngineeringIndustryPage() {
       eyebrow="Core Sector 03 · Technical Disciplines"
       icon="compass"
       h1="Engineering Sector Recruitment & Roles"
-      lead="Overseas recruitment for civil, structural, MEP, mechanical, design, and safety engineering professionals across the Gulf and Europe."
+      lead="Overseas manpower recruitment for civil, structural, MEP, mechanical, design, and safety engineering professionals across the Gulf and Europe."
       overviewParagraphs={[
         `${SITE_BRAND.legalName} recruits engineering professionals and technical support staff for employers across the Gulf and Europe.`,
         "From our India and Nepal offices and partner agencies, we source, screen, and deploy engineers matched to your project requirements—whether you need individual specialists or multi-discipline project teams.",

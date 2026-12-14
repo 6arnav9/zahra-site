@@ -18,18 +18,18 @@ import { buildPageMetadata } from "../lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "Services & Recruitment Process | Al Zahra HR",
   description:
-    "An overseas recruitment agency in the Gulf and Europe offering six workforce models and a six-step process from sourcing through to departure.",
+    "An overseas manpower recruitment agency in the Gulf and Europe offering six workforce models and a six-step process from sourcing through to departure.",
   path: "/services",
 });
 
 const SERVICES_HUB_FAQS = [
   {
-    question: "What does an overseas recruitment agency do?",
+    question: "What does an overseas manpower recruitment agency do?",
     answer:
       "We help facilitate employers in the hiring process by sourcing, selecting, and deploying suitable, high-quality candidates from foreign countries.",
   },
   {
-    question: "How long does overseas recruitment take?",
+    question: "How long does overseas manpower recruitment take?",
     answer: "In the range of 15–25 days post selection.",
   },
   {
@@ -98,7 +98,7 @@ export default function ServicesHubPage() {
           { label: "Services" },
         ]}
         eyebrow="Workforce Solutions Since 2001"
-        title="Overseas Recruitment Agency in the Gulf and Europe"
+        title="Overseas Manpower Recruitment Agency in the Gulf and Europe"
         lead={
           <>
             {SITE_BRAND.legalName} supplies workers, full project crews, and
@@ -170,7 +170,7 @@ export default function ServicesHubPage() {
                 Frequently Asked Questions
               </p>
               <h2 className="font-serif text-[clamp(1.6rem,2.8vw,2.15rem)] font-bold text-[#1A1D1A] leading-tight">
-                How Overseas Recruitment Works
+                How Overseas Manpower Recruitment Works
               </h2>
               <p className="mt-3 text-base text-[#4E544F] leading-relaxed">
                 Looking for office addresses or hiring from India and Nepal?{" "}

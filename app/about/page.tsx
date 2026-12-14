@@ -101,7 +101,7 @@ export default function AboutPage() {
         ]}
         eyebrow="Headquartered in Dubai Since 2001"
         title={`About ${SITE_BRAND.legalName}`}
-        lead="An overseas recruitment and manpower supply company headquartered in Dubai, serving employers across the Gulf and Europe through our recruitment offices in India and Nepal and partner agencies in wider source countries."
+        lead="An overseas manpower recruitment company headquartered in Dubai, serving employers across the Gulf and Europe through our recruitment offices in India and Nepal and partner agencies in wider source countries."
       />
 
       <Section id="about-proof" bg="parchment" paddingSize="sm">
@@ -126,7 +126,7 @@ export default function AboutPage() {
             <div className="lg:col-span-8 space-y-5 max-w-[65ch] text-base leading-[1.7] text-[#1A1D1A]">
               <p>
                 Founded in 2001 by Mr Ashish Kumar Singh,{" "}
-                {SITE_BRAND.legalName} is an established partner in overseas recruitment and workforce supply. With our headquarters in Dubai and dedicated recruitment offices in India and Nepal, we connect businesses across the Gulf and Europe with qualified talent across Construction, Facilities Management, Engineering, Security, and specialist trades requested by employers.
+                {SITE_BRAND.legalName} is an established partner in overseas manpower recruitment and workforce supply. With our headquarters in Dubai and dedicated recruitment offices in India and Nepal, we connect businesses across the Gulf and Europe with qualified talent across Construction, Facilities Management, Engineering, Security, and specialist trades requested by employers.
               </p>
               <p>
                 Our team of experienced recruiters combines regional market knowledge with a client-focused approach to source and screen suitable candidates for each role. By understanding the practical requirements of every employer, we strive to deliver timely, ethical, and reliable staffing solutions built around professionalism and long-term partnerships.
@@ -150,7 +150,7 @@ export default function AboutPage() {
                 </h3>
                 <p className="text-base text-[#1A1D1A] leading-relaxed">
                   {SITE_BRAND.legalName} is a Dubai-headquartered overseas
-                  recruitment and manpower supply company established in 2001.
+                  manpower recruitment company established in 2001.
                   It operates its own recruitment offices in India and Nepal and
                   works with partner agencies in other countries to source
                   workers for employers across the Gulf and Europe. The company

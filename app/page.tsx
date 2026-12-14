@@ -35,9 +35,9 @@ import {
 } from "./lib/siteData";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Al Zahra HR | Overseas Recruitment Agency, Gulf & Europe",
+  title: "Al Zahra HR | Overseas Manpower Recruitment, Gulf & Europe",
   description:
-    "Dubai HQ since 2001. Overseas recruitment agency for the Gulf and Europe supplying Construction, Facilities Management, Engineering, and Security.",
+    "Dubai HQ since 2001. Overseas manpower recruitment agency for the Gulf and Europe supplying Construction, Facilities Management, Engineering, and Security.",
   path: "/",
 });
 
@@ -88,7 +88,7 @@ export default function HomePage() {
                     Headquartered in Dubai since 2001
                   </p>
                   <h1 className="font-serif text-[clamp(2rem,4vw,3.125rem)] font-bold leading-[1.12] tracking-[-0.02em] text-white mb-5">
-                    Overseas Recruitment Agency for the Gulf and Europe
+                    Overseas Manpower Recruitment Agency for the Gulf and Europe
                   </h1>
                   <p
                     id="home-hero-copy"
@@ -349,8 +349,8 @@ export default function HomePage() {
               Facts at a Glance
             </h3>
             <p className="text-base text-[#4E544F] leading-relaxed">
-              {SITE_BRAND.legalName} is a Dubai-headquartered overseas
-              recruitment and manpower supply company established in 2001. With
+              {SITE_BRAND.legalName} is a Dubai-headquartered overseas manpower
+              recruitment company established in 2001. With
               its own recruitment offices in India and Nepal and partner
               agencies in other countries, it works to source workers for
               employers across the Gulf and Europe for Construction, Facilities

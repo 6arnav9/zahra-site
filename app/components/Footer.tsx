@@ -89,10 +89,10 @@ export default function Footer() {
               Al Zahra Human Resource Consultancy
             </p>
             <p className="text-sm text-[#D5D2CA] leading-relaxed">
-              Dubai-headquartered overseas recruitment company operating since 2001, serving employers across the Gulf and Europe.
+              Dubai-headquartered overseas manpower recruitment company operating since 2001, serving employers across the Gulf and Europe.
             </p>
             <p className="text-xs text-[#D5D2CA] leading-relaxed">
-              Licensed recruitment agencies in our branch offices. Licence details available on request.
+              Licensed recruitment agencies in our branch offices.
             </p>
 
             <div className="flex flex-wrap gap-2 pt-1">
