@@ -188,3 +188,81 @@ test("POST /api/contact runs in test mode for employer and partner forms", async
     process.env.EMAIL_MODE = prevMode;
   }
 });
+
+test("rejects array payloads, invalid phone/contact, and non-numeric workerCount", () => {
+  assert.equal(validateSubmission([]).ok, false);
+  assert.equal(
+    validateSubmission({
+      formType: "employer-quick",
+      tradesNeeded: "Welders",
+      workerCount: "many",
+      contactDetails: "hr@example.com",
+    }).ok,
+    false
+  );
+  assert.equal(
+    validateSubmission({
+      formType: "employer-quick",
+      tradesNeeded: "Welders",
+      workerCount: "10",
+      contactDetails: "abc",
+    }).ok,
+    false
+  );
+});
+
+test("ignores EMAIL_MODE=test when VERCEL_ENV=production", async () => {
+  const prevMode = process.env.EMAIL_MODE;
+  const prevEnv = process.env.VERCEL_ENV;
+  const prevKey = process.env.RESEND_API_KEY;
+  process.env.EMAIL_MODE = "test";
+  process.env.VERCEL_ENV = "production";
+  delete process.env.RESEND_API_KEY;
+  try {
+    const res = await processContactSubmission({
+      formType: "employer-quick",
+      tradesNeeded: "Electricians",
+      workerCount: "12",
+      contactDetails: "ops@company.ae",
+    });
+    assert.equal(res.status, 502);
+    assert.equal(res.body.ok, false);
+  } finally {
+    process.env.EMAIL_MODE = prevMode;
+    process.env.VERCEL_ENV = prevEnv;
+    if (prevKey !== undefined) process.env.RESEND_API_KEY = prevKey;
+  }
+});
+
+test("POST /api/contact rejects cross-origin (403), non-JSON (415), and oversized body (413)", async () => {
+  const crossOrigin = await POST(
+    new Request("https://alzahrahr.com/api/contact", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Origin: "https://evil.example",
+        "x-real-ip": "10.0.0.10",
+      },
+      body: JSON.stringify({ formType: "employer-quick" }),
+    })
+  );
+  assert.equal(crossOrigin.status, 403);
+
+  const badType = await POST(
+    new Request("https://alzahrahr.com/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "text/plain", "x-real-ip": "10.0.0.11" },
+      body: "hello",
+    })
+  );
+  assert.equal(badType.status, 415);
+
+  const oversized = await POST(
+    new Request("https://alzahrahr.com/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-real-ip": "10.0.0.12" },
+      body: JSON.stringify({ formType: "employer-quick", tradesNeeded: "x".repeat(40_000) }),
+    })
+  );
+  assert.equal(oversized.status, 413);
+});

@@ -58,25 +58,39 @@ export interface TransportResult {
 const TARGET_EMAIL = "info@alzahrahr.com";
 const DEFAULT_FROM = "Al Zahra HR Website <website@alzahrahr.com>";
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const CONTROL_CHARS_RE = /[\u0000-\u001F\u007F]+/g;
+const MULTILINE_CONTROL_CHARS_RE = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]+/g;
+const SAFE_PHONE_CHARS_RE = /^[+\d\s().-]+$/;
 
 function sanitizeSingleLine(value: unknown, maxLen = 200): string {
   if (typeof value !== "string") return "";
-  return value.replace(/[\r\n]+/g, " ").trim().slice(0, maxLen);
+  return value
+    .replace(/[\r\n]+/g, " ")
+    .replace(CONTROL_CHARS_RE, " ")
+    .trim()
+    .slice(0, maxLen);
 }
 
 function sanitizeMultiline(value: unknown, maxLen = 2000): string {
   if (typeof value !== "string") return "";
-  return value.trim().slice(0, maxLen);
+  return value.replace(MULTILINE_CONTROL_CHARS_RE, "").trim().slice(0, maxLen);
 }
 
 export function isValidEmail(value: string): boolean {
   return value.length <= 254 && EMAIL_REGEX.test(value);
 }
 
+export function isValidPhone(value: string): boolean {
+  if (value.length < 7 || value.length > 60) return false;
+  if (!SAFE_PHONE_CHARS_RE.test(value)) return false;
+  const digits = value.replace(/\D/g, "");
+  return digits.length >= 7 && digits.length <= 18;
+}
+
 export function validateSubmission(
   raw: unknown
 ): { ok: true; data: ValidatedSubmission } | { ok: false; error: string } {
-  if (!raw || typeof raw !== "object") {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
     return { ok: false, error: "Invalid request payload." };
   }
 
@@ -93,6 +107,20 @@ export function validateSubmission(
       return {
         ok: false,
         error: "Please fill in trades needed, number of workers, and contact details.",
+      };
+    }
+
+    if (!/\d/.test(workerCount)) {
+      return {
+        ok: false,
+        error: "Please include the approximate number of workers.",
+      };
+    }
+
+    if (!isValidEmail(contactDetails) && !isValidPhone(contactDetails)) {
+      return {
+        ok: false,
+        error: "Please enter a valid work email address or phone number.",
       };
     }
 
@@ -126,8 +154,16 @@ export function validateSubmission(
       return { ok: false, error: "Please complete all required fields." };
     }
 
+    if (!/\d/.test(workerCount)) {
+      return { ok: false, error: "Please include the approximate number of workers." };
+    }
+
     if (!isValidEmail(email)) {
       return { ok: false, error: "Please enter a valid email address." };
+    }
+
+    if (!isValidPhone(phone)) {
+      return { ok: false, error: "Please enter a valid phone or WhatsApp number." };
     }
 
     return {
@@ -202,11 +238,12 @@ export function buildEmailPayload(
   data: ValidatedSubmission,
   fromAddress = process.env.EMAIL_FROM || DEFAULT_FROM
 ): EmailMessage {
+  const safeFrom = sanitizeSingleLine(fromAddress, 254) || DEFAULT_FROM;
   if (data.formType === "employer-quick") {
     const replyTo = isValidEmail(data.contactDetails) ? data.contactDetails : undefined;
     return {
       to: TARGET_EMAIL,
-      from: fromAddress,
+      from: safeFrom,
       replyTo,
       subject: `[Employer Request] Quick Request - ${data.tradesNeeded}`,
       text: [
@@ -222,7 +259,7 @@ export function buildEmailPayload(
   if (data.formType === "employer-full") {
     return {
       to: TARGET_EMAIL,
-      from: fromAddress,
+      from: safeFrom,
       replyTo: data.email,
       subject: `[Employer Request] ${data.companyName} - ${data.tradesNeeded}`,
       text: [
@@ -245,7 +282,7 @@ export function buildEmailPayload(
 
   return {
     to: TARGET_EMAIL,
-    from: fromAddress,
+    from: safeFrom,
     replyTo: data.email,
     subject: `[Partner Enquiry] ${data.agencyName} - ${data.country}`,
     text: [
@@ -346,9 +383,10 @@ export async function processContactSubmission(
   const referenceId = `AZ-${Date.now().toString(36).toUpperCase()}`;
 
   const apiKey = options?.apiKey ?? process.env.RESEND_API_KEY;
+  const allowEnvTestMode =
+    process.env.EMAIL_MODE === "test" && process.env.VERCEL_ENV !== "production";
   const resolvedMode =
-    options?.mode ??
-    (process.env.EMAIL_MODE === "test" ? "test" : "live");
+    options?.mode ?? (allowEnvTestMode ? "test" : "live");
 
   if (resolvedMode === "test") {
     console.info("[Al Zahra Test Mode Email]", {
