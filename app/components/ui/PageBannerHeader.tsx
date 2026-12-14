@@ -24,7 +24,7 @@ export function PageBannerHeader({
   title,
   lead,
   icon,
-  bannerSrc = "/images/home-banner.jpg",
+  bannerSrc = "/images/home-hero-engineers.jpg",
   bannerAlt = "Commercial construction and industrial project site",
 }: PageBannerHeaderProps) {
   if (variant === "photo") {

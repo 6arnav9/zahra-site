@@ -55,7 +55,7 @@ export default function HomePage() {
               <div className="relative lg:static lg:col-span-7 px-4 sm:px-6 lg:px-0 pt-10 pb-16 lg:py-4 text-white">
                 <div className="absolute inset-0 overflow-hidden pointer-events-none">
                   <Image
-                    src="/images/home-banner.jpg"
+                    src="/images/home-hero-engineers.jpg"
                     alt="Two engineers wearing safety helmets and high-visibility gear reviewing blueprints beneath a commercial steel roof"
                     fill
                     priority
@@ -192,24 +192,6 @@ export default function HomePage() {
               All industries &rarr;
             </Link>
           </div>
-
-          <div
-            id="facts-at-a-glance"
-            className="mt-6 bg-white rounded-[6px] border border-[#E2DDD3] p-6"
-          >
-            <h3 className="font-serif text-lg font-bold text-[#1A1D1A] mb-2">
-              Facts at a Glance
-            </h3>
-            <p className="text-base text-[#4E544F] leading-relaxed">
-              {SITE_BRAND.legalName} is a Dubai-headquartered overseas
-              recruitment and manpower supply company established in 2001. With
-              its own recruitment offices in India and Nepal and partner
-              agencies in other countries, it works to source workers for
-              employers across the Gulf and Europe for Construction, Facilities
-              Management, Engineering, and Security, with 500,000+ workers
-              deployed.
-            </p>
-          </div>
         </div>
       </Section>
 
@@ -253,24 +235,6 @@ export default function HomePage() {
                 </Link>
               </Reveal>
             ))}
-          </div>
-
-          <div
-            id="facts-at-a-glance"
-            className="mt-6 bg-white rounded-[6px] border border-[#E2DDD3] p-6"
-          >
-            <h3 className="font-serif text-lg font-bold text-[#1A1D1A] mb-2">
-              Facts at a Glance
-            </h3>
-            <p className="text-base text-[#4E544F] leading-relaxed">
-              {SITE_BRAND.legalName} is a Dubai-headquartered overseas
-              recruitment and manpower supply company established in 2001. With
-              its own recruitment offices in India and Nepal and partner
-              agencies in other countries, it works to source workers for
-              employers across the Gulf and Europe for Construction, Facilities
-              Management, Engineering, and Security, with 500,000+ workers
-              deployed.
-            </p>
           </div>
         </div>
       </Section>
