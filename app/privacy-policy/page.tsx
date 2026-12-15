@@ -11,7 +11,7 @@ import { buildPageMetadata } from "../lib/seo";
 
 /*
  * DRAFT — Privacy Policy wording must be reviewed and approved by Ashish or a lawyer
- * before launch (including email provider name and formal retention period).
+ * before launch (including formal data-retention period).
  */
 
 export const metadata: Metadata = buildPageMetadata({
@@ -115,10 +115,9 @@ export default function PrivacyPolicyPage() {
               <p className="text-[#4E544F]">
                 Your enquiry or emailed CV is visible to our internal recruitment
                 teams across our Dubai, India, and Nepal offices where relevant
-                to your request. Form messages are routed through our website
-                email delivery provider strictly for delivering messages to{" "}
-                {SITE_BRAND.email} (the specific provider name will be updated
-                here once our domain email service is activated).
+                to your request. Form messages are routed through Resend (our
+                transactional email delivery provider) strictly for delivering
+                messages to {SITE_BRAND.email}.
               </p>
             </section>
 
