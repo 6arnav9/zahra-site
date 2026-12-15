@@ -1,0 +1,20 @@
+# Al Zahra Human Resource Consultancy (Al Zahra HR)
+
+Dubai-headquartered overseas manpower recruitment company established in 2001. Own recruitment offices in India and Nepal, with partner agencies across South Asia, Southeast Asia, and Africa, serving employers across the Gulf and Europe.
+
+## Key Pages
+- Home (/): Employer overview, quick manpower request, proof numbers, core sectors, services, and process.
+- About (/about): Company story from 2001, leadership messages, Dubai/India/Nepal offices, and recruitment FAQs.
+- Services (/services): Six recruitment services and the six-step recruitment process (/services#process).
+- International Recruitment (/services/international-recruitment): Overseas sourcing for Gulf and Europe employers.
+- Turnkey Solutions (/services/turnkey-solutions): Complete recruitment handled from sourcing through to deployment.
+- Construction Recruitment (/services/construction-recruitment): Trade categories and project crews across the UAE, Gulf, and Europe.
+- Europe Staffing (/services/europe-staffing): Overseas manpower recruitment for Cyprus, Croatia, Romania, Malta, Greece, Russia, and Serbia.
+- Deputation Manpower (/services/deputation-manpower): Temporary and project-duration worker assignments.
+- National Recruitment (/services/national-recruitment): Hiring candidates already inside the destination country.
+- Industries (/industries): Core sectors (Construction, Facilities Management, Engineering, Security) and on-request categories.
+- Our Clients & Partners (/our-clients): Directory of 34 client and partner organisations.
+- Where We Source & Serve (/where-we-source-serve): Own offices, partner agency source countries, and client markets.
+- Contact (/contact): Full employer manpower request form, WhatsApp (+971 55 999 6543), and info@alzahrahr.com.
+- Partner (/partner): Partner agency and trade center enquiry form.
+- Careers (/careers): Job seeker CV email submission instructions (info@alzahrahr.com).

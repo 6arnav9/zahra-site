@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 
 interface SectionHeaderProps {
@@ -23,58 +21,31 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
   layout = "stacked",
   actions,
   className = "",
-  isWatch = false,
-  isPhone = false,
-  isLandscape = false,
 }) => {
   const alignmentClasses = {
-    left: "text-left items-start",
-    center: "text-center items-center",
-    right: "text-right items-end",
+    left: "text-start items-start",
+    center: "text-center items-center mx-auto",
+    right: "text-end items-end",
   };
 
-  // Stacked Layout
-  if (layout === "stacked") {
+  if (layout === "split") {
     return (
-      <div className={`flex flex-col ${alignmentClasses[align]} ${className}`}>
-        {eyebrow && (
-          <div className="overflow-hidden mb-4 lg:mb-6">
-            <span
-              className={`block font-black tracking-[0.5em] sm:tracking-[0.6em] uppercase text-brand-green animate-in fade-in slide-in-from-bottom-4 duration-1000 ${
-                isWatch || isPhone ? "text-[8px]" : "text-[10px] lg:text-xs"
-              }`}
-            >
+      <div className={`flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 ${className}`}>
+        <div className="max-w-2xl">
+          {eyebrow && (
+            <p className="text-sm font-semibold uppercase tracking-[0.08em] text-[#185D33] mb-2">
               {eyebrow}
-            </span>
-          </div>
-        )}
-
-        <h2
-          className={`font-medium font-headline italic text-white leading-[1.1] tracking-tight ${
-            isWatch
-              ? "text-2xl"
-              : isLandscape
-              ? "text-4xl"
-              : isPhone
-              ? "text-4xl sm:text-5xl"
-              : "text-5xl lg:text-7xl xl:text-8xl"
-          }`}
-        >
-          {title}
-        </h2>
-
-        {description && (
-          <p
-            className={`text-white/70 font-medium leading-relaxed max-w-2xl ${
-              isWatch ? "mt-4 text-[7px]" : "mt-6 lg:mt-8 text-sm lg:text-lg"
-            }`}
-          >
-            {description}
-          </p>
-        )}
-
-        {actions && (
-          <div className={`mt-8 ${isWatch || isPhone ? "w-full" : ""}`}>
+            </p>
+          )}
+          <h2 className="font-serif text-[clamp(1.75rem,3vw,2.5rem)] font-bold leading-[1.18] text-[#1A1D1A]">
+            {title}
+          </h2>
+        </div>
+        {(description || actions) && (
+          <div className="max-w-md space-y-4">
+            {description && (
+              <p className="text-base text-[#4E544F] leading-relaxed">{description}</p>
+            )}
             {actions}
           </div>
         )}
@@ -82,56 +53,20 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
     );
   }
 
-  // Split / Asymmetric Layout (e.g. HomeIndustries)
   return (
-    <div
-      className={`flex flex-col lg:flex-row lg:items-start justify-between gap-8 ${
-        isWatch ? "mb-6" : isPhone ? "mb-12" : isLandscape ? "mb-8" : "mb-20 lg:mb-40"
-      } ${className}`}
-    >
-      <div className="max-w-3xl">
-        {eyebrow && (
-          <div className="overflow-hidden mb-4 lg:mb-6">
-            <span
-              className={`block font-black tracking-[0.6em] uppercase text-brand-green animate-in fade-in slide-in-from-bottom-4 duration-1000 ${
-                isWatch || isPhone ? "text-[8px]" : "text-[10px]"
-              }`}
-            >
-              {eyebrow}
-            </span>
-          </div>
-        )}
-        <h2
-          className={`font-medium font-headline italic text-white leading-[1.05] tracking-tighter ${
-            isWatch
-              ? "text-2xl"
-              : isPhone || isLandscape
-              ? "text-4xl"
-              : "text-5xl lg:text-[7rem] xl:text-[8.5rem]"
-          }`}
-        >
-          {title}
-        </h2>
-      </div>
-
-      <div
-        className={`lg:max-w-xs ${
-          isWatch || isPhone || isLandscape ? "pt-0" : "pt-4 lg:pt-20"
-        }`}
-      >
-        {description && (
-          <p
-            className={`text-white/70 font-medium leading-relaxed mb-6 ${
-              isWatch || isPhone ? "text-[9px]" : "text-sm lg:text-base"
-            }`}
-          >
-            {description}
-          </p>
-        )}
-        {actions}
-      </div>
+    <div className={`flex flex-col max-w-[65ch] mb-10 ${alignmentClasses[align]} ${className}`}>
+      {eyebrow && (
+        <p className="text-sm font-semibold uppercase tracking-[0.08em] text-[#185D33] mb-2">
+          {eyebrow}
+        </p>
+      )}
+      <h2 className="font-serif text-[clamp(1.75rem,3vw,2.5rem)] font-bold leading-[1.18] text-[#1A1D1A]">
+        {title}
+      </h2>
+      {description && (
+        <p className="mt-3 text-base text-[#4E544F] leading-relaxed">{description}</p>
+      )}
+      {actions && <div className="mt-6">{actions}</div>}
     </div>
   );
 };
-
-export default SectionHeader;
